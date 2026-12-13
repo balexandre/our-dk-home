@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home design</title>
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#f5f1ea">
 <style>
   :root {
     --paper: #f5f1ea; --panel: #fbf9f5; --ink: #2a2723; --ink-2: #6b645b; --line: #ddd5c9;
@@ -48,6 +52,7 @@
   .furn li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
   .summary { margin: 16px 18px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; color: var(--ink-2); }
   .summary b { color: var(--ink); }
+  .summary .warn { color: var(--est); font-weight: 600; }
   .bar { height: 6px; border-radius: 3px; background: #f0e2c8; margin-top: 8px; overflow: hidden; }
   .bar i { display: block; height: 100%; background: #5f9a5f; }
   main { position: relative; overflow: hidden; }
@@ -377,7 +382,10 @@ function drawSidebar() {
   const items = [...H.rooms, ...H.walls, ...H.openings, ...H.furniture];
   const n = t => items.filter(o => tier(o) === t).length, pc = k => (100 * k / items.length).toFixed(1) + '%';
   const inside = H.rooms.filter(r => !['garage', 'office'].includes(r.type)).reduce((s, r) => s + area(r.polygon), 0);
-  $('summary').innerHTML = `<b>${inside.toFixed(1)} m²</b> inside the house · ceilings ${H.meta.ceilingHeight} m<br>
+  const ck = H.meta.checks || {}, gross = ck['gross area, to outer faces (m²)'], bbr = ck['BBR area (m²)'];
+  $('summary').innerHTML = (gross ? `<b>${gross.toFixed(1)} m²</b> gross, to the outside of the walls` +
+      (bbr ? ` <span class="${Math.abs(gross - bbr) > 2 ? 'warn' : ''}" title="BBR counts to the outer faces of the outside walls, walls included">(BBR: ${bbr} m²)</span>` : '') + '<br>' : '') +
+    `<b>${inside.toFixed(1)} m²</b> floor inside the rooms · ceilings ${H.meta.ceilingHeight} m<br>
     ${items.length} items: how sure is each size?
     <div class="bar"><i style="width:${pc(n('measured'))}"></i><i class="p" style="width:${pc(n('plan'))}"></i></div>
     <div class="counts"><span style="--c:#5f9a5f">${n('measured')} measured</span><span style="--c:#7d9fc4">${n('plan')} sale plan</span>

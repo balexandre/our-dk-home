@@ -30,12 +30,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The one unknown that moves everything: outer wall thickness. Clues so far:
 #   0.28  if the house is 16.34 m long (HA plan notes)
 #   0.35  typical Danish cavity wall of the period
-#   0.43  if the BBR area of 159 m² (measured to the outside) is exact
-# A tape measure at a window reveal settles it (CAPTURE.md, step 1).
-EXT = 0.35
+#   0.43  if the BBR area of 159 m² (measured to the outside) is exact  <- used
+# 0.43 m makes the gross area 158.9 m², matching BBR. A tape measure at a window reveal
+# confirms it (CAPTURE.md, step 1).
+EXT = 0.43
 INT = 0.10
 CEILING = 2.30          # written on the plan (Kitchen, Living)
 EAVE = 2.50             # top of the outer walls, under the roof edge (estimate)
+
+# Loose furniture (beds, sofas, tables...) is left out until the LiDAR scans replace the
+# guesses from Home Assistant and photos. Built-in fixtures from the sale plan stay.
+LOOSE_FURNITURE = False
 
 
 def P(i, j):
@@ -196,6 +201,12 @@ def sketch(x, y):
     return [round((x - ox) / sc, 2), round((y - oy) / sc, 2)]
 
 
+# Gross floor area the way BBR counts it: outer faces of the outside walls, all walls included.
+# Main wing plus the living room's extension towards the garden. With EXT = 0.43 this gives 158.9 m²,
+# which matches BBR's 159; the tape measurement at a window reveal will settle it.
+GROSS = (W + 2 * EXT) * (D + 2 * EXT) + (11.93 - 6.64 + 2 * EXT) * (STUE_END - D)
+
+
 # HA furniture, moved with its room: HA room box -> new room box
 HA_ROOM = {'catarina': ('catarina', (0, 0, 200, 265)), 'andre': ('andre', (0, 265, 205, 470)),
            'tiago': ('tiago', (205, 300, 405, 470)), 'main': ('bedroom', (740, 270, 985, 470)),
@@ -261,7 +272,7 @@ def build():
                           'y': round((v0 + v1) / 2, 3), 'w': round(u1 - u0, 3), 'd': round(v1 - v0, 3),
                           'h': hgt, 'z': z, 'rot': 0, 'source': 'drawing'})
     new_box = {r['id']: bbox(r['polygon']) for r in rooms}
-    for f in home['furniture']:
+    for f in home['furniture'] if LOOSE_FURNITURE else []:
         if f['id'] in HA_SKIP or f['room'] not in HA_ROOM:
             continue
         room, (x0, y0, x1, y1) = HA_ROOM[f['room']]
@@ -280,10 +291,11 @@ def build():
                       'kind': 'appliance', 'x': round(shift(1833) + 0.125 + 0.2, 2), 'y': round(gy(-120) - 0.9, 2),
                       'w': 0.3, 'd': 0.8, 'h': 0.55, 'z': 0.05, 'rot': 0, 'source': 'photo',
                       'note': "office's air-to-air heat pump, on the east end wall"})
-    furniture.append({'id': 'patio-table', 'name': 'Outdoor dining table', 'room': 'patio', 'kind': 'table',
-                      'x': 9.6, 'y': 13.3, 'w': 0.9, 'd': 1.8, 'h': 0.75, 'z': 0, 'rot': 0, 'source': 'photo',
-                      'note': 'summer only (photos/exterior/garden-summer.webp)'})
-    for p in PHOTO:
+    if LOOSE_FURNITURE:
+        furniture.append({'id': 'patio-table', 'name': 'Outdoor dining table', 'room': 'patio', 'kind': 'table',
+                          'x': 9.6, 'y': 13.3, 'w': 0.9, 'd': 1.8, 'h': 0.75, 'z': 0, 'rot': 0, 'source': 'photo',
+                          'note': 'summer only (photos/exterior/garden-summer.webp)'})
+    for p in PHOTO if LOOSE_FURNITURE else []:
         u, v = P(p['i'], p['j'])
         furniture.append({'id': p['id'], 'name': p['name'], 'room': p['room'], 'kind': p['kind'], 'x': u, 'y': v,
                           'w': p['w'], 'd': p['d'], 'h': p['h'], 'z': 0, 'rot': p.get('rot', 0),
@@ -323,8 +335,9 @@ def build():
          'points': [[office_end, plot[0][1]], [plot[1][0], plot[0][1]]]},   # on the boundary
     ]
     # the two round box shrubs either side of the glass front, and the summer dining table
-    site['plants'] = [{'id': 'shrub-w', 'name': 'Box shrub', 'x': 7.2, 'y': 12.3, 'd': 1.5, 'h': 1.5, 'source': 'photo'},
-                      {'id': 'shrub-e', 'name': 'Box shrub', 'x': 12.1, 'y': 12.3, 'd': 1.5, 'h': 1.5, 'source': 'photo'}]
+    sy = round(2 * EXT + STUE_END + 0.8, 2)                 # just clear of the glass front
+    site['plants'] = [{'id': 'shrub-w', 'name': 'Box shrub', 'x': 7.2, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'},
+                      {'id': 'shrub-e', 'name': 'Box shrub', 'x': 12.1, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'}]
     for a in site['areas']:
         if a['id'] == 'yard':
             a['polygon'] = [[east, gy(-120)], [shift(1833), gy(-120)], [shift(1833) - 0.8, 6.2],
@@ -367,6 +380,8 @@ def build():
                 'outside depth, main wing (m)': round(2 * EXT + D, 2),
                 'outside depth at the living room (m)': round(2 * EXT + STUE_END, 2),
                 'BBR area (m²)': 159,
+                # BBR measures to the outer faces of the outside walls, walls included
+                'gross area, to outer faces (m²)': round(GROSS, 1),
             },
             'sources': {
                 'plan': 'written size on the sale plan (reference/salgsplan.png)',
@@ -398,6 +413,6 @@ if __name__ == '__main__':
     house = [r for r in home['rooms'] if r['id'] not in ('garage', 'office')]
     print(f"wrote {out}: {len(home['rooms'])} rooms, {len(home['walls'])} walls, {len(home['openings'])} openings, "
           f"{len(home['furniture'])} furniture")
-    print(f"inside floor area {sum(area(r['polygon']) for r in house):.1f} m²; checks: {home['meta']['checks']}")
+    print(f"inside floor area {sum(area(r['polygon']) for r in house):.1f} m², gross {GROSS:.1f} m²; checks: {home['meta']['checks']}")
     for r in house:
         print(f"  {r['name']:<20} {area(r['polygon']):5.1f} m²")

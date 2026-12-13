@@ -18,15 +18,54 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000/viewer/>.
 
-- **2D plan**: rooms with area and size, walls, windows, doors, furniture, site.
-  Click a room for its dimensions and furniture. `M` measures between two points
+- **2D plan**: rooms with area and size, walls, windows, doors, fixtures, site.
+  Click a room for its dimensions and fixtures. The sidebar gives the gross area
+  (to the outside of the walls, as BBR counts it) and the floor area inside the rooms. `M` measures between two points
   (snaps to wall ends), `F` fits the view, `Esc` clears.
 - **3D**: the same data extruded: walls with window and door openings, floors,
-  furniture boxes, plot. "Dollhouse" lowers the walls to look inside.
+  built-in fixtures, plot. "Dollhouse" lowers the walls to look inside.
 - **3D** also has the roof (a gable at each end of the main wing, and one wide gable over
   the living room and covered terrace), built from the photos.
 - Amber dashed lines mark **estimates**. The sidebar shows how sure each size is: measured,
   from the sale plan, or estimated.
+
+## Scanning with LiDAR
+
+Loose furniture (beds, sofas, tables, desks) is left out of the model until the
+scans arrive; only the built-in fixtures from the sale plan are drawn
+(`LOOSE_FURNITURE = False` in `tools/build_home.py`). The scans bring it back
+with real sizes.
+
+### Which device
+
+| Device | LiDAR? |
+|---|---|
+| iPhone 13 Pro / 13 Pro Max | Yes, use this one |
+| iPad Pro 12.9" **1st** generation (2015) | **No.** Apple lists LiDAR on the 12.9" only from the 4th generation (2020) |
+| iPad Pro 12.9" 4th, 5th, 6th generation, 13" M4 and later, 11" 2nd generation and later | Yes |
+
+To check the iPad: Settings → General → About → Model Name. If it says 1st
+generation, it can still take the photos (step 3 of [CAPTURE.md](CAPTURE.md)),
+but the scans need the iPhone.
+
+### Which apps
+
+Pick an app built on Apple's **RoomPlan**. It recognises walls, doors, windows
+and furniture and exports them as separate, labelled boxes with real sizes, which
+is what `data/home.json` needs. A raw LiDAR mesh is a lumpy surface instead, and
+much harder to turn into walls and furniture.
+
+| App | Use it for | Export to ask for |
+|---|---|---|
+| **Polycam**, *Room* mode | Main choice: one scan per room, RoomPlan-based | **USDZ** |
+| **Room(Scan)** | Alternative if Polycam's export is behind a subscription | **USDZ** (it also makes a PDF floor plan) |
+| **3D Scanner App** (Laan Labs) or **Scaniverse** | Detailed mesh of one awkward object or corner, if RoomPlan gets it wrong | OBJ or USDZ |
+| Apple **Measure** (built in) | Quick checks: wall thickness at a window reveal, a single distance | Write it in `data/measurements.md` |
+
+Free tiers and prices change. If one app hides the USDZ export behind a paywall,
+try the next. Name each file after its room (`kitchen.usdz`, `living.usdz`, …;
+the full list is in [CAPTURE.md](CAPTURE.md)) and put it in `scans/`. The
+importer will be written around the first file that arrives.
 
 ## How it fits together
 
@@ -36,6 +75,7 @@ tools/build_home.py builds home.json: the house from the sale plan, the rest fro
 tools/import_ha.py  reads the Home Assistant dashboard plans (garage, site, furniture hints)
 reference/          the sale plan (salgsplan.png) and an aerial photo
 viewer/index.html   2D + 3D viewer, reads data/home.json
+icons/              app icon (icon.svg, 180/192/512 PNG) and manifest.webmanifest at the root
 scans/              LiDAR room scans (USDZ), one per room
 photos/<room>/      reference photos
 CAPTURE.md          what to measure, scan and photograph, and in what order

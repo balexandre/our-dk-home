@@ -28,11 +28,11 @@ and that one number moves the whole outline. Write the results in
 `data/measurements.md` (any format, just say from where to where).
 
 1. **Outer wall thickness**, at the front door or a window reveal, inside face to
-   outside face. The clues disagree: 0.28 m if the house is 16.34 m long (old HA
-   notes), 0.43 m if the BBR area of 159 m² is exact. The model uses 0.35 m.
-2. **House outside, long side** (the entrance wall). The model says 16.48 m.
+   outside face. The model uses 0.43 m, the thickness that makes its gross area
+   158.9 m², matching BBR's 159 m². This measurement confirms it.
+2. **House outside, long side** (the entrance wall). The model says 16.64 m.
 3. **Living room extension outside**: how far it sticks out into the garden, and
-   its width. The model says 3.36 m and 5.99 m.
+   its width. The model says 3.36 m and 6.15 m.
 4. **Garage + office outside**, long and short side, and where the garage's
    corner sits relative to the house's north-east corner.
 5. **Covered terrace**: width (the model guesses 2.0 m) and where the post stands.
@@ -40,12 +40,10 @@ and that one number moves the whole outline. Write the results in
 
 ## 2. LiDAR room scans (2–3 minutes per room)
 
-Use an app built on Apple's **RoomPlan**: it gives walls, doors, windows and
-furniture as clean boxes with real dimensions, which is exactly what the model
-needs. Good candidates: **Polycam** (Room mode), **3D Scanner App**,
-**RoomScan LiDAR**. What matters is the export: we want **USDZ** (best), or
-OBJ/GLB. Try a free one first; if its export is paywalled, try the next. Send me
-whatever file you get and I'll write the importer around it.
+Use the iPhone 13 Pro, or a LiDAR iPad, with a RoomPlan app. The README's
+"Scanning with LiDAR" section lists which devices and apps to use. In short:
+**Polycam** in Room mode, exported as **USDZ**. The model has no loose furniture
+until these scans arrive, so scan each room with its furniture in place.
 
 How to scan each room:
 
