@@ -38,15 +38,16 @@ with real sizes.
 
 ### Which device
 
-| Device | LiDAR? |
-|---|---|
-| iPhone 13 Pro / 13 Pro Max | Yes, use this one |
-| iPad Pro 12.9" **1st** generation (2015) | **No.** Apple lists LiDAR on the 12.9" only from the 4th generation (2020) |
-| iPad Pro 12.9" 4th, 5th, 6th generation, 13" M4 and later, 11" 2nd generation and later | Yes |
+Both devices we have can scan:
 
-To check the iPad: Settings → General → About → Model Name. If it says 1st
-generation, it can still take the photos (step 3 of [CAPTURE.md](CAPTURE.md)),
-but the scans need the iPhone.
+| Device | LiDAR? | Best for |
+|---|---|---|
+| iPad Pro 12.9" 4th generation (2020, A12Z) | Yes | Room scans: the big screen shows what's been missed while you walk |
+| iPhone 13 Pro | Yes | Tight spots (WC, utility room, behind furniture) and quick checks |
+
+Scan a room with one device from start to finish; the two give slightly different
+results, so don't mix them within one room. (For reference: Apple lists LiDAR on
+the 12.9" iPad Pro from the 4th generation on, and on the 11" from the 2nd.)
 
 ### Which apps
 

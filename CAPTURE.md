@@ -6,19 +6,13 @@ estimates with an amber dashed line, and the sidebar shows how much is measured.
 
 Work in this order. Each step is useful by itself, so you can stop after any of them.
 
-## 0. Check the iPad first (1 minute)
+## 0. Devices
 
-The 1st‑generation 12.9" iPad Pro (2015) has **no LiDAR**. LiDAR arrived with the
-12.9" 4th generation (2020) and the 11" 2nd generation.
-
-Settings → General → About → **Model Name**.
+The iPad Pro 12.9" (4th generation) and the iPhone 13 Pro both have LiDAR, so the
+LiDAR route (steps 1–4 below) works with either. Use the iPad for room scans and the
+iPhone for tight spots; the README's "Scanning with LiDAR" section has the details.
 
 (Ceilings are 2.30 m, written on the sale plan, so no need to measure them.)
-
-| Model name says | What to do |
-|---|---|
-| iPad Pro (12.9-inch) (4th generation) or later | LiDAR route, steps 1–4 below |
-| iPad Pro (12.9-inch) (1st/2nd/3rd generation) | No LiDAR. Skip step 2, do steps 1, 3 and 4 with a laser measure. An iPhone Pro (12 Pro or later) has LiDAR and works for step 2. |
 
 ## 1. Ground truth with a tape or laser measure (15 minutes)
 
@@ -40,7 +34,7 @@ and that one number moves the whole outline. Write the results in
 
 ## 2. LiDAR room scans (2–3 minutes per room)
 
-Use the iPhone 13 Pro, or a LiDAR iPad, with a RoomPlan app. The README's
+Use the iPad Pro (or the iPhone 13 Pro in tight rooms) with a RoomPlan app. The README's
 "Scanning with LiDAR" section lists which devices and apps to use. In short:
 **Polycam** in Room mode, exported as **USDZ**. The model has no loose furniture
 until these scans arrive, so scan each room with its furniture in place.
