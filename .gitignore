@@ -1,3 +1,7 @@
 .DS_Store
 *:Zone.Identifier
 __pycache__/
+
+# private: kept on disk only, not published (family photo, aerial with the street name)
+photos/exterior/garden-summer.webp
+reference/aerial-google.webp

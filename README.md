@@ -73,7 +73,7 @@ importer will be written around the first file that arrives.
 data/home.json      the model: rooms, walls, openings, furniture, site, roof (metres)
 tools/build_home.py builds home.json: the house from the sale plan, the rest from HA
 tools/import_ha.py  reads the Home Assistant dashboard plans (garage, site, furniture hints)
-reference/          the sale plan (salgsplan.png) and an aerial photo
+reference/          the sale plan (salgsplan.png) and the plot sketch
 viewer/index.html   2D + 3D viewer, reads data/home.json
 icons/              app icon (icon.svg, 180/192/512 PNG) and manifest.webmanifest at the root
 scans/              LiDAR room scans (USDZ), one per room
@@ -105,8 +105,9 @@ traced from the same drawing; its door positions agree with these to a few cm.
 4. **3D look**: materials and colours from photos, lighting, a walk‑through camera.
 5. **Redesign**: move and swap furniture, try layouts per room, export back.
 
-Before pushing to GitHub: `photos/exterior/garden-summer.webp` shows family members,
-and the aerial shows the street name; keep the repo private or leave those out.
+Kept out of git (`.gitignore`): `photos/exterior/garden-summer.webp`, which shows
+family members, and `reference/aerial-google.webp`, which shows the street name.
+They stay on the local disk only; the model doesn't need them to build or display.
 
 The Home Assistant dashboard plan (`~/ha/ha-config/build_plan.py`) can later be
 generated from `data/home.json` instead, so both stay in step.
