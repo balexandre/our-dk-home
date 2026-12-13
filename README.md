@@ -5,30 +5,6 @@ estimates to real measurements.
 
 ![status](https://img.shields.io/badge/status-sale%20plan%20%2B%20estimates-7d9fc4)
 
-## View it
-
-Online, through GitHub Pages: <https://balexandre.github.io/our-dk-home/> (Settings → Pages →
-deploy from the `master` branch, root folder).
-
-Locally:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000/viewer/>.
-
-- **2D plan**: rooms with area and size, walls, windows, doors, fixtures, site.
-  Click a room for its dimensions and fixtures. The sidebar gives the gross area
-  (to the outside of the walls, as BBR counts it) and the floor area inside the rooms. `M` measures between two points
-  (snaps to wall ends), `F` fits the view, `Esc` clears.
-- **3D**: the same data extruded: walls with window and door openings, floors,
-  built-in fixtures, plot. "Dollhouse" lowers the walls to look inside.
-- **3D** also has the roof (a gable at each end of the main wing, and one wide gable over
-  the living room and covered terrace), built from the photos.
-- Amber dashed lines mark **estimates**. The sidebar shows how sure each size is: measured,
-  from the sale plan, or estimated.
-
 ## Scanning with LiDAR
 
 Loose furniture (beds, sofas, tables, desks) is left out of the model until the
