@@ -7,6 +7,11 @@ estimates to real measurements.
 
 ## View it
 
+Online, through GitHub Pages: <https://balexandre.github.io/our-dk-home/> (Settings → Pages →
+deploy from the `master` branch, root folder).
+
+Locally:
+
 ```bash
 python3 -m http.server 8000
 ```
