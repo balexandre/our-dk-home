@@ -1,0 +1,2336 @@
+{
+ "meta": {
+  "name": "Home",
+  "units": "m",
+  "frame": "u along the house (outer west corner of the entrance wall -> south-east), v from the entrance wall towards the garden, z up",
+  "north": [
+   -0.539,
+   -0.842
+  ],
+  "ceilingHeight": 2.3,
+  "eaveHeight": 2.5,
+  "outerWall": 0.35,
+  "innerWall": 0.1,
+  "checks": {
+   "outside length (m)": 16.48,
+   "outside depth, main wing (m)": 8.15,
+   "outside depth at the living room (m)": 11.51,
+   "BBR area (m²)": 159
+  },
+  "sources": {
+   "plan": "written size on the sale plan (reference/salgsplan.png)",
+   "drawing": "scaled off the sale plan drawing (about 71 px/m)",
+   "ha": "estimate from the Home Assistant dashboard plan",
+   "aerial": "traced from an aerial photo",
+   "photo": "estimated from a photo",
+   "sketch": "drawn by hand on a screenshot of the plan",
+   "scan": "iPad LiDAR room scan (RoomPlan)",
+   "tape": "measured by hand (tape or laser)",
+   "product": "manufacturer dimensions"
+  }
+ },
+ "rooms": [
+  {
+   "id": "catarina",
+   "name": "Catarina's room",
+   "type": "bedroom",
+   "floor": "wood",
+   "polygon": [
+    [
+     0.35,
+     0.35
+    ],
+    [
+     3.47,
+     0.35
+    ],
+    [
+     3.47,
+     3.75
+    ],
+    [
+     2.0,
+     3.75
+    ],
+    [
+     2.0,
+     4.4
+    ],
+    [
+     0.35,
+     4.4
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "wc",
+   "name": "WC",
+   "type": "bathroom",
+   "floor": "tiles",
+   "polygon": [
+    [
+     3.57,
+     0.35
+    ],
+    [
+     4.99,
+     0.35
+    ],
+    [
+     4.99,
+     2.25
+    ],
+    [
+     4.6,
+     2.25
+    ],
+    [
+     4.6,
+     3.15
+    ],
+    [
+     3.57,
+     3.15
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "entrance",
+   "name": "Entrance",
+   "type": "hall",
+   "floor": "stone",
+   "polygon": [
+    [
+     5.09,
+     0.35
+    ],
+    [
+     6.89,
+     0.35
+    ],
+    [
+     6.89,
+     3.85
+    ],
+    [
+     5.09,
+     3.85
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "hallway",
+   "name": "Hallway",
+   "type": "hall",
+   "floor": "wood",
+   "polygon": [
+    [
+     2.1,
+     3.85
+    ],
+    [
+     3.57,
+     3.85
+    ],
+    [
+     3.57,
+     3.25
+    ],
+    [
+     4.7,
+     3.25
+    ],
+    [
+     4.7,
+     2.3
+    ],
+    [
+     4.99,
+     2.3
+    ],
+    [
+     4.99,
+     3.85
+    ],
+    [
+     6.89,
+     3.85
+    ],
+    [
+     6.89,
+     5.05
+    ],
+    [
+     2.1,
+     5.05
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "andre",
+   "name": "André's room",
+   "type": "bedroom",
+   "floor": "wood",
+   "polygon": [
+    [
+     0.35,
+     4.5
+    ],
+    [
+     2.0,
+     4.5
+    ],
+    [
+     2.0,
+     5.15
+    ],
+    [
+     3.59,
+     5.15
+    ],
+    [
+     3.59,
+     7.8
+    ],
+    [
+     0.35,
+     7.8
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "tiago",
+   "name": "Tiago's room",
+   "type": "bedroom",
+   "floor": "wood",
+   "polygon": [
+    [
+     3.69,
+     5.15
+    ],
+    [
+     6.89,
+     5.15
+    ],
+    [
+     6.89,
+     7.8
+    ],
+    [
+     3.69,
+     7.8
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen",
+   "type": "kitchen",
+   "floor": "tiles",
+   "polygon": [
+    [
+     6.99,
+     0.35
+    ],
+    [
+     12.28,
+     0.35
+    ],
+    [
+     12.28,
+     2.87
+    ],
+    [
+     6.99,
+     2.87
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "living",
+   "name": "Living room",
+   "type": "living",
+   "floor": "wood",
+   "polygon": [
+    [
+     6.99,
+     2.97
+    ],
+    [
+     12.28,
+     2.97
+    ],
+    [
+     12.28,
+     11.16
+    ],
+    [
+     6.99,
+     11.16
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "utility",
+   "name": "Utility room",
+   "type": "utility",
+   "floor": "tiles",
+   "polygon": [
+    [
+     12.38,
+     0.35
+    ],
+    [
+     16.13,
+     0.35
+    ],
+    [
+     16.13,
+     2.65
+    ],
+    [
+     12.38,
+     2.65
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "bathroom",
+   "name": "Bathroom",
+   "type": "bathroom",
+   "floor": "tiles",
+   "polygon": [
+    [
+     12.38,
+     2.75
+    ],
+    [
+     16.13,
+     2.75
+    ],
+    [
+     16.13,
+     4.45
+    ],
+    [
+     13.13,
+     4.45
+    ],
+    [
+     13.13,
+     3.8
+    ],
+    [
+     12.38,
+     3.8
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "bedroom",
+   "name": "Main bedroom",
+   "type": "bedroom",
+   "floor": "wood",
+   "polygon": [
+    [
+     12.38,
+     4.55
+    ],
+    [
+     16.13,
+     4.55
+    ],
+    [
+     16.13,
+     7.8
+    ],
+    [
+     12.38,
+     7.8
+    ]
+   ],
+   "source": "plan"
+  },
+  {
+   "id": "garage",
+   "name": "Garage",
+   "type": "garage",
+   "floor": "concrete",
+   "polygon": [
+    [
+     16.48,
+     -7.098
+    ],
+    [
+     26.762,
+     -7.098
+    ],
+    [
+     26.762,
+     -1.99
+    ],
+    [
+     16.48,
+     -1.99
+    ]
+   ],
+   "source": "ha"
+  },
+  {
+   "id": "office",
+   "name": "Office",
+   "type": "office",
+   "floor": "concrete",
+   "polygon": [
+    [
+     26.762,
+     -7.098
+    ],
+    [
+     30.543,
+     -7.098
+    ],
+    [
+     30.543,
+     -1.99
+    ],
+    [
+     26.762,
+     -1.99
+    ]
+   ],
+   "source": "ha"
+  }
+ ],
+ "walls": [
+  {
+   "id": "w1",
+   "kind": "exterior",
+   "a": [
+    0.175,
+    0.175
+   ],
+   "b": [
+    16.305,
+    0.175
+   ],
+   "thickness": 0.35,
+   "height": 2.5,
+   "source": "plan"
+  },
+  {
+   "id": "w2",
+   "kind": "exterior",
+   "a": [
+    16.305,
+    0.175
+   ],
+   "b": [
+    16.305,
+    7.975
+   ],
+   "thickness": 0.35,
+   "height": 2.5,
+   "source": "plan"
+  },
+  {
+   "id": "w3",
+   "kind": "exterior",
+   "a": [
+    16.305,
+    7.975
+   ],
+   "b": [
+    12.455,
+    7.975
+   ],
+   "thickness": 0.35,
+   "height": 2.5,
+   "source": "plan"
+  },
+  {
+   "id": "w4",
+   "kind": "exterior",
+   "a": [
+    12.455,
+    7.975
+   ],
+   "b": [
+    12.455,
+    11.335
+   ],
+   "thickness": 0.35,
+   "height": 2.5,
+   "source": "plan"
+  },
+  {
+   "id": "w5",
+   "kind": "exterior",
+   "a": [
+    12.455,
+    11.335
+   ],
+   "b": [
+    6.815,
+    11.335
+   ],
+   "thickness": 0.35,
+   "height": 2.5,
+   "source": "plan"
+  },
+  {
+   "id": "w6",
+   "kind": "exterior",
+   "a": [
+    6.815,
+    11.335
+   ],
+   "b": [
+    6.815,
+    7.975
+   ],
+   "thickness": 0.35,
+   "height": 2.5,
+   "source": "plan"
+  },
+  {
+   "id": "w7",
+   "kind": "exterior",
+   "a": [
+    6.815,
+    7.975
+   ],
+   "b": [
+    0.175,
+    7.975
+   ],
+   "thickness": 0.35,
+   "height": 2.5,
+   "source": "plan"
+  },
+  {
+   "id": "w8",
+   "kind": "exterior",
+   "a": [
+    0.175,
+    7.975
+   ],
+   "b": [
+    0.175,
+    0.175
+   ],
+   "thickness": 0.35,
+   "height": 2.5,
+   "source": "plan"
+  },
+  {
+   "id": "w9",
+   "kind": "interior",
+   "a": [
+    3.52,
+    0.35
+   ],
+   "b": [
+    3.52,
+    3.8
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w10",
+   "kind": "interior",
+   "a": [
+    5.04,
+    0.35
+   ],
+   "b": [
+    5.04,
+    3.8
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w11",
+   "kind": "interior",
+   "a": [
+    3.52,
+    3.2
+   ],
+   "b": [
+    4.65,
+    3.2
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w12",
+   "kind": "interior",
+   "a": [
+    4.65,
+    2.3
+   ],
+   "b": [
+    4.65,
+    3.2
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w13",
+   "kind": "interior",
+   "a": [
+    4.65,
+    2.3
+   ],
+   "b": [
+    5.04,
+    2.3
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w14",
+   "kind": "interior",
+   "a": [
+    2.05,
+    3.8
+   ],
+   "b": [
+    3.52,
+    3.8
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w15",
+   "kind": "interior",
+   "a": [
+    2.05,
+    3.8
+   ],
+   "b": [
+    2.05,
+    5.1
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w16",
+   "kind": "interior",
+   "a": [
+    0.35,
+    4.45
+   ],
+   "b": [
+    2.05,
+    4.45
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w17",
+   "kind": "interior",
+   "a": [
+    2.05,
+    5.1
+   ],
+   "b": [
+    6.94,
+    5.1
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w18",
+   "kind": "interior",
+   "a": [
+    3.64,
+    5.1
+   ],
+   "b": [
+    3.64,
+    7.8
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w19",
+   "kind": "interior",
+   "a": [
+    6.94,
+    0.35
+   ],
+   "b": [
+    6.94,
+    7.8
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w20",
+   "kind": "interior",
+   "a": [
+    6.94,
+    2.92
+   ],
+   "b": [
+    12.33,
+    2.92
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w21",
+   "kind": "interior",
+   "a": [
+    12.33,
+    0.35
+   ],
+   "b": [
+    12.33,
+    7.8
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w22",
+   "kind": "interior",
+   "a": [
+    12.33,
+    2.7
+   ],
+   "b": [
+    16.13,
+    2.7
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w23",
+   "kind": "interior",
+   "a": [
+    13.13,
+    4.5
+   ],
+   "b": [
+    16.13,
+    4.5
+   ],
+   "thickness": 0.1,
+   "height": null,
+   "source": "plan"
+  },
+  {
+   "id": "w24",
+   "kind": "garage",
+   "a": [
+    16.48,
+    -7.098
+   ],
+   "b": [
+    30.543,
+    -7.098
+   ],
+   "thickness": 0.25,
+   "height": 2.6,
+   "source": "ha"
+  },
+  {
+   "id": "w25",
+   "kind": "garage",
+   "a": [
+    30.543,
+    -7.098
+   ],
+   "b": [
+    30.543,
+    -1.99
+   ],
+   "thickness": 0.25,
+   "height": 2.6,
+   "source": "ha"
+  },
+  {
+   "id": "w26",
+   "kind": "garage",
+   "a": [
+    30.543,
+    -1.99
+   ],
+   "b": [
+    16.48,
+    -1.99
+   ],
+   "thickness": 0.25,
+   "height": 2.6,
+   "source": "ha"
+  },
+  {
+   "id": "w27",
+   "kind": "garage",
+   "a": [
+    16.48,
+    -1.99
+   ],
+   "b": [
+    16.48,
+    -7.098
+   ],
+   "thickness": 0.25,
+   "height": 2.6,
+   "source": "ha"
+  },
+  {
+   "id": "w28",
+   "kind": "interior",
+   "a": [
+    26.762,
+    -7.098
+   ],
+   "b": [
+    26.762,
+    -3.516
+   ],
+   "thickness": 0.1,
+   "height": 2.6,
+   "source": "ha"
+  },
+  {
+   "id": "w29",
+   "kind": "interior",
+   "a": [
+    26.762,
+    -2.604
+   ],
+   "b": [
+    26.762,
+    -1.99
+   ],
+   "thickness": 0.1,
+   "height": 2.6,
+   "source": "ha"
+  },
+  {
+   "id": "w30",
+   "kind": "garden",
+   "a": [
+    16.48,
+    -1.99
+   ],
+   "b": [
+    16.48,
+    0
+   ],
+   "thickness": 0.25,
+   "height": 1.9,
+   "source": "ha"
+  }
+ ],
+ "openings": [
+  {
+   "id": "o1",
+   "kind": "window",
+   "a": [
+    1.13,
+    0.175
+   ],
+   "b": [
+    2.48,
+    0.175
+   ],
+   "sill": 0.85,
+   "head": 2.1,
+   "room": "catarina",
+   "source": "drawing"
+  },
+  {
+   "id": "o2",
+   "kind": "window",
+   "a": [
+    4.08,
+    0.175
+   ],
+   "b": [
+    4.61,
+    0.175
+   ],
+   "sill": 1.2,
+   "head": 2.1,
+   "room": "wc",
+   "source": "drawing"
+  },
+  {
+   "id": "o3",
+   "kind": "window",
+   "a": [
+    5.15,
+    0.175
+   ],
+   "b": [
+    5.43,
+    0.175
+   ],
+   "sill": 0.3,
+   "head": 2.1,
+   "room": "entrance",
+   "note": "side light",
+   "source": "drawing"
+  },
+  {
+   "id": "o4",
+   "kind": "front-door",
+   "a": [
+    5.53,
+    0.175
+   ],
+   "b": [
+    6.38,
+    0.175
+   ],
+   "sill": 0,
+   "head": 2.05,
+   "hinge": "a",
+   "side": 1,
+   "source": "drawing"
+  },
+  {
+   "id": "o5",
+   "kind": "window",
+   "a": [
+    6.45,
+    0.175
+   ],
+   "b": [
+    6.78,
+    0.175
+   ],
+   "sill": 0.3,
+   "head": 2.1,
+   "room": "entrance",
+   "note": "side light",
+   "source": "drawing"
+  },
+  {
+   "id": "o6",
+   "kind": "window",
+   "a": [
+    7.93,
+    0.175
+   ],
+   "b": [
+    9.18,
+    0.175
+   ],
+   "sill": 1.0,
+   "head": 2.1,
+   "room": "kitchen",
+   "source": "drawing"
+  },
+  {
+   "id": "o7",
+   "kind": "window",
+   "a": [
+    10.5,
+    0.175
+   ],
+   "b": [
+    11.82,
+    0.175
+   ],
+   "sill": 1.0,
+   "head": 2.1,
+   "room": "kitchen",
+   "source": "drawing"
+  },
+  {
+   "id": "o8",
+   "kind": "door",
+   "a": [
+    13.11,
+    0.175
+   ],
+   "b": [
+    13.96,
+    0.175
+   ],
+   "sill": 0,
+   "head": 2.05,
+   "hinge": "a",
+   "side": 1,
+   "note": "utility room, outside door",
+   "source": "drawing"
+  },
+  {
+   "id": "o9",
+   "kind": "window",
+   "a": [
+    16.305,
+    0.77
+   ],
+   "b": [
+    16.305,
+    2.11
+   ],
+   "sill": 0.9,
+   "head": 2.1,
+   "room": "utility",
+   "source": "drawing"
+  },
+  {
+   "id": "o10",
+   "kind": "window",
+   "a": [
+    16.305,
+    2.88
+   ],
+   "b": [
+    16.305,
+    4.29
+   ],
+   "sill": 0.9,
+   "head": 2.1,
+   "room": "bathroom",
+   "source": "drawing"
+  },
+  {
+   "id": "o11",
+   "kind": "window",
+   "a": [
+    16.305,
+    5.56
+   ],
+   "b": [
+    16.305,
+    6.9
+   ],
+   "sill": 0.9,
+   "head": 2.1,
+   "room": "bedroom",
+   "source": "drawing"
+  },
+  {
+   "id": "o12",
+   "kind": "window",
+   "a": [
+    1.27,
+    7.975
+   ],
+   "b": [
+    2.41,
+    7.975
+   ],
+   "sill": 0.85,
+   "head": 2.1,
+   "room": "andre",
+   "source": "drawing"
+  },
+  {
+   "id": "o13",
+   "kind": "window",
+   "a": [
+    4.39,
+    7.975
+   ],
+   "b": [
+    5.39,
+    7.975
+   ],
+   "sill": 0.85,
+   "head": 2.1,
+   "room": "tiago",
+   "source": "drawing"
+  },
+  {
+   "id": "o14",
+   "kind": "door",
+   "a": [
+    12.455,
+    8.1
+   ],
+   "b": [
+    12.455,
+    8.87
+   ],
+   "sill": 0,
+   "head": 2.05,
+   "hinge": "a",
+   "side": -1,
+   "note": "to the covered terrace",
+   "source": "drawing"
+  },
+  {
+   "id": "o15",
+   "kind": "window",
+   "a": [
+    12.455,
+    9.01
+   ],
+   "b": [
+    12.455,
+    10.14
+   ],
+   "sill": 0.9,
+   "head": 2.1,
+   "room": "living",
+   "source": "drawing"
+  },
+  {
+   "id": "o16",
+   "kind": "window",
+   "a": [
+    7.87,
+    11.335
+   ],
+   "b": [
+    11.34,
+    11.335
+   ],
+   "sill": 0.25,
+   "head": 2.2,
+   "room": "living",
+   "note": "glass front to the garden",
+   "source": "drawing"
+  },
+  {
+   "id": "o17",
+   "kind": "door",
+   "a": [
+    5.04,
+    0.65
+   ],
+   "b": [
+    5.04,
+    1.35
+   ],
+   "sill": 0,
+   "head": 2.0,
+   "hinge": "b",
+   "side": 1,
+   "note": "WC",
+   "source": "drawing"
+  },
+  {
+   "id": "o18",
+   "kind": "door",
+   "a": [
+    2.48,
+    3.8
+   ],
+   "b": [
+    3.25,
+    3.8
+   ],
+   "sill": 0,
+   "head": 2.0,
+   "hinge": "b",
+   "side": -1,
+   "note": "Catarina",
+   "source": "drawing"
+  },
+  {
+   "id": "o19",
+   "kind": "door",
+   "a": [
+    2.62,
+    5.1
+   ],
+   "b": [
+    3.37,
+    5.1
+   ],
+   "sill": 0,
+   "head": 2.0,
+   "hinge": "b",
+   "side": 1,
+   "note": "André",
+   "source": "drawing"
+  },
+  {
+   "id": "o20",
+   "kind": "door",
+   "a": [
+    3.93,
+    5.1
+   ],
+   "b": [
+    4.68,
+    5.1
+   ],
+   "sill": 0,
+   "head": 2.0,
+   "hinge": "a",
+   "side": 1,
+   "note": "Tiago",
+   "source": "drawing"
+  },
+  {
+   "id": "o21",
+   "kind": "door",
+   "a": [
+    6.94,
+    3.52
+   ],
+   "b": [
+    6.94,
+    4.3
+   ],
+   "sill": 0,
+   "head": 2.0,
+   "hinge": "b",
+   "side": -1,
+   "note": "hallway to living room, glazed",
+   "source": "drawing"
+  },
+  {
+   "id": "o22",
+   "kind": "arch",
+   "a": [
+    8.56,
+    2.92
+   ],
+   "b": [
+    9.31,
+    2.92
+   ],
+   "sill": 0,
+   "head": 2.05,
+   "note": "open brick arch, no door",
+   "source": "drawing"
+  },
+  {
+   "id": "o23",
+   "kind": "door",
+   "a": [
+    12.33,
+    1.8
+   ],
+   "b": [
+    12.33,
+    2.5
+   ],
+   "sill": 0,
+   "head": 2.0,
+   "hinge": "b",
+   "side": -1,
+   "note": "kitchen to utility room",
+   "source": "drawing"
+  },
+  {
+   "id": "o24",
+   "kind": "door",
+   "a": [
+    12.33,
+    4.65
+   ],
+   "b": [
+    12.33,
+    5.43
+   ],
+   "sill": 0,
+   "head": 2.0,
+   "hinge": "a",
+   "side": -1,
+   "note": "living room to main bedroom",
+   "source": "drawing"
+  },
+  {
+   "id": "o25",
+   "kind": "door",
+   "a": [
+    13.27,
+    4.5
+   ],
+   "b": [
+    14.0,
+    4.5
+   ],
+   "sill": 0,
+   "head": 2.0,
+   "hinge": "a",
+   "side": -1,
+   "note": "main bedroom to bathroom",
+   "source": "drawing"
+  },
+  {
+   "id": "o26",
+   "kind": "garage-door",
+   "a": [
+    16.48,
+    -5.804
+   ],
+   "b": [
+    16.48,
+    -3.317
+   ],
+   "sill": 0,
+   "head": 2.2,
+   "note": "garage door, faces the driveway",
+   "source": "ha"
+  },
+  {
+   "id": "o27",
+   "kind": "door",
+   "a": [
+    16.48,
+    -1.459
+   ],
+   "b": [
+    16.48,
+    -0.531
+   ],
+   "sill": 0,
+   "head": 1.9,
+   "note": "metal gate in the arched garden wall",
+   "source": "ha"
+  },
+  {
+   "id": "o28",
+   "kind": "door",
+   "a": [
+    28.205,
+    -1.99
+   ],
+   "b": [
+    29.1,
+    -1.99
+   ],
+   "sill": 0,
+   "head": 2.05,
+   "note": "office door from the yard",
+   "source": "ha"
+  },
+  {
+   "id": "o29",
+   "kind": "door",
+   "a": [
+    26.762,
+    -3.516
+   ],
+   "b": [
+    26.762,
+    -2.604
+   ],
+   "sill": 0,
+   "head": 2.0,
+   "note": "garage to office",
+   "source": "ha"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "kitchen-run-front",
+   "name": "Counter",
+   "room": "kitchen",
+   "kind": "counter",
+   "x": 8.98,
+   "y": 0.65,
+   "w": 2.78,
+   "d": 0.6,
+   "h": 0.9,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "kitchen-run-side",
+   "name": "Counter",
+   "room": "kitchen",
+   "kind": "counter",
+   "x": 7.29,
+   "y": 1.61,
+   "w": 0.6,
+   "d": 2.52,
+   "h": 0.9,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "kitchen-sink",
+   "name": "Sink",
+   "room": "kitchen",
+   "kind": "sink",
+   "x": 8.595,
+   "y": 0.65,
+   "w": 0.63,
+   "d": 0.44,
+   "h": 0.02,
+   "z": 0.9,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "hob",
+   "name": "Hob",
+   "room": "kitchen",
+   "kind": "hob",
+   "x": 9.56,
+   "y": 0.65,
+   "w": 0.62,
+   "d": 0.5,
+   "h": 0.02,
+   "z": 0.9,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "bryggers-tall",
+   "name": "Tall cupboards",
+   "room": "utility",
+   "kind": "storage",
+   "x": 12.605,
+   "y": 0.915,
+   "w": 0.45,
+   "d": 1.13,
+   "h": 2.1,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "washer",
+   "name": "Washing machine",
+   "room": "utility",
+   "kind": "appliance",
+   "x": 15.83,
+   "y": 0.685,
+   "w": 0.6,
+   "d": 0.57,
+   "h": 0.85,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "utility-sink",
+   "name": "Sink",
+   "room": "utility",
+   "kind": "counter",
+   "x": 15.83,
+   "y": 1.325,
+   "w": 0.6,
+   "d": 0.65,
+   "h": 0.9,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "dryer",
+   "name": "Dryer",
+   "room": "utility",
+   "kind": "appliance",
+   "x": 15.83,
+   "y": 2.35,
+   "w": 0.6,
+   "d": 0.6,
+   "h": 0.85,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "loft-hatch",
+   "name": "Loft hatch 65 × 117",
+   "room": "utility",
+   "kind": "hatch",
+   "x": 13.885,
+   "y": 2.275,
+   "w": 1.17,
+   "d": 0.65,
+   "h": 0.01,
+   "z": 2.29,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "wc-basin",
+   "name": "Basin",
+   "room": "wc",
+   "kind": "sink",
+   "x": 3.77,
+   "y": 0.875,
+   "w": 0.4,
+   "d": 0.45,
+   "h": 0.85,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "wc-toilet",
+   "name": "Toilet",
+   "room": "wc",
+   "kind": "toilet",
+   "x": 3.895,
+   "y": 1.64,
+   "w": 0.65,
+   "d": 0.38,
+   "h": 0.4,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "gang-cupboard-1",
+   "name": "Cupboard",
+   "room": "hallway",
+   "kind": "storage",
+   "x": 4.085,
+   "y": 3.5,
+   "w": 1.03,
+   "d": 0.5,
+   "h": 2.1,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "gang-cupboard-2",
+   "name": "Cupboard",
+   "room": "hallway",
+   "kind": "storage",
+   "x": 4.845,
+   "y": 3.025,
+   "w": 0.29,
+   "d": 1.45,
+   "h": 2.1,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "wardrobe-catarina",
+   "name": "Wardrobe",
+   "room": "catarina",
+   "kind": "storage",
+   "x": 1.16,
+   "y": 4.1,
+   "w": 1.62,
+   "d": 0.6,
+   "h": 2.1,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "wardrobe-andre",
+   "name": "Wardrobe",
+   "room": "andre",
+   "kind": "storage",
+   "x": 1.16,
+   "y": 4.8,
+   "w": 1.62,
+   "d": 0.6,
+   "h": 2.1,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "wardrobe-tiago",
+   "name": "Wardrobe",
+   "room": "tiago",
+   "kind": "storage",
+   "x": 3.97,
+   "y": 7.2,
+   "w": 0.56,
+   "d": 1.2,
+   "h": 2.1,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "wardrobe-main",
+   "name": "Wardrobe",
+   "room": "bedroom",
+   "kind": "storage",
+   "x": 12.68,
+   "y": 6.7,
+   "w": 0.6,
+   "d": 2.2,
+   "h": 2.1,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "bad-cupboard",
+   "name": "Cupboard",
+   "room": "bathroom",
+   "kind": "storage",
+   "x": 12.755,
+   "y": 4.175,
+   "w": 0.75,
+   "d": 0.75,
+   "h": 2.3,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "bad-basin",
+   "name": "Basin",
+   "room": "bathroom",
+   "kind": "sink",
+   "x": 14.26,
+   "y": 2.975,
+   "w": 0.6,
+   "d": 0.45,
+   "h": 0.85,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "bad-toilet",
+   "name": "Toilet",
+   "room": "bathroom",
+   "kind": "toilet",
+   "x": 14.92,
+   "y": 3.075,
+   "w": 0.38,
+   "d": 0.65,
+   "h": 0.4,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "bathtub",
+   "name": "Bathtub",
+   "room": "bathroom",
+   "kind": "bath",
+   "x": 15.78,
+   "y": 3.615,
+   "w": 0.7,
+   "d": 1.63,
+   "h": 0.55,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "stove",
+   "name": "Wood stove (unused)",
+   "room": "living",
+   "kind": "stove",
+   "x": 7.29,
+   "y": 10.0,
+   "w": 0.6,
+   "d": 1.1,
+   "h": 1.2,
+   "z": 0,
+   "rot": 0,
+   "source": "drawing"
+  },
+  {
+   "id": "bed-catarina",
+   "name": "Bed",
+   "room": "catarina",
+   "kind": "bed",
+   "x": 1.325,
+   "y": 1.649,
+   "w": 1.41,
+   "d": 2.156,
+   "h": 0.5,
+   "z": 0,
+   "rot": 0,
+   "source": "ha"
+  },
+  {
+   "id": "bed-andre",
+   "name": "Bed",
+   "room": "andre",
+   "kind": "bed",
+   "x": 1.575,
+   "y": 7.092,
+   "w": 2.073,
+   "d": 1.028,
+   "h": 0.5,
+   "z": 0,
+   "rot": 0,
+   "source": "ha"
+  },
+  {
+   "id": "desk-andre",
+   "name": "Gaming desk",
+   "room": "andre",
+   "kind": "desk",
+   "x": 3.077,
+   "y": 5.787,
+   "w": 0.746,
+   "d": 1.161,
+   "h": 0.75,
+   "z": 0,
+   "rot": 0,
+   "source": "ha"
+  },
+  {
+   "id": "bed-tiago",
+   "name": "Bed",
+   "room": "tiago",
+   "kind": "bed",
+   "x": 5.97,
+   "y": 6.592,
+   "w": 1.41,
+   "d": 2.073,
+   "h": 0.5,
+   "z": 0,
+   "rot": 0,
+   "source": "ha"
+  },
+  {
+   "id": "bed-main",
+   "name": "Double bed",
+   "room": "bedroom",
+   "kind": "bed",
+   "x": 14.905,
+   "y": 5.85,
+   "w": 2.156,
+   "d": 1.99,
+   "h": 0.5,
+   "z": 0,
+   "rot": 0,
+   "source": "ha"
+  },
+  {
+   "id": "dining-table",
+   "name": "Dining table",
+   "room": "living",
+   "kind": "table",
+   "x": 9.8,
+   "y": 9.979,
+   "w": 1.824,
+   "d": 0.995,
+   "h": 0.75,
+   "z": 0,
+   "rot": 0,
+   "source": "ha"
+  },
+  {
+   "id": "sofa",
+   "name": "Sofa",
+   "room": "living",
+   "kind": "sofa",
+   "x": 10.796,
+   "y": 6.592,
+   "w": 1.128,
+   "d": 2.322,
+   "h": 0.85,
+   "z": 0,
+   "rot": 0,
+   "source": "ha"
+  },
+  {
+   "id": "coffee-table",
+   "name": "Coffee table",
+   "room": "living",
+   "kind": "table",
+   "x": 9.28,
+   "y": 6.592,
+   "w": 0.9,
+   "d": 0.9,
+   "h": 0.45,
+   "z": 0,
+   "rot": 0,
+   "source": "photo",
+   "shape": "round",
+   "note": "round, white top, wooden legs (photo)"
+  },
+  {
+   "id": "tv",
+   "name": "LG OLED 77\"",
+   "room": "living",
+   "kind": "tv",
+   "x": 7.02,
+   "y": 6.592,
+   "w": 0.06,
+   "d": 1.72,
+   "h": 0.99,
+   "z": 0.9,
+   "rot": 0,
+   "source": "ha",
+   "note": "LG OLED77: 1722 × 991 mm (spec); on the wall to Tiago, height from HA"
+  },
+  {
+   "id": "av-receiver",
+   "name": "Yamaha AV receiver",
+   "room": "living",
+   "kind": "media",
+   "x": 7.464,
+   "y": 6.592,
+   "w": 0.365,
+   "d": 0.829,
+   "h": 0.45,
+   "z": 0,
+   "rot": 0,
+   "source": "ha"
+  },
+  {
+   "id": "desk-office",
+   "name": "Office desk",
+   "room": "office",
+   "kind": "desk",
+   "x": 28.172,
+   "y": -6.401,
+   "w": 2.156,
+   "d": 0.73,
+   "h": 0.75,
+   "z": 0,
+   "rot": 0,
+   "source": "ha"
+  },
+  {
+   "id": "office-heat-pump",
+   "name": "Heat pump outdoor unit",
+   "room": "bike-shelter",
+   "kind": "appliance",
+   "x": 30.87,
+   "y": -2.89,
+   "w": 0.3,
+   "d": 0.8,
+   "h": 0.55,
+   "z": 0.05,
+   "rot": 0,
+   "source": "photo",
+   "note": "office's air-to-air heat pump, on the east end wall"
+  },
+  {
+   "id": "patio-table",
+   "name": "Outdoor dining table",
+   "room": "patio",
+   "kind": "table",
+   "x": 9.6,
+   "y": 13.3,
+   "w": 0.9,
+   "d": 1.8,
+   "h": 0.75,
+   "z": 0,
+   "rot": 0,
+   "source": "photo",
+   "note": "summer only (photos/exterior/garden-summer.webp)"
+  },
+  {
+   "id": "kallax",
+   "name": "KALLAX 2×2",
+   "room": "living",
+   "kind": "storage",
+   "x": 7.84,
+   "y": 3.17,
+   "w": 0.77,
+   "d": 0.39,
+   "h": 0.77,
+   "z": 0,
+   "rot": 0,
+   "note": "IKEA KALLAX 77×39×77 cm; left of the arch (photos/living/arch-to-kitchen.webp)",
+   "source": "photo"
+  },
+  {
+   "id": "wing-chair",
+   "name": "Wing chair",
+   "room": "living",
+   "kind": "chair",
+   "x": 11.4,
+   "y": 3.65,
+   "w": 0.82,
+   "d": 0.96,
+   "h": 1.01,
+   "z": 0,
+   "rot": -30,
+   "note": "grey wing chair, looks like IKEA STRANDMON 82×96×101 cm",
+   "source": "photo"
+  }
+ ],
+ "site": {
+  "plot": {
+   "polygon": [
+    [
+     -4.47,
+     -7.28
+    ],
+    [
+     33.48,
+     -7.28
+    ],
+    [
+     33.48,
+     7.86
+    ],
+    [
+     33.04,
+     8.82
+    ],
+    [
+     32.78,
+     9.78
+    ],
+    [
+     32.46,
+     10.73
+    ],
+    [
+     31.88,
+     11.69
+    ],
+    [
+     31.05,
+     12.65
+    ],
+    [
+     30.48,
+     13.35
+    ],
+    [
+     28.88,
+     14.89
+    ],
+    [
+     27.28,
+     16.17
+    ],
+    [
+     25.69,
+     17.06
+    ],
+    [
+     24.09,
+     17.64
+    ],
+    [
+     22.49,
+     18.34
+    ],
+    [
+     20.89,
+     18.98
+    ],
+    [
+     19.3,
+     19.36
+    ],
+    [
+     17.7,
+     19.62
+    ],
+    [
+     16.1,
+     19.68
+    ],
+    [
+     12.91,
+     19.68
+    ],
+    [
+     9.71,
+     20.0
+    ],
+    [
+     6.52,
+     20.38
+    ],
+    [
+     3.32,
+     20.51
+    ],
+    [
+     0.13,
+     20.7
+    ],
+    [
+     -4.47,
+     20.7
+    ]
+   ],
+   "source": "sketch"
+  },
+  "areas": [
+   {
+    "id": "driveway",
+    "name": "Driveway",
+    "kind": "paving",
+    "polygon": [
+     [
+      -4.47,
+      -7.098
+     ],
+     [
+      16.2,
+      -7.098
+     ],
+     [
+      16.2,
+      0
+     ],
+     [
+      -4.47,
+      0
+     ]
+    ],
+    "source": "ha"
+   },
+   {
+    "id": "terrace",
+    "name": "Covered terrace",
+    "kind": "deck",
+    "polygon": [
+     [
+      12.63,
+      8.15
+     ],
+     [
+      14.63,
+      8.15
+     ],
+     [
+      14.63,
+      11.51
+     ],
+     [
+      12.63,
+      11.51
+     ]
+    ],
+    "source": "ha"
+   },
+   {
+    "id": "yard",
+    "name": "Yard",
+    "kind": "paving",
+    "polygon": [
+     [
+      16.48,
+      -1.99
+     ],
+     [
+      30.543,
+      -1.99
+     ],
+     [
+      29.743,
+      6.2
+     ],
+     [
+      19.68,
+      6.2
+     ],
+     [
+      16.48,
+      4.2
+     ]
+    ],
+    "source": "ha"
+   },
+   {
+    "id": "bike-shelter",
+    "name": "Bike shelter",
+    "kind": "paving",
+    "source": "photo",
+    "polygon": [
+     [
+      30.668,
+      -7.098
+     ],
+     [
+      33.48,
+      -7.098
+     ],
+     [
+      33.48,
+      -1.99
+     ],
+     [
+      30.668,
+      -1.99
+     ]
+    ]
+   },
+   {
+    "id": "patio",
+    "name": "Patio",
+    "kind": "paving",
+    "source": "photo",
+    "polygon": [
+     [
+      14.8,
+      11.51
+     ],
+     [
+      14.65,
+      12.49
+     ],
+     [
+      14.22,
+      13.41
+     ],
+     [
+      13.54,
+      14.2
+     ],
+     [
+      12.65,
+      14.8
+     ],
+     [
+      11.61,
+      15.18
+     ],
+     [
+      10.5,
+      15.31
+     ],
+     [
+      9.39,
+      15.18
+     ],
+     [
+      8.35,
+      14.8
+     ],
+     [
+      7.46,
+      14.2
+     ],
+     [
+      6.78,
+      13.41
+     ],
+     [
+      6.35,
+      12.49
+     ],
+     [
+      6.2,
+      11.51
+     ]
+    ]
+   }
+  ],
+  "fences": [
+   {
+    "id": "fence-east",
+    "name": "Fence",
+    "kind": "fence",
+    "h": 1.8,
+    "source": "photo",
+    "points": [
+     [
+      33.48,
+      -7.28
+     ],
+     [
+      33.48,
+      7.86
+     ],
+     [
+      33.04,
+      8.82
+     ],
+     [
+      32.78,
+      9.78
+     ],
+     [
+      32.46,
+      10.73
+     ],
+     [
+      31.88,
+      11.69
+     ],
+     [
+      31.05,
+      12.65
+     ],
+     [
+      30.48,
+      13.35
+     ]
+    ]
+   },
+   {
+    "id": "hedge-north",
+    "name": "Hedge",
+    "kind": "hedge",
+    "h": 2.0,
+    "source": "photo",
+    "points": [
+     [
+      30.668,
+      -7.28
+     ],
+     [
+      33.48,
+      -7.28
+     ]
+    ]
+   }
+  ],
+  "plants": [
+   {
+    "id": "shrub-w",
+    "name": "Box shrub",
+    "x": 7.2,
+    "y": 12.3,
+    "d": 1.5,
+    "h": 1.5,
+    "source": "photo"
+   },
+   {
+    "id": "shrub-e",
+    "name": "Box shrub",
+    "x": 12.1,
+    "y": 12.3,
+    "d": 1.5,
+    "h": 1.5,
+    "source": "photo"
+   }
+  ],
+  "roof": {
+   "pitch": 30,
+   "eave": 2.5,
+   "overhang": 0.45,
+   "source": "photo",
+   "parts": [
+    {
+     "id": "main",
+     "ridge": "u",
+     "box": [
+      -0.45,
+      -0.45,
+      16.93,
+      8.6
+     ],
+     "ends": {
+      "west": "gable",
+      "east": "gable"
+     }
+    },
+    {
+     "id": "living",
+     "ridge": "v",
+     "box": [
+      6.19,
+      4.075,
+      15.23,
+      11.96
+     ],
+     "ends": {
+      "south": "gable"
+     }
+    },
+    {
+     "id": "garage",
+     "flat": true,
+     "box": [
+      16.28,
+      -7.298,
+      30.743,
+      -1.79
+     ],
+     "height": 2.6
+    }
+   ],
+   "posts": [
+    [
+     14.63,
+     11.51
+    ],
+    [
+     31.02,
+     -7.0,
+     2.56
+    ],
+    [
+     31.02,
+     -4.54,
+     2.56
+    ],
+    [
+     31.02,
+     -2.09,
+     2.56
+    ],
+    [
+     33.08,
+     -7.0,
+     2.31
+    ],
+    [
+     33.08,
+     -4.54,
+     2.31
+    ],
+    [
+     33.08,
+     -2.09,
+     2.31
+    ]
+   ],
+   "leanTos": [
+    {
+     "id": "bike-shelter",
+     "box": [
+      30.668,
+      -7.098,
+      33.18,
+      -1.99
+     ],
+     "high": 2.6,
+     "low": 2.3,
+     "material": "clear corrugated polycarbonate",
+     "source": "photo"
+    }
+   ],
+   "chimneys": [
+    {
+     "x": 7.3,
+     "y": 10.0,
+     "w": 0.55,
+     "d": 0.7,
+     "top": 5.3
+    }
+   ],
+   "note": "red and white striped awning over the glass front (photos/exterior/garden-summer.webp)"
+  }
+ }
+}

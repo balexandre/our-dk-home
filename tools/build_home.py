@@ -1,0 +1,403 @@
+"""Build data/home.json: the house from the sale plan, the rest from Home Assistant.
+
+House: reference/salgsplan.png, the estate agent's drawing with written interior
+room sizes (metres) and 2.30 m ceilings. The written sizes add up exactly:
+  front row   3.12 + 0.10 + 1.42 + 0.10 + 1.80 = 6.54
+  garden row  3.24 + 0.10 + 3.21               = 6.55
+  every room on the right-hand side reaches 7.45 m from the front wall
+so rooms and walls are placed from those numbers (source "plan"). Doors, windows
+and built-in furniture that have no written size are scaled off the drawing at
+about 71 px/m (source "drawing"), checked against the tracing in the
+hr-ventilation-plan repo, which agrees to within a few centimetres.
+
+Garage, office, garden wall, driveway, yard and plot still come from the Home
+Assistant plans (tools/import_ha.py), as do the loose furniture positions.
+
+Frame, in metres: u along the house from the outer west corner of the entrance
+wall towards the south-east, v from that wall towards the garden, z up.
+The script works in interior coordinates (i, j) measured from the inner faces of
+the west and front walls, and adds EXT to get (u, v).
+
+Run with --force to overwrite data/home.json.
+"""
+import json, math, pathlib, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import import_ha as ha  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# The one unknown that moves everything: outer wall thickness. Clues so far:
+#   0.28  if the house is 16.34 m long (HA plan notes)
+#   0.35  typical Danish cavity wall of the period
+#   0.43  if the BBR area of 159 m² (measured to the outside) is exact
+# A tape measure at a window reveal settles it (CAPTURE.md, step 1).
+EXT = 0.35
+INT = 0.10
+CEILING = 2.30          # written on the plan (Kitchen, Living)
+EAVE = 2.50             # top of the outer walls, under the roof edge (estimate)
+
+
+def P(i, j):
+    return [round(EXT + i, 3), round(EXT + j, 3)]
+
+
+def poly(*pts):
+    return [P(i, j) for i, j in pts]
+
+
+def rect(i0, j0, i1, j1):
+    return poly((i0, j0), (i1, j0), (i1, j1), (i0, j1))
+
+
+# ------------------------------------------------------------------ rooms (interior coordinates)
+W = 15.78   # inside length: 3.12+1.42+1.80+5.29+3.75 plus four 0.10 walls
+D = 7.45    # inside depth of the main wing
+ROOMS = [
+    # id, Danish name, English, type, floor, polygon
+    ('catarina', "Catarina's room", None, 'bedroom', 'wood',
+     poly((0, 0), (3.12, 0), (3.12, 3.40), (1.65, 3.40), (1.65, 4.05), (0, 4.05))),
+    ('wc', 'WC', None, 'bathroom', 'tiles',
+     poly((3.22, 0), (4.64, 0), (4.64, 1.90), (4.25, 1.90), (4.25, 2.80), (3.22, 2.80))),
+    ('entrance', 'Entrance', None, 'hall', 'stone', rect(4.74, 0, 6.54, 3.50)),
+    ('hallway', 'Hallway', None, 'hall', 'wood',
+     poly((1.75, 3.50), (3.22, 3.50), (3.22, 2.90), (4.35, 2.90), (4.35, 1.95), (4.64, 1.95),
+          (4.64, 3.50), (6.54, 3.50), (6.54, 4.70), (1.75, 4.70))),
+    ('andre', "André's room", None, 'bedroom', 'wood',
+     poly((0, 4.15), (1.65, 4.15), (1.65, 4.80), (3.24, 4.80), (3.24, D), (0, D))),
+    ('tiago', "Tiago's room", None, 'bedroom', 'wood', rect(3.34, 4.80, 6.54, D)),
+    ('kitchen', 'Kitchen', None, 'kitchen', 'tiles', rect(6.64, 0, 11.93, 2.52)),
+    ('living', 'Living room', None, 'living', 'wood', rect(6.64, 2.62, 11.93, 2.62 + 8.19)),
+    ('utility', 'Utility room', None, 'utility', 'tiles', rect(12.03, 0, W, 2.30)),
+    ('bathroom', 'Bathroom', None, 'bathroom', 'tiles',
+     poly((12.03, 2.40), (W, 2.40), (W, 4.10), (12.78, 4.10), (12.78, 3.45), (12.03, 3.45))),
+    ('bedroom', 'Main bedroom', None, 'bedroom', 'wood', rect(12.03, 4.20, W, D)),
+]
+STUE_END = 2.62 + 8.19   # 10.81: inner face of the garden wall of the living room
+
+# Outer walls, as centre lines (interior coords; the wall is EXT thick)
+h = EXT / 2
+OUTLINE = [(-h, -h), (W + h, -h), (W + h, D + h), (11.93 + h, D + h), (11.93 + h, STUE_END + h),
+           (6.64 - h, STUE_END + h), (6.64 - h, D + h), (-h, D + h)]
+
+# Inner walls, centre lines, INT thick
+INNER = [
+    ((3.17, 0), (3.17, 3.45)),      # Catarina | WC
+    ((4.69, 0), (4.69, 3.45)),      # WC + cupboard | Entrance
+    ((3.17, 2.85), (4.30, 2.85)),   # WC | cupboard below it
+    ((4.30, 1.95), (4.30, 2.85)),   # WC notch
+    ((4.30, 1.95), (4.69, 1.95)),
+    ((1.70, 3.45), (3.17, 3.45)),   # Catarina | Hallway
+    ((1.70, 3.45), (1.70, 4.75)),   # Hallway, west end
+    ((0, 4.10), (1.70, 4.10)),      # Catarina | André (wardrobes back to back)
+    ((1.70, 4.75), (6.59, 4.75)),   # Hallway | André, Tiago
+    ((3.29, 4.75), (3.29, D)),      # André | Tiago
+    ((6.59, 0), (6.59, D)),         # Entrance, Hallway, Tiago | Kitchen, Living
+    ((6.59, 2.57), (11.98, 2.57)),  # Kitchen | Living (open arch)
+    ((11.98, 0), (11.98, D)),       # one straight line: Kitchen|Utility, Living|Bathroom, Living|Main bedroom
+    ((11.98, 2.35), (W, 2.35)),     # Utility | Bathroom
+    ((12.78, 4.15), (W, 4.15)),     # Bathroom | Main bedroom (the cupboard fills 11.98–12.78)
+]
+
+# ------------------------------------------------------------------ openings
+# kind, wall line, from, to (along the wall), sill, head, extra
+# hinge: which end ('a' = lower coordinate) carries the hinges; side: +1 swings towards
+# +j on a wall along i, towards -i on a wall along j (the left of a -> b)
+def along_i(j, i0, i1):
+    return P(i0, j), P(i1, j)
+
+
+def along_j(i, j0, j1):
+    return P(i, j0), P(i, j1)
+
+
+FRONT, EAST, BACK, EXT_E, EXT_S = -h, W + h, D + h, 11.93 + h, STUE_END + h
+OPENINGS = [
+    # front wall
+    ('window', along_i(FRONT, 0.78, 2.13), 0.85, 2.10, {'room': 'catarina'}),
+    ('window', along_i(FRONT, 3.73, 4.26), 1.20, 2.10, {'room': 'wc'}),
+    ('window', along_i(FRONT, 4.80, 5.08), 0.30, 2.10, {'room': 'entrance', 'note': 'side light'}),
+    ('front-door', along_i(FRONT, 5.18, 6.03), 0, 2.05, {'hinge': 'a', 'side': 1}),
+    ('window', along_i(FRONT, 6.10, 6.43), 0.30, 2.10, {'room': 'entrance', 'note': 'side light'}),
+    ('window', along_i(FRONT, 7.58, 8.83), 1.00, 2.10, {'room': 'kitchen'}),
+    ('window', along_i(FRONT, 10.15, 11.47), 1.00, 2.10, {'room': 'kitchen'}),
+    ('door', along_i(FRONT, 12.76, 13.61), 0, 2.05, {'hinge': 'a', 'side': 1, 'note': 'utility room, outside door'}),
+    # east gable
+    ('window', along_j(EAST, 0.42, 1.76), 0.90, 2.10, {'room': 'utility'}),
+    ('window', along_j(EAST, 2.53, 3.94), 0.90, 2.10, {'room': 'bathroom'}),
+    ('window', along_j(EAST, 5.21, 6.55), 0.90, 2.10, {'room': 'bedroom'}),
+    # garden side of the main wing
+    ('window', along_i(BACK, 0.92, 2.06), 0.85, 2.10, {'room': 'andre'}),
+    ('window', along_i(BACK, 4.04, 5.04), 0.85, 2.10, {'room': 'tiago'}),
+    # living room extension
+    ('door', along_j(EXT_E, 7.75, 8.52), 0, 2.05, {'hinge': 'a', 'side': -1, 'note': 'to the covered terrace'}),
+    ('window', along_j(EXT_E, 8.66, 9.79), 0.90, 2.10, {'room': 'living'}),
+    ('window', along_i(EXT_S, 7.52, 10.99), 0.25, 2.20, {'room': 'living', 'note': 'glass front to the garden'}),
+    # inside
+    ('door', along_j(4.69, 0.30, 1.00), 0, 2.00, {'hinge': 'b', 'side': 1, 'note': 'WC'}),
+    ('door', along_i(3.45, 2.13, 2.90), 0, 2.00, {'hinge': 'b', 'side': -1, 'note': 'Catarina'}),
+    ('door', along_i(4.75, 2.27, 3.02), 0, 2.00, {'hinge': 'b', 'side': 1, 'note': 'André'}),
+    ('door', along_i(4.75, 3.58, 4.33), 0, 2.00, {'hinge': 'a', 'side': 1, 'note': 'Tiago'}),
+    ('door', along_j(6.59, 3.17, 3.95), 0, 2.00, {'hinge': 'b', 'side': -1, 'note': 'hallway to living room, glazed'}),
+    ('arch', along_i(2.57, 8.21, 8.96), 0, 2.05, {'note': 'open brick arch, no door'}),
+    ('door', along_j(11.98, 1.45, 2.15), 0, 2.00, {'hinge': 'b', 'side': -1, 'note': 'kitchen to utility room'}),
+    ('door', along_j(11.98, 4.30, 5.08), 0, 2.00, {'hinge': 'a', 'side': -1, 'note': 'living room to main bedroom'}),
+    ('door', along_i(4.15, 12.92, 13.65), 0, 2.00, {'hinge': 'a', 'side': -1, 'note': 'main bedroom to bathroom'}),
+]
+
+# ------------------------------------------------------------------ built-in furniture (drawing)
+# id, name, room, kind, (i0, j0, i1, j1), height, z
+BUILT_IN = [
+    ('kitchen-run-front', 'Counter', 'kitchen', 'counter', (7.24, 0, 10.02, 0.60), 0.90, 0),
+    ('kitchen-run-side', 'Counter', 'kitchen', 'counter', (6.64, 0, 7.24, 2.52), 0.90, 0),  # dishwasher, oven
+    ('kitchen-sink', 'Sink', 'kitchen', 'sink', (7.93, 0.08, 8.56, 0.52), 0.02, 0.90),
+    ('hob', 'Hob', 'kitchen', 'hob', (8.90, 0.05, 9.52, 0.55), 0.02, 0.90),
+    ('bryggers-tall', 'Tall cupboards', 'utility', 'storage', (12.03, 0, 12.48, 1.13), 2.10, 0),
+    ('washer', 'Washing machine', 'utility', 'appliance', (15.18, 0.05, W, 0.62), 0.85, 0),
+    ('utility-sink', 'Sink', 'utility', 'counter', (15.18, 0.65, W, 1.30), 0.90, 0),
+    ('dryer', 'Dryer', 'utility', 'appliance', (15.18, 1.70, W, 2.30), 0.85, 0),
+    ('loft-hatch', 'Loft hatch 65 × 117', 'utility', 'hatch', (12.95, 1.60, 14.12, 2.25), 0.01, CEILING - 0.01),
+    ('wc-basin', 'Basin', 'wc', 'sink', (3.22, 0.30, 3.62, 0.75), 0.85, 0),
+    ('wc-toilet', 'Toilet', 'wc', 'toilet', (3.22, 1.10, 3.87, 1.48), 0.40, 0),
+    ('gang-cupboard-1', 'Cupboard', 'hallway', 'storage', (3.22, 2.90, 4.25, 3.40), 2.10, 0),
+    ('gang-cupboard-2', 'Cupboard', 'hallway', 'storage', (4.35, 1.95, 4.64, 3.40), 2.10, 0),
+    ('wardrobe-catarina', 'Wardrobe', 'catarina', 'storage', (0, 3.45, 1.62, 4.05), 2.10, 0),
+    ('wardrobe-andre', 'Wardrobe', 'andre', 'storage', (0, 4.15, 1.62, 4.75), 2.10, 0),
+    ('wardrobe-tiago', 'Wardrobe', 'tiago', 'storage', (3.34, 6.25, 3.90, D), 2.10, 0),
+    ('wardrobe-main', 'Wardrobe', 'bedroom', 'storage', (12.03, 5.25, 12.63, D), 2.10, 0),
+    ('bad-cupboard', 'Cupboard', 'bathroom', 'storage', (12.03, 3.45, 12.78, 4.20), CEILING, 0),
+    ('bad-basin', 'Basin', 'bathroom', 'sink', (13.61, 2.40, 14.21, 2.85), 0.85, 0),
+    ('bad-toilet', 'Toilet', 'bathroom', 'toilet', (14.38, 2.40, 14.76, 3.05), 0.40, 0),
+    ('bathtub', 'Bathtub', 'bathroom', 'bath', (15.08, 2.45, W, 4.08), 0.55, 0),
+    ('stove', 'Wood stove (unused)', 'living', 'stove', (6.64, 9.10, 7.24, 10.20), 1.20, 0),
+]
+
+# Loose furniture seen in photos (position estimated, size from the product)
+PHOTO = [
+    dict(id='kallax', name='KALLAX 2×2', room='living', kind='storage', i=7.49, j=2.82, w=0.77, d=0.39, h=0.77,
+         note='IKEA KALLAX 77×39×77 cm; left of the arch (photos/living/arch-to-kitchen.webp)'),
+    dict(id='wing-chair', name='Wing chair', room='living', kind='chair', i=11.05, j=3.30, w=0.82, d=0.96, h=1.01,
+         rot=-30, note='grey wing chair, looks like IKEA STRANDMON 82×96×101 cm'),
+]
+
+# Plot boundary, as drawn by hand in red on a screenshot of the plan (reference/plot-sketch.png):
+# 15.65 px per metre, the house's outer north-west corner at (193, 192). Squiggles marked the side
+# to cut away. West: a straight line at x 123. South: flat, then curving up to the east.
+# East: just past the office, leaving room for bicycles.
+SKETCH = dict(scale=15.65, origin=(193, 192), west_x=123, north_y=78, east_x=717,
+              east=[(717, 315), (710, 330), (706, 345), (701, 360), (692, 375), (679, 390), (670, 401)],
+              south=[(645, 425), (620, 445), (595, 459), (570, 468), (545, 479), (520, 489), (495, 495),
+                     (470, 499), (445, 500), (395, 500), (345, 505), (295, 511), (245, 513), (195, 516),
+                     (123, 516)])
+
+
+def sketch(x, y):
+    sc, (ox, oy) = SKETCH['scale'], SKETCH['origin']
+    return [round((x - ox) / sc, 2), round((y - oy) / sc, 2)]
+
+
+# HA furniture, moved with its room: HA room box -> new room box
+HA_ROOM = {'catarina': ('catarina', (0, 0, 200, 265)), 'andre': ('andre', (0, 265, 205, 470)),
+           'tiago': ('tiago', (205, 300, 405, 470)), 'main': ('bedroom', (740, 270, 985, 470)),
+           'living': ('living', (405, 170, 740, 690)), 'office': ('office', (1605, -428, 1833, -120))}
+HA_NAMES = {}   # HA furniture names are already English
+HA_SKIP = {'bath', 'counter-back', 'counter-side'}   # the sale plan has these
+
+
+def bbox(pts):
+    us, vs = [p[0] for p in pts], [p[1] for p in pts]
+    return min(us), min(vs), max(us), max(vs)
+
+
+def build():
+    home = ha.build()                       # site, garage, office, garden wall, furniture hints
+    S = ha.S
+    east = round(EXT * 2 + W, 3)            # outer east face of the house
+    shift = lambda x: round(east + (x - 985) / S, 3)        # HA garage x -> u
+    gy = lambda y: round(y / S, 3)
+
+    rooms = [{'id': i, 'name': n, 'type': t, 'floor': f, 'polygon': p, 'source': 'plan'}
+             for i, n, en, t, f, p in ROOMS]
+    rooms += [
+        {'id': 'garage', 'name': 'Garage', 'type': 'garage', 'floor': 'concrete',
+         'polygon': [[shift(985), gy(-428)], [shift(1605), gy(-428)], [shift(1605), gy(-120)], [shift(985), gy(-120)]],
+         'source': 'ha'},
+        {'id': 'office', 'name': 'Office', 'type': 'office', 'floor': 'concrete',
+         'polygon': [[shift(1605), gy(-428)], [shift(1833), gy(-428)], [shift(1833), gy(-120)], [shift(1605), gy(-120)]],
+         'source': 'ha'},
+    ]
+
+    walls = []
+    def wall(a, b, kind, t, height=None, source='plan'):
+        walls.append({'id': f'w{len(walls) + 1}', 'kind': kind, 'a': a, 'b': b, 'thickness': t,
+                      'height': height, 'source': source})
+    for k in range(len(OUTLINE)):
+        wall(P(*OUTLINE[k]), P(*OUTLINE[(k + 1) % len(OUTLINE)]), 'exterior', EXT, EAVE)
+    for a, b in INNER:
+        wall(P(*a), P(*b), 'interior', INT)
+    g = [[shift(985), gy(-428)], [shift(1833), gy(-428)], [shift(1833), gy(-120)], [shift(985), gy(-120)]]
+    for k in range(4):
+        wall(g[k], g[(k + 1) % 4], 'garage', 0.25, 2.6, 'ha')
+    wall([shift(1605), gy(-428)], [shift(1605), gy(-212)], 'interior', INT, 2.6, 'ha')
+    wall([shift(1605), gy(-157)], [shift(1605), gy(-120)], 'interior', INT, 2.6, 'ha')
+    wall([shift(985), gy(-120)], [shift(985), 0], 'garden', 0.25, 1.9, 'ha')
+
+    openings = []
+    for kind, (a, b), sill, head, extra in OPENINGS:
+        openings.append({'id': f'o{len(openings) + 1}', 'kind': kind, 'a': a, 'b': b, 'sill': sill, 'head': head,
+                         **extra, 'source': 'drawing'})
+    for kind, (x0, y0, x1, y1), head, note in [
+            ('garage-door', (985, -350, 985, -200), 2.2, 'garage door, faces the driveway'),
+            ('door', (985, -88, 985, -32), 1.9, 'metal gate in the arched garden wall'),
+            ('door', (1692, -120, 1746, -120), 2.05, 'office door from the yard'),
+            ('door', (1605, -212, 1605, -157), 2.0, 'garage to office')]:
+        openings.append({'id': f'o{len(openings) + 1}', 'kind': kind, 'a': [shift(x0), gy(y0)], 'b': [shift(x1), gy(y1)],
+                         'sill': 0, 'head': head, 'note': note, 'source': 'ha'})
+
+    furniture = []
+    for fid, name, room, kind, (i0, j0, i1, j1), hgt, z in BUILT_IN:
+        (u0, v0), (u1, v1) = P(i0, j0), P(i1, j1)
+        furniture.append({'id': fid, 'name': name, 'room': room, 'kind': kind, 'x': round((u0 + u1) / 2, 3),
+                          'y': round((v0 + v1) / 2, 3), 'w': round(u1 - u0, 3), 'd': round(v1 - v0, 3),
+                          'h': hgt, 'z': z, 'rot': 0, 'source': 'drawing'})
+    new_box = {r['id']: bbox(r['polygon']) for r in rooms}
+    for f in home['furniture']:
+        if f['id'] in HA_SKIP or f['room'] not in HA_ROOM:
+            continue
+        room, (x0, y0, x1, y1) = HA_ROOM[f['room']]
+        cx, cy = f['x'] * S, f['y'] * S                       # back to HA units
+        fu, fv = (cx - x0) / (x1 - x0), (cy - y0) / (y1 - y0)
+        b = new_box[room]
+        f = {**f, 'room': room, 'name': HA_NAMES.get(f['name'], f['name']),
+             'x': round(b[0] + fu * (b[2] - b[0]), 3), 'y': round(b[1] + fv * (b[3] - b[1]), 3)}
+        if f['id'] == 'coffee-table':   # round in the photo
+            f.update(shape='round', w=0.90, d=0.90, source='photo', note='round, white top, wooden legs (photo)')
+        if f['id'] == 'tv':
+            f.update(x=round(EXT + 6.64 + 0.03, 3), w=0.06, d=1.72, h=0.99,
+                     note='LG OLED77: 1722 × 991 mm (spec); on the wall to Tiago, height from HA')
+        furniture.append(f)
+    furniture.append({'id': 'office-heat-pump', 'name': 'Heat pump outdoor unit', 'room': 'bike-shelter',
+                      'kind': 'appliance', 'x': round(shift(1833) + 0.125 + 0.2, 2), 'y': round(gy(-120) - 0.9, 2),
+                      'w': 0.3, 'd': 0.8, 'h': 0.55, 'z': 0.05, 'rot': 0, 'source': 'photo',
+                      'note': "office's air-to-air heat pump, on the east end wall"})
+    furniture.append({'id': 'patio-table', 'name': 'Outdoor dining table', 'room': 'patio', 'kind': 'table',
+                      'x': 9.6, 'y': 13.3, 'w': 0.9, 'd': 1.8, 'h': 0.75, 'z': 0, 'rot': 0, 'source': 'photo',
+                      'note': 'summer only (photos/exterior/garden-summer.webp)'})
+    for p in PHOTO:
+        u, v = P(p['i'], p['j'])
+        furniture.append({'id': p['id'], 'name': p['name'], 'room': p['room'], 'kind': p['kind'], 'x': u, 'y': v,
+                          'w': p['w'], 'd': p['d'], 'h': p['h'], 'z': 0, 'rot': p.get('rot', 0),
+                          'note': p['note'], 'source': 'photo'})
+
+    site = home['site']
+    terrace = next(a for a in site['areas'] if a['id'] == 'terrace')
+    t0 = round(EXT + 11.93 + EXT, 3)                          # outer face of the living room's east wall
+    terrace['polygon'] = [[t0, round(2 * EXT + D, 3)], [t0 + 2.0, round(2 * EXT + D, 3)],
+                          [t0 + 2.0, round(2 * EXT + STUE_END, 3)], [t0, round(2 * EXT + STUE_END, 3)]]
+    # plot: cut to the hand-drawn lines; the driveway ends at the west line (the street)
+    k = SKETCH
+    plot = [sketch(k['west_x'], k['north_y']), sketch(k['east_x'], k['north_y'])]
+    plot += [sketch(x, y) for x, y in k['east'] + k['south']]
+    site['plot'] = {'polygon': plot, 'source': 'sketch'}
+    west = plot[0][0]
+    for a in site['areas']:
+        if a['id'] == 'driveway':
+            a['polygon'] = [[west, gy(-428)], [16.2, gy(-428)], [16.2, 0], [west, 0]]
+    office_end = shift(1833) + 0.125
+    site['areas'] += [
+        {'id': 'bike-shelter', 'name': 'Bike shelter', 'kind': 'paving', 'source': 'photo',
+         'polygon': [[office_end, gy(-428)], [plot[1][0], gy(-428)], [plot[1][0], gy(-120)], [office_end, gy(-120)]]},
+        # paved half-circle in front of the living room's glass front (photos/exterior/garden-*.webp)
+        {'id': 'patio', 'name': 'Patio', 'kind': 'paving', 'source': 'photo',
+         'polygon': [[round(10.5 + 4.3 * math.cos(math.pi * n / 12), 2),
+                      round(2 * EXT + STUE_END + 3.8 * math.sin(math.pi * n / 12), 2)] for n in range(13)]},
+    ]
+    # Bike shelter (photos/exterior/bike-shelter.webp): a lean-to against the office's east end wall,
+    # timber posts, clear corrugated roof falling away from the wall, the office's air-to-air heat
+    # pump on the wall, a fence on the boundary and a hedge at the far end. Sizes estimated.
+    sh_u0, sh_u1, sh_v0, sh_v1 = office_end, round(plot[1][0] - 0.3, 2), gy(-428), gy(-120)
+    site['fences'] = [
+        {'id': 'fence-east', 'name': 'Fence', 'kind': 'fence', 'h': 1.8, 'source': 'photo',
+         'points': [plot[1]] + [sketch(x, y) for x, y in k['east']]},
+        {'id': 'hedge-north', 'name': 'Hedge', 'kind': 'hedge', 'h': 2.0, 'source': 'photo',
+         'points': [[office_end, plot[0][1]], [plot[1][0], plot[0][1]]]},   # on the boundary
+    ]
+    # the two round box shrubs either side of the glass front, and the summer dining table
+    site['plants'] = [{'id': 'shrub-w', 'name': 'Box shrub', 'x': 7.2, 'y': 12.3, 'd': 1.5, 'h': 1.5, 'source': 'photo'},
+                      {'id': 'shrub-e', 'name': 'Box shrub', 'x': 12.1, 'y': 12.3, 'd': 1.5, 'h': 1.5, 'source': 'photo'}]
+    for a in site['areas']:
+        if a['id'] == 'yard':
+            a['polygon'] = [[east, gy(-120)], [shift(1833), gy(-120)], [shift(1833) - 0.8, 6.2],
+                            [east + 3.2, 6.2], [east, 4.2]]
+
+    # Roof, from the photos: dark fibre-cement, about 30°. The main wing has a gable at each end
+    # (photos/exterior/east-gable.webp, west-gable.webp); the living room and the covered terrace share one wide
+    # gable facing the garden.
+    o = 0.45
+    roof = {'pitch': 30, 'eave': EAVE, 'overhang': o, 'source': 'photo', 'parts': [
+        {'id': 'main', 'ridge': 'u', 'box': [-o, -o, round(east + o, 3), round(2 * EXT + D + o, 3)],
+         'ends': {'west': 'gable', 'east': 'gable'}},
+        {'id': 'living', 'ridge': 'v', 'box': [round(6.64 - o, 3), round((2 * EXT + D) / 2, 3),
+                                             round(t0 + 2.0 + 0.15 + o, 3), round(2 * EXT + STUE_END + o, 3)],
+         'ends': {'south': 'gable'}},
+        {'id': 'garage', 'flat': True, 'box': [shift(985) - 0.2, gy(-428) - 0.2, shift(1833) + 0.2, gy(-120) + 0.2],
+         'height': 2.6},
+    ], 'posts': [[round(t0 + 2.0, 3), round(2 * EXT + STUE_END, 3)]] +
+       [[round(u, 2), round(v, 2), round(2.6 - 0.3 * (u - sh_u0) / (sh_u1 - sh_u0), 2)] for u in (sh_u0 + 0.35, sh_u1 - 0.1)
+        for v in (sh_v0 + 0.1, (sh_v0 + sh_v1) / 2, sh_v1 - 0.1)],
+        # brick chimney over the wood stove, on the west slope of the living room roof
+        'leanTos': [{'id': 'bike-shelter', 'box': [sh_u0, sh_v0, sh_u1, sh_v1], 'high': 2.6, 'low': 2.3,
+                     'material': 'clear corrugated polycarbonate', 'source': 'photo'}],
+        'chimneys': [{'x': 7.3, 'y': 10.0, 'w': 0.55, 'd': 0.7, 'top': 5.3}],
+        'note': 'red and white striped awning over the glass front (photos/exterior/garden-summer.webp)'}
+
+    return {
+        'meta': {
+            'name': 'Home',
+            'units': 'm',
+            'frame': 'u along the house (outer west corner of the entrance wall -> south-east), '
+                     'v from the entrance wall towards the garden, z up',
+            'north': [-0.539, -0.842],
+            'ceilingHeight': CEILING,
+            'eaveHeight': EAVE,
+            'outerWall': EXT,
+            'innerWall': INT,
+            'checks': {
+                'outside length (m)': round(east, 2),
+                'outside depth, main wing (m)': round(2 * EXT + D, 2),
+                'outside depth at the living room (m)': round(2 * EXT + STUE_END, 2),
+                'BBR area (m²)': 159,
+            },
+            'sources': {
+                'plan': 'written size on the sale plan (reference/salgsplan.png)',
+                'drawing': 'scaled off the sale plan drawing (about 71 px/m)',
+                'ha': 'estimate from the Home Assistant dashboard plan',
+                'aerial': 'traced from an aerial photo',
+                'photo': 'estimated from a photo',
+                'sketch': 'drawn by hand on a screenshot of the plan',
+                'scan': 'iPad LiDAR room scan (RoomPlan)',
+                'tape': 'measured by hand (tape or laser)',
+                'product': 'manufacturer dimensions',
+            },
+        },
+        'rooms': rooms,
+        'walls': walls,
+        'openings': openings,
+        'furniture': furniture,
+        'site': {**site, 'roof': roof},
+    }
+
+
+if __name__ == '__main__':
+    out = ROOT / 'data' / 'home.json'
+    if out.exists() and '--force' not in sys.argv:
+        sys.exit(f'{out} exists; it may hold scanned data. Re-run with --force to overwrite it.')
+    home = build()
+    out.write_text(json.dumps(home, indent=1, ensure_ascii=False) + '\n')
+    area = lambda p: abs(sum(p[k][0] * p[k - 1][1] - p[k - 1][0] * p[k][1] for k in range(len(p)))) / 2
+    house = [r for r in home['rooms'] if r['id'] not in ('garage', 'office')]
+    print(f"wrote {out}: {len(home['rooms'])} rooms, {len(home['walls'])} walls, {len(home['openings'])} openings, "
+          f"{len(home['furniture'])} furniture")
+    print(f"inside floor area {sum(area(r['polygon']) for r in house):.1f} m²; checks: {home['meta']['checks']}")
+    for r in house:
+        print(f"  {r['name']:<20} {area(r['polygon']):5.1f} m²")

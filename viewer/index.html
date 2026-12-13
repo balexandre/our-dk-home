@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home design</title>
+<style>
+  :root {
+    --paper: #f5f1ea; --panel: #fbf9f5; --ink: #2a2723; --ink-2: #6b645b; --line: #ddd5c9;
+    --accent: #b4532a; --est: #d08a1e; --glass: #5b8db8; --door: #b4532a;
+    --wood: #e8dcc7; --tiles: #dfe3e4; --stone: #e7e2da; --concrete: #dcd9d4;
+    --lawn: #dfe8d5; --paving: #e3dfd8; --deck: #e6d6bd;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink);
+    font: 14px/1.4 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto 1fr; height: 100vh; }
+  header { grid-column: 1 / 3; display: flex; align-items: center; gap: 16px; padding: 12px 18px;
+    border-bottom: 1px solid var(--line); background: var(--panel); }
+  h1 { font: 600 20px/1 "Iowan Old Style", "Palatino Linotype", Georgia, serif; margin: 0; letter-spacing: .2px; }
+  h1 small { font: 400 12px/1 inherit; color: var(--ink-2); margin-left: 8px; font-family: -apple-system, "Segoe UI", sans-serif; }
+  .tabs { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-left: 12px; }
+  .tabs button { border: 0; background: transparent; padding: 6px 16px; cursor: pointer; color: var(--ink-2); font: inherit; }
+  .tabs button.on { background: var(--ink); color: var(--paper); }
+  .tools { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .tools label, .tools button { display: flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid var(--line);
+    border-radius: 999px; background: var(--paper); cursor: pointer; font: 12px/1 inherit; color: var(--ink); user-select: none; }
+  .tools button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tools input { margin: 0; accent-color: var(--accent); }
+  aside { border-right: 1px solid var(--line); background: var(--panel); overflow: auto; padding: 14px 0; }
+  aside h2 { font: 600 11px/1 inherit; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-2); margin: 6px 18px 8px; }
+  .room { padding: 8px 18px; cursor: pointer; border-left: 3px solid transparent; }
+  .room:hover { background: #f1ece3; }
+  .room.sel { background: #efe7da; border-left-color: var(--accent); }
+  .room .n { display: flex; justify-content: space-between; font-weight: 600; }
+  .room .d { color: var(--ink-2); font-size: 12px; }
+  .pill { font: 600 10px/1 inherit; padding: 3px 6px; border-radius: 999px; letter-spacing: .4px; text-transform: uppercase; }
+  .pill.ha, .pill.aerial { background: #f6e6c9; color: #8a5a0f; }
+  .pill.scan, .pill.tape, .pill.product { background: #dcebd9; color: #2f6b34; }
+  .pill.plan, .pill.drawing { background: #dfe8f1; color: #2f5a85; }
+  .pill.photo { background: #f6e6c9; color: #8a5a0f; }
+  .room .d .en { font-style: italic; }
+  .bar { display: flex; }
+  .bar i.p { background: #7d9fc4; }
+  .counts { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+  .counts span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; background: var(--c); }
+  .furn { margin: 6px 0 2px; padding: 0; list-style: none; font-size: 12px; color: var(--ink-2); }
+  .furn li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; }
+  .summary { margin: 16px 18px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 12px; color: var(--ink-2); }
+  .summary b { color: var(--ink); }
+  .bar { height: 6px; border-radius: 3px; background: #f0e2c8; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #5f9a5f; }
+  main { position: relative; overflow: hidden; }
+  #plan, #three { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #plan { cursor: grab; touch-action: none; }
+  #plan.measuring { cursor: crosshair; }
+  #plan.dragging { cursor: grabbing; }
+  #three { display: none; }
+  .hud { position: absolute; left: 14px; bottom: 12px; font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--ink-2); background: rgba(251,249,245,.9); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); }
+  .legend { position: absolute; right: 14px; bottom: 12px; display: flex; gap: 14px; font-size: 12px; color: var(--ink-2);
+    background: rgba(251,249,245,.9); padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .legend i { width: 18px; height: 0; border-top: 3px solid var(--ink); }
+  .legend i.e { border-top: 2px dashed var(--est); }
+  .legend i.g { border-top: 3px solid var(--glass); }
+  .legend i.dr { border-top: 3px solid var(--door); }
+  #msg { position: absolute; inset: 0; display: none; place-items: center; text-align: center; color: var(--ink-2); padding: 40px; }
+  #msg code { background: #ece5d9; padding: 2px 6px; border-radius: 4px; color: var(--ink); }
+  svg text { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Home design<small id="subtitle">loading…</small></h1>
+  <div class="tabs"><button id="tab2d" class="on">2D plan</button><button id="tab3d">3D</button></div>
+  <div class="tools">
+    <label><input type="checkbox" id="lFurn" checked>Furniture</label>
+    <label><input type="checkbox" id="lSite" checked>Site</label>
+    <label><input type="checkbox" id="lDims" checked>Dimensions</label>
+    <label><input type="checkbox" id="lEst" checked>Mark estimates</label>
+    <button id="bMeasure" title="Click two points to measure (M)">📏 Measure</button>
+    <button id="bCut" title="Lower the walls to see inside" style="display:none">Dollhouse</button>
+    <button id="bFit" title="Fit to view (F)">Fit</button>
+  </div>
+</header>
+<aside>
+  <h2>Rooms</h2>
+  <div id="rooms"></div>
+  <div class="summary" id="summary"></div>
+</aside>
+<main>
+  <svg id="plan" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="three"></div>
+  <div class="hud" id="hud">u — · v —</div>
+  <div class="legend"><span><i></i>measured or sale plan</span><span><i class="e"></i>estimate</span><span><i class="g"></i>window</span><span><i class="dr"></i>door</span></div>
+  <div id="msg"><div>Could not load <code>data/home.json</code>.<br><br>Serve the repo folder and open the viewer from it:<br><br>
+    <code>python3 -m http.server 8000</code> → <code>http://localhost:8000/viewer/</code><br><br>or drop a <code>home.json</code> file on this page.</div></div>
+</main>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const MEASURED = new Set(['scan', 'tape', 'product']);      // measured in the house
+const DOCUMENTED = new Set(['plan', 'drawing']);            // read off the sale plan
+const tier = o => MEASURED.has(o.source) ? 'measured' : DOCUMENTED.has(o.source) ? 'plan' : 'estimate';
+const isEst = o => tier(o) === 'estimate';
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+let H = null, selected = null, view = null, mode = '2d', measuring = false, measurePts = [];
+
+// ---------------------------------------------------------------- geometry helpers
+const area = p => Math.abs(p.reduce((s, [x, y], i) => { const [x2, y2] = p[(i + 1) % p.length]; return s + x * y2 - x2 * y; }, 0)) / 2;
+const bbox = pts => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) }; };
+const centroid = p => { const b = bbox(p); return [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]; };
+const inPoly = ([x, y], p) => { let c = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const [xi, yi] = p[i], [xj, yj] = p[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  } return c; };
+const fmt = v => v.toFixed(2);
+const segDist = ([px, py], [ax, ay], [bx, by]) => { const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+  const t = l ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l)) : 0; return Math.hypot(px - ax - t * dx, py - ay - t * dy); };
+function labelPoint(p) { // the point inside the polygon farthest from its edges, and that distance
+  const b = bbox(p); let best = [centroid(p), 0];
+  for (let i = 1; i < 30; i++) for (let j = 1; j < 30; j++) {
+    const q = [b.x0 + (b.x1 - b.x0) * i / 30, b.y0 + (b.y1 - b.y0) * j / 30];
+    if (!inPoly(q, p)) continue;
+    const d = Math.min(...p.map((a, k) => segDist(q, a, p[(k + 1) % p.length])));
+    if (d > best[1] + 0.05) best = [q, d];
+  }
+  return best;
+}
+const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+
+// openings that lie on a wall, as [t0, t1] along it
+function openingsOn(w) {
+  const [ax, ay] = w.a, [bx, by] = w.b, L = dist(w.a, w.b), ux = (bx - ax) / L, uy = (by - ay) / L;
+  const out = [];
+  for (const o of H.openings) {
+    const off = p => Math.abs((p[0] - ax) * uy - (p[1] - ay) * ux);
+    if (off(o.a) > 0.05 || off(o.b) > 0.05) continue;
+    let t0 = (o.a[0] - ax) * ux + (o.a[1] - ay) * uy, t1 = (o.b[0] - ax) * ux + (o.b[1] - ay) * uy;
+    if (t0 > t1) [t0, t1] = [t1, t0];
+    if (t1 < 0.01 || t0 > L - 0.01) continue; // must overlap the wall, not just touch its end
+    out.push({ o, t0: Math.max(0, t0), t1: Math.min(L, t1) });
+  }
+  return out.sort((p, q) => p.t0 - q.t0);
+}
+const wallOf = o => H.walls.find(w => openingsOn(w).some(x => x.o === o));
+// the house outline: the outer walls are stored in order around the house
+const footprint = () => H.walls.filter(w => w.kind === 'exterior').map(w => w.a);
+
+// ---------------------------------------------------------------- 2D plan
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const P = pts => pts.map(p => p.join(',')).join(' ');
+const FLOOR = { wood: '--wood', tiles: '--tiles', stone: '--stone', concrete: '--concrete' };
+const AREA = { paving: '--paving', deck: '--deck', lawn: '--lawn' };
+
+function drawPlan() {
+  const svg = $('plan'); svg.innerHTML = '';
+  const est = $('lEst').checked, ink = css('--ink'), estC = css('--est');
+  const defs = el('defs', {}, svg);
+  const hatch = el('pattern', { id: 'hatch', width: 0.25, height: 0.25, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
+  el('path', { d: 'M0 0V0.25', stroke: '#c9bfae', 'stroke-width': 0.03 }, hatch);
+
+  // site
+  const gSite = el('g', { display: $('lSite').checked ? null : 'none' }, svg);
+  if (H.site?.plot) el('polygon', { points: P(H.site.plot.polygon), fill: css('--lawn'), stroke: '#9bb08a', 'stroke-width': 0.12,
+    'stroke-dasharray': '0.4 0.25', 'stroke-linejoin': 'round' }, gSite);
+  for (const a of H.site?.areas || [])
+    el('polygon', { points: P(a.polygon), fill: css(AREA[a.kind] || '--paving'), stroke: '#cfc6b8', 'stroke-width': 0.04 }, gSite);
+  for (const pl of H.site?.plants || []) el('circle', { cx: pl.x, cy: pl.y, r: pl.d / 2, fill: '#b9cba6', stroke: '#8fa87a', 'stroke-width': 0.05 }, gSite);
+  for (const f of H.site?.fences || []) el('polyline', { points: P(f.points), fill: 'none', 'stroke-linejoin': 'round',
+    stroke: f.kind === 'hedge' ? '#8fa87a' : '#9a7b5c', 'stroke-width': f.kind === 'hedge' ? 0.6 : 0.08 }, gSite);
+  for (const l of H.site?.roof?.leanTos || []) { const [u0, v0, u1, v1] = l.box;
+    el('rect', { x: u0, y: v0, width: u1 - u0, height: v1 - v0, fill: '#5b8db8', 'fill-opacity': 0.12, stroke: '#5b8db8',
+      'stroke-width': 0.04, 'stroke-dasharray': '0.25 0.12' }, gSite); }
+  for (const a of H.site?.areas || []) {
+    const [[cx, cy]] = labelPoint(a.polygon), b = bbox(a.polygon), tall = b.y1 - b.y0 > (b.x1 - b.x0) * 1.3;
+    const fs = Math.min(0.42, 0.8 * Math.max(b.x1 - b.x0, b.y1 - b.y0) / (a.name.length * 0.95));
+    const t = el('text', { x: cx, y: cy + fs / 3, 'font-size': fs, fill: '#a39a8d', 'text-anchor': 'middle', 'letter-spacing': 0.08,
+      transform: tall ? `rotate(-90 ${cx} ${cy})` : null }, gSite);
+    t.textContent = a.name.toUpperCase();
+  }
+
+  // rooms, on top of the house footprint (fills cupboards and wall gaps)
+  const gRooms = el('g', {}, svg);
+  el('polygon', { points: P(footprint()), fill: '#ebe5db', stroke: 'none' }, gRooms);
+  for (const r of H.rooms) {
+    const poly = el('polygon', { points: P(r.polygon), fill: css(FLOOR[r.floor] || '--stone'), stroke: 'none', style: 'cursor:pointer' }, gRooms);
+    if (selected === r.id) el('polygon', { points: P(r.polygon), fill: css('--accent'), 'fill-opacity': 0.12, 'pointer-events': 'none' }, gRooms);
+    poly.addEventListener('click', e => { if (!measuring && !e.defaultPrevented) select(r.id, false); });
+  }
+
+  // furniture
+  const gF = el('g', { display: $('lFurn').checked ? null : 'none', 'pointer-events': 'none' }, svg);
+  for (const f of H.furniture) {
+    const g = el('g', { transform: `translate(${f.x} ${f.y}) rotate(${f.rot || 0})` }, gF);
+    const e = est && isEst(f), stroke = e ? estC : '#8a8176', dash = e ? '0.1 0.07' : null;
+    if (f.shape === 'round') el('ellipse', { rx: f.w / 2, ry: f.d / 2, fill: '#fffdf9', stroke, 'stroke-width': 0.03, 'stroke-dasharray': dash }, g);
+    else if (f.kind === 'hatch') el('rect', { x: -f.w / 2, y: -f.d / 2, width: f.w, height: f.d, fill: 'none', stroke: '#8a8176',
+      'stroke-width': 0.025, 'stroke-dasharray': '0.12 0.08' }, g);
+    else el('rect', { x: -f.w / 2, y: -f.d / 2, width: f.w, height: f.d, rx: Math.min(0.06, f.w / 6),
+      fill: f.kind === 'storage' ? '#f4efe7' : f.kind === 'stove' ? '#d9d3ca' : '#fffdf9', stroke, 'stroke-width': 0.03, 'stroke-dasharray': dash }, g);
+    if (f.kind === 'storage' && !f.note) el('path', { d: `M${-f.w / 2} ${-f.d / 2}L${f.w / 2} ${f.d / 2}`, stroke: '#c9bfae', 'stroke-width': 0.015 }, g);
+    if (f.kind === 'hob') for (const [x, y] of [[-1, -1], [1, -1], [-1, 1], [1, 1]])
+      el('circle', { cx: x * f.w / 4, cy: y * f.d / 4, r: Math.min(f.w, f.d) / 6, fill: 'none', stroke: '#8a8176', 'stroke-width': 0.02 }, g);
+    if (f.kind === 'bed') el('rect', { x: -f.w / 2 + 0.06, y: -f.d / 2 + 0.06, width: f.w - 0.12, height: Math.min(0.35, f.d / 4),
+      rx: 0.05, fill: 'none', stroke: '#b3aa9d', 'stroke-width': 0.02 }, g);
+    if (Math.min(f.w, f.d) > 0.4) {
+      const t = el('text', { x: 0, y: 0.06, 'font-size': 0.17, fill: '#8a8176', 'text-anchor': 'middle',
+        transform: f.d > f.w * 1.4 ? 'rotate(-90)' : null }, g);
+      t.textContent = f.name;
+    }
+  }
+
+  // walls (exterior drawn last so its corners cover the interior ones)
+  const gW = el('g', { 'pointer-events': 'none' }, svg);
+  const order = [...H.walls].sort((a, b) => (a.kind === 'exterior') - (b.kind === 'exterior'));
+  for (const w of order) {
+    const e = est && isEst(w);
+    el('line', { x1: w.a[0], y1: w.a[1], x2: w.b[0], y2: w.b[1], stroke: ink, 'stroke-width': w.thickness,
+      'stroke-linecap': 'square', 'stroke-opacity': w.kind === 'garden' ? 0.6 : 1 }, gW);
+    if (e) el('line', { x1: w.a[0], y1: w.a[1], x2: w.b[0], y2: w.b[1], stroke: estC, 'stroke-width': 0.035,
+      'stroke-dasharray': '0.15 0.12' }, gW);
+  }
+
+  // openings: cut the wall, then draw the symbol
+  const gO = el('g', { 'pointer-events': 'none' }, svg);
+  for (const o of H.openings) {
+    const w = wallOf(o), t = w ? w.thickness : 0.3;
+    el('line', { x1: o.a[0], y1: o.a[1], x2: o.b[0], y2: o.b[1], stroke: css('--panel'), 'stroke-width': t + 0.02 }, gO);
+    const [dx, dy] = [o.b[0] - o.a[0], o.b[1] - o.a[1]], L = Math.hypot(dx, dy), nx = -dy / L * t / 2.6, ny = dx / L * t / 2.6;
+    if (o.kind === 'window') {
+      for (const s of [-1, 1]) el('line', { x1: o.a[0] + nx * s, y1: o.a[1] + ny * s, x2: o.b[0] + nx * s, y2: o.b[1] + ny * s,
+        stroke: css('--glass'), 'stroke-width': 0.035 }, gO);
+      el('line', { x1: o.a[0], y1: o.a[1], x2: o.b[0], y2: o.b[1], stroke: css('--glass'), 'stroke-width': 0.02 }, gO);
+    } else if (o.kind === 'arch') {
+      el('line', { x1: o.a[0], y1: o.a[1], x2: o.b[0], y2: o.b[1], stroke: '#a39a8d', 'stroke-width': 0.03, 'stroke-dasharray': '0.08 0.08' }, gO);
+    } else if (o.hinge) {
+      // hinge end, the leaf drawn open at 90° and its swing
+      const h0 = o.hinge === 'a' ? o.a : o.b, o0 = o.hinge === 'a' ? o.b : o.a, s = o.side || 1;
+      const leaf = [h0[0] - dy / L * L * s, h0[1] + dx / L * L * s];
+      const cross = (o0[0] - h0[0]) * (leaf[1] - h0[1]) - (o0[1] - h0[1]) * (leaf[0] - h0[0]);
+      el('path', { d: `M${o0[0]} ${o0[1]}A${L} ${L} 0 0 ${cross > 0 ? 1 : 0} ${leaf[0]} ${leaf[1]}`, fill: 'none', stroke: css('--door'),
+        'stroke-width': 0.015, 'stroke-dasharray': '0.06 0.05', 'stroke-opacity': 0.8 }, gO);
+      el('line', { x1: h0[0], y1: h0[1], x2: leaf[0], y2: leaf[1], stroke: css('--door'), 'stroke-width': o.kind === 'front-door' ? 0.06 : 0.04,
+        'stroke-linecap': 'round' }, gO);
+    } else {
+      el('line', { x1: o.a[0], y1: o.a[1], x2: o.b[0], y2: o.b[1], stroke: css('--door'), 'stroke-width': o.kind === 'garage-door' ? 0.12 : 0.08,
+        'stroke-dasharray': o.kind === 'garage-door' ? '0.2 0.1' : null }, gO);
+    }
+  }
+
+  // room labels
+  const gL = el('g', { 'pointer-events': 'none' }, svg);
+  for (const r of H.rooms) {
+    const b = bbox(r.polygon), [[cx, cy], room] = labelPoint(r.polygon), k = Math.min(1, room * 2 / 1.9);
+    const t = el('text', { x: cx, y: cy - 0.05 * k, 'font-size': Math.min(0.34 * k, 2 * room * 1.7 / r.name.length), 'font-weight': 600, fill: ink, 'text-anchor': 'middle' }, gL);
+    t.textContent = r.name;
+    const s = el('text', { x: cx, y: cy + 0.32 * k, 'font-size': 0.22 * k, fill: css('--ink-2'), 'text-anchor': 'middle' }, gL);
+    s.textContent = `${area(r.polygon).toFixed(1)} m² · ${fmt(b.x1 - b.x0)} × ${fmt(b.y1 - b.y0)}`;
+    if (est && isEst(r)) { const q = el('text', { x: cx, y: cy + 0.6 * k, 'font-size': 0.18 * k, fill: estC, 'text-anchor': 'middle', 'letter-spacing': 0.04 }, gL);
+      q.textContent = 'ESTIMATE'; }
+  }
+
+  // dimensions of the selected room (or the whole house)
+  if ($('lDims').checked) {
+    const gD = el('g', { 'pointer-events': 'none' }, svg);
+    const target = selected ? H.rooms.find(r => r.id === selected).polygon
+      : H.walls.filter(w => w.kind === 'exterior').flatMap(w => [w.a, w.b]);
+    const b = bbox(target), off = selected ? 0.45 : 1.1, t = selected ? 0 : (H.meta.outerWall || 0) / 2;  // house: outer faces
+    b.x0 -= t; b.y0 -= t; b.x1 += t; b.y1 += t;
+    dimLine(gD, [b.x0, b.y0 - off], [b.x1, b.y0 - off], b.y0);
+    dimLine(gD, [b.x0 - off, b.y0], [b.x0 - off, b.y1], b.x0, true);
+  }
+
+  // measure tool
+  const gM = el('g', { id: 'measure', 'pointer-events': 'none' }, svg);
+  drawMeasure(gM);
+  applyView();
+}
+
+function dimLine(g, a, b, ext, vertical) {
+  const c = css('--accent');
+  el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, 'stroke-width': 0.025 }, g);
+  for (const p of [a, b]) {
+    el('line', vertical ? { x1: p[0] - 0.12, y1: p[1], x2: ext, y2: p[1], stroke: c, 'stroke-width': 0.015, 'stroke-opacity': 0.5 }
+      : { x1: p[0], y1: p[1] - 0.12, x2: p[0], y2: ext, stroke: c, 'stroke-width': 0.015, 'stroke-opacity': 0.5 }, g);
+    el('line', { x1: p[0] - 0.08, y1: p[1] + 0.08, x2: p[0] + 0.08, y2: p[1] - 0.08, stroke: c, 'stroke-width': 0.03 }, g);
+  }
+  const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+  const t = el('text', { x: mx, y: my - 0.1, 'font-size': 0.26, fill: c, 'text-anchor': 'middle', 'font-weight': 600,
+    transform: vertical ? `rotate(-90 ${mx} ${my})` : null }, g);
+  t.textContent = `${fmt(dist(a, b))} m`;
+}
+
+function drawMeasure(g = document.getElementById('measure')) {
+  if (!g) return; g.innerHTML = '';
+  const c = css('--accent');
+  for (const p of measurePts) el('circle', { cx: p[0], cy: p[1], r: 0.07, fill: c }, g);
+  if (measurePts.length === 2) {
+    const [a, b] = measurePts;
+    el('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: c, 'stroke-width': 0.04 }, g);
+    const t = el('text', { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 - 0.15, 'font-size': 0.32, 'font-weight': 700, fill: c,
+      'text-anchor': 'middle', stroke: css('--paper'), 'stroke-width': 0.08, 'paint-order': 'stroke' }, g);
+    t.textContent = `${fmt(dist(a, b))} m`;
+  }
+}
+
+// pan / zoom: view = {x, y, w} in metres; height follows the aspect ratio
+function fit(pts) {
+  const b = bbox(pts), r = $('plan').getBoundingClientRect(), pad = 1.5;
+  const w = Math.max(b.x1 - b.x0 + 2 * pad, (b.y1 - b.y0 + 2 * pad) * r.width / r.height);
+  view = { x: (b.x0 + b.x1) / 2 - w / 2, y: (b.y0 + b.y1) / 2 - w * r.height / r.width / 2, w };
+  applyView();
+}
+const fitAll = () => fit([...H.walls.flatMap(w => [w.a, w.b]), ...($('lSite').checked && H.site?.plot ? H.site.plot.polygon : [])]);
+function applyView() { if (!view) return; const r = $('plan').getBoundingClientRect();
+  $('plan').setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.w * r.height / r.width}`); }
+function toPlan(e) { const r = $('plan').getBoundingClientRect(), s = view.w / r.width;
+  return [view.x + (e.clientX - r.left) * s, view.y + (e.clientY - r.top) * s]; }
+function snap(p) { // to wall ends and furniture corners within 15 cm
+  let best = p, bd = 0.15;
+  const cands = [...H.walls.flatMap(w => [w.a, w.b]), ...H.openings.flatMap(o => [o.a, o.b])];
+  for (const c of cands) { const d = dist(p, c); if (d < bd) { bd = d; best = c; } }
+  return best;
+}
+
+const plan = $('plan');
+plan.addEventListener('wheel', e => { e.preventDefault();
+  const [px, py] = toPlan(e), k = Math.exp(e.deltaY * 0.0015);
+  view.x = px - (px - view.x) * k; view.y = py - (py - view.y) * k; view.w *= k; applyView(); }, { passive: false });
+let drag = null;
+plan.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, v: { ...view }, moved: false }; plan.setPointerCapture(e.pointerId); });
+plan.addEventListener('pointermove', e => {
+  const p = toPlan(e); $('hud').textContent = `u ${fmt(p[0])} m · v ${fmt(p[1])} m` + (measurePts.length === 1 ? ` · ${fmt(dist(measurePts[0], snap(p)))} m` : '');
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.hypot(dx, dy) > 4) { drag.moved = true; plan.classList.add('dragging'); }
+  if (drag.moved) { const s = view.w / plan.getBoundingClientRect().width; view.x = drag.v.x - dx * s; view.y = drag.v.y - dy * s; applyView(); }
+});
+plan.addEventListener('pointerup', e => {
+  plan.classList.remove('dragging');
+  if (drag && !drag.moved && measuring) {
+    const p = snap(toPlan(e)); measurePts = measurePts.length >= 2 ? [p] : [...measurePts, p]; drawMeasure();
+  } else if (drag && !drag.moved && !measuring) {
+    const p = toPlan(e); if (!H.rooms.some(r => inPoly(p, r.polygon))) select(null, false);
+  }
+  if (drag?.moved) e.preventDefault();
+  drag = null;
+});
+// clicks right after a drag must not select a room
+plan.addEventListener('click', e => { if (plan.classList.contains('dragging')) e.preventDefault(); }, true);
+
+// ---------------------------------------------------------------- sidebar
+function drawSidebar() {
+  const box = $('rooms'); box.innerHTML = '';
+  for (const r of H.rooms) {
+    const b = bbox(r.polygon), furn = H.furniture.filter(f => f.room === r.id);
+    const d = document.createElement('div'); d.className = 'room' + (selected === r.id ? ' sel' : '');
+    d.innerHTML = `<div class="n"><span>${r.name}</span><span class="pill ${r.source}">${r.source}</span></div>
+      <div class="d">${r.en ? `<span class="en">${r.en}</span> · ` : ''}${area(r.polygon).toFixed(1)} m² · ${fmt(b.x1 - b.x0)} × ${fmt(b.y1 - b.y0)} m</div>` +
+      (selected === r.id && furn.length ? `<ul class="furn">${furn.map(f => `<li title="${f.note || ''}"><span>${f.name}</span><span>${f.shape === 'round' ? `Ø ${fmt(f.w)}` : `${fmt(f.w)} × ${fmt(f.d)}`} × ${fmt(f.h)}</span></li>`).join('')}</ul>` : '');
+    d.onclick = () => select(selected === r.id ? null : r.id, true);
+    box.appendChild(d);
+  }
+  const items = [...H.rooms, ...H.walls, ...H.openings, ...H.furniture];
+  const n = t => items.filter(o => tier(o) === t).length, pc = k => (100 * k / items.length).toFixed(1) + '%';
+  const inside = H.rooms.filter(r => !['garage', 'office'].includes(r.type)).reduce((s, r) => s + area(r.polygon), 0);
+  $('summary').innerHTML = `<b>${inside.toFixed(1)} m²</b> inside the house · ceilings ${H.meta.ceilingHeight} m<br>
+    ${items.length} items: how sure is each size?
+    <div class="bar"><i style="width:${pc(n('measured'))}"></i><i class="p" style="width:${pc(n('plan'))}"></i></div>
+    <div class="counts"><span style="--c:#5f9a5f">${n('measured')} measured</span><span style="--c:#7d9fc4">${n('plan')} sale plan</span>
+    <span style="--c:#f0e2c8">${n('estimate')} estimate</span></div>`;
+}
+
+function select(id, zoom) {
+  selected = id; drawSidebar(); drawPlan();
+  if (zoom) { if (id) { const r = H.rooms.find(r => r.id === id); mode === '2d' ? fit(r.polygon) : focus3d(r); } else mode === '2d' ? fitAll() : focus3d(null); }
+}
+
+// ---------------------------------------------------------------- 3D
+let T = null; // three.js state, built on first use
+async function build3d() {
+  const THREE = await import('three');
+  const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+  const host = $('three');
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(devicePixelRatio); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(css('--paper'));
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 500);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49;
+
+  scene.add(new THREE.HemisphereLight(0xfff8ee, 0xb8ad9c, 1.6));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);
+  // sun from the south-south-west: opposite to north, rotated a bit
+  const [nu, nv] = H.meta.north, a = Math.atan2(nv, nu) + Math.PI + 0.35;
+  sun.position.set(8 + Math.cos(a) * 30, 35, 4 + Math.sin(a) * 30); sun.target.position.set(8, 0, 4);
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+  Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
+  scene.add(sun, sun.target);
+
+  const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 });
+  const flat = (poly, y, color) => {
+    const s = new THREE.Shape(poly.map(([u, v]) => new THREE.Vector2(u, -v)));
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(s), mat(color)); m.rotation.x = -Math.PI / 2; m.position.y = y;
+    m.material.side = THREE.DoubleSide; m.receiveShadow = true; return m;
+  };
+  const site = new THREE.Group(); scene.add(site);
+  if (H.site?.plot) site.add(flat(H.site.plot.polygon, -0.03, css('--lawn')));
+  for (const ar of H.site?.areas || []) site.add(flat(ar.polygon, -0.015, css(AREA[ar.kind] || '--paving')));
+  for (const f of H.site?.fences || []) for (let k = 0; k + 1 < f.points.length; k++) {
+    const [a, b] = [f.points[k], f.points[k + 1]], L = dist(a, b), t = f.kind === 'hedge' ? 0.6 : 0.05;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(L + (f.kind === 'hedge' ? 0.3 : 0), f.h, t), mat(f.kind === 'hedge' ? 0x4f6b3a : 0x8a6d4f));
+    m.position.set((a[0] + b[0]) / 2, f.h / 2, (a[1] + b[1]) / 2); m.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
+    m.castShadow = m.receiveShadow = true; site.add(m);
+  }
+  for (const pl of H.site?.plants || []) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(pl.d / 2, 24, 16), mat(0x4f6b3a));
+    m.scale.y = pl.h / pl.d; m.position.set(pl.x, pl.h / 2, pl.y); m.castShadow = true; site.add(m);
+  }
+  scene.add(flat(footprint(), -0.005, '#ebe5db'));
+  for (const r of H.rooms) scene.add(flat(r.polygon, 0, css(FLOOR[r.floor] || '--stone')));
+
+  const walls = new THREE.Group(); scene.add(walls);
+  const wallMat = mat(0xf7f4ef), extMat = mat(0xece6dc), glass = new THREE.MeshStandardMaterial({ color: 0x9ec3dd, transparent: true, opacity: 0.35, roughness: 0.1 });
+  const ceiling = H.meta.ceilingHeight || 2.5;
+  for (const w of H.walls) {
+    const L = dist(w.a, w.b); if (L < 0.01) continue;
+    const ux = (w.b[0] - w.a[0]) / L, uy = (w.b[1] - w.a[1]) / L, Ht = w.height || ceiling, t = w.thickness;
+    const piece = (t0, t1, z0, z1, m = w.kind === 'exterior' ? extMat : wallMat) => {
+      // stretch pieces at the wall's own ends by half a thickness so corners close
+      const e0 = t0 <= 0.001 ? -t / 2 : 0, e1 = t1 >= L - 0.001 ? t / 2 : 0, len = t1 - t0 - e0 + e1;
+      if (len <= 0.001 || z1 - z0 <= 0.001) return;
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(len, z1 - z0, m === glass ? 0.02 : t), m);
+      const mid = (t0 + e0 + t1 + e1) / 2;
+      mesh.position.set(w.a[0] + ux * mid, (z0 + z1) / 2, w.a[1] + uy * mid);
+      mesh.rotation.y = -Math.atan2(uy, ux); mesh.castShadow = m !== glass; mesh.receiveShadow = true; walls.add(mesh);
+    };
+    let pos = 0;
+    for (const { o, t0, t1 } of openingsOn(w)) {
+      piece(pos, t0, 0, Ht);
+      if (o.sill > 0) piece(t0, t1, 0, o.sill);
+      if (o.head < Ht) piece(t0, t1, o.head, Ht);
+      if (o.kind === 'window') piece(t0, t1, o.sill, o.head, glass);
+      pos = t1;
+    }
+    piece(pos, L, 0, Ht);
+  }
+
+  const FURN = { bed: 0xe9e2d6, sofa: 0x8f9a8a, table: 0xa9835f, desk: 0xa9835f, counter: 0xf1eee8, bath: 0xffffff, tv: 0x1f1f1f,
+    media: 0x2b2b2b, storage: 0xf3efe8, appliance: 0xfdfdfd, sink: 0xdfe6ea, toilet: 0xffffff, hob: 0x1c1c1c, stove: 0x3a3a3a, chair: 0x5d6066 };
+  const furn = new THREE.Group(); scene.add(furn);
+  for (const f of H.furniture) {
+    if (f.kind === 'hatch') continue;
+    const geo = f.shape === 'round' ? new THREE.CylinderGeometry(f.w / 2, f.w / 2, f.h, 40) : new THREE.BoxGeometry(f.w, f.h, f.d);
+    const m = new THREE.Mesh(geo, mat(FURN[f.kind] ?? 0xcfc6b8));
+    m.position.set(f.x, (f.z || 0) + f.h / 2, f.y); m.rotation.y = -(f.rot || 0) * Math.PI / 180;
+    m.castShadow = m.receiveShadow = true; furn.add(m);
+  }
+
+  // roof: pitched parts as planes (where two parts overlap the higher one shows, which draws the valleys),
+  // gable ends filled with timber cladding, flat roofs as slabs
+  const roof = new THREE.Group(); scene.add(roof);
+  const R = H.site?.roof;
+  if (R) {
+    const tan = Math.tan(R.pitch * Math.PI / 180), o = R.overhang, edge = R.eave - o * tan;
+    const roofMat = new THREE.MeshStandardMaterial({ color: 0x3d4044, roughness: 0.95, side: THREE.DoubleSide });
+    const cladMat = new THREE.MeshStandardMaterial({ color: 0xeae7e1, roughness: 0.9, side: THREE.DoubleSide });
+    const mesh = (tris, m) => { const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(tris.flat(), 3)); g.computeVertexNormals();
+      const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; roof.add(x); };
+    const quad = (a, b, c, d) => [a, b, c, a, c, d];
+    for (const part of R.parts) {
+      const [u0, v0, u1, v1] = part.box;
+      if (part.flat) { const m = new THREE.Mesh(new THREE.BoxGeometry(u1 - u0, 0.15, v1 - v0), roofMat);
+        m.position.set((u0 + u1) / 2, part.height + 0.075, (v0 + v1) / 2); m.castShadow = true; roof.add(m); continue; }
+      const ends = part.ends || {};
+      if (part.ridge === 'u') {
+        const vm = (v0 + v1) / 2, run = vm - v0, top = edge + run * tan;
+        const ua = ends.west === 'hip' ? u0 + run : u0, ub = ends.east === 'hip' ? u1 - run : u1;
+        mesh([...quad([u0, edge, v0], [u1, edge, v0], [ub, top, vm], [ua, top, vm]),
+              ...quad([u0, edge, v1], [u1, edge, v1], [ub, top, vm], [ua, top, vm]),
+              ...(ends.west === 'hip' ? [[u0, edge, v0], [u0, edge, v1], [ua, top, vm]] : []),
+              ...(ends.east === 'hip' ? [[u1, edge, v0], [u1, edge, v1], [ub, top, vm]] : [])], roofMat);
+        for (const [side, u] of [['west', u0 + o], ['east', u1 - o]]) if (ends[side] === 'gable')
+          mesh([[u, R.eave, v0 + o], [u, R.eave, v1 - o], [u, top - o * tan * 0, vm]], cladMat);
+      } else {
+        const um = (u0 + u1) / 2, run = um - u0, top = edge + run * tan;
+        mesh([...quad([u0, edge, v0], [u0, edge, v1], [um, top, v1], [um, top, v0]),
+              ...quad([u1, edge, v0], [u1, edge, v1], [um, top, v1], [um, top, v0])], roofMat);
+        if (ends.south === 'gable') mesh([[u0 + o, R.eave, v1 - o], [u1 - o, R.eave, v1 - o], [um, top, v1 - o]], cladMat);
+      }
+    }
+    for (const c of R.chimneys || []) { const m = new THREE.Mesh(new THREE.BoxGeometry(c.w, c.top - 1.2, c.d), mat(0xe4e0d8));
+      m.position.set(c.x, 1.2 + (c.top - 1.2) / 2, c.y); m.castShadow = true; roof.add(m); }  // rises from the top of the stove
+    const clear = new THREE.MeshStandardMaterial({ color: 0x8fb6dd, transparent: true, opacity: 0.45, roughness: 0.3, side: THREE.DoubleSide });
+    for (const l of R.leanTos || []) { const [u0, v0, u1, v1] = l.box;   // falls from the wall (u0) to the free side (u1)
+      mesh(quad([u0, l.high, v0], [u0, l.high, v1], [u1, l.low, v1], [u1, l.low, v0]), clear); }
+    for (const [u, v, h = R.eave] of R.posts || []) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, h, 0.12), mat(0x8a6d4f));
+      m.position.set(u, h / 2, v); m.castShadow = true; roof.add(m); }
+  }
+
+  const resize = () => { const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); };
+  addEventListener('resize', resize);
+  T = { THREE, renderer, scene, camera, controls, walls, furn, site, roof, resize, cut: false };
+  focus3d(selected ? H.rooms.find(r => r.id === selected) : null);
+  (function loop() { requestAnimationFrame(loop); if (mode === '3d') { controls.update(); renderer.render(scene, camera); } })();
+}
+function focus3d(room) {
+  if (!T) return;
+  const pts = room ? room.polygon : H.walls.flatMap(w => [w.a, w.b]), b = bbox(pts);
+  const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, size = Math.max(b.x1 - b.x0, b.y1 - b.y0);
+  T.controls.target.set(cx, room ? 0.8 : 0, cy);
+  T.roof.visible = !room && !T.cut;     // look into a room from above
+  T.camera.position.set(cx - size * 0.55, size * (room ? 1.3 : 0.75), cy + size * 0.95);
+}
+
+// ---------------------------------------------------------------- UI
+function setMode(m) {
+  mode = m; $('tab2d').classList.toggle('on', m === '2d'); $('tab3d').classList.toggle('on', m === '3d');
+  $('plan').style.display = m === '2d' ? '' : 'none'; $('three').style.display = m === '3d' ? 'block' : 'none';
+  $('bMeasure').style.display = $('lDims').parentElement.style.display = $('lEst').parentElement.style.display = m === '2d' ? '' : 'none';
+  $('bCut').style.display = m === '3d' ? '' : 'none'; $('hud').style.display = m === '2d' ? '' : 'none';
+  if (m === '3d') (T ? Promise.resolve() : build3d()).then(() => T.resize());
+}
+$('tab2d').onclick = () => setMode('2d'); $('tab3d').onclick = () => setMode('3d');
+for (const id of ['lFurn', 'lSite', 'lDims', 'lEst']) $(id).onchange = () => {
+  drawPlan(); if (T) { T.furn.visible = $('lFurn').checked; T.site.visible = $('lSite').checked; } };
+const toggleMeasure = () => { measuring = !measuring; measurePts = []; $('bMeasure').classList.toggle('on', measuring); plan.classList.toggle('measuring', measuring); drawMeasure(); };
+$('bMeasure').onclick = toggleMeasure;
+$('bFit').onclick = () => select(selected, true);
+$('bCut').onclick = () => { T.cut = !T.cut; T.walls.scale.y = T.cut ? 0.4 : 1; T.roof.visible = !T.cut && !selected;
+  $('bCut').classList.toggle('on', T.cut); };
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'm' || e.key === 'M') toggleMeasure(); if (e.key === 'f' || e.key === 'F') $('bFit').click();
+  if (e.key === 'Escape') { if (measuring) toggleMeasure(); else select(null, true); } });
+addEventListener('resize', applyView);
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', async e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) load(JSON.parse(await f.text())); });
+
+function load(data) {
+  H = data; $('msg').style.display = 'none';
+  $('subtitle').textContent = `${H.meta.name} · ${H.rooms.length} rooms · ceilings ${H.meta.ceilingHeight} m`;
+  if (T) { T.renderer.domElement.remove(); T = null; }
+  drawSidebar(); drawPlan(); fitAll(); if (mode === '3d') setMode('3d');
+}
+fetch('../data/home.json').then(r => r.json()).then(load).catch(() => { $('msg').style.display = 'grid'; });
+</script>
+</body>
+</html>
