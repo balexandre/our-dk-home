@@ -101,7 +101,7 @@ INNER = [
     ((6.59, 2.57), (11.98, 2.57)),  # Kitchen | Living (open arch)
     ((11.98, 0), (11.98, D)),       # one straight line: Kitchen|Utility, Living|Bathroom, Living|Main bedroom
     ((11.98, 2.35), (W, 2.35)),     # Utility | Bathroom
-    ((12.78, 4.15), (W, 4.15)),     # Bathroom | Main bedroom (the cupboard fills 11.98–12.78)
+    ((11.98, 4.15), (W, 4.15)),     # Bathroom | Main bedroom, closed all the way: the cupboard at 12.03–12.78 is inside the bathroom
 ]
 
 # ------------------------------------------------------------------ openings
@@ -170,7 +170,7 @@ BUILT_IN = [
     ('wardrobe-andre', 'Wardrobe', 'andre', 'storage', (0, 4.15, 1.62, 4.75), 2.10, 0),
     ('wardrobe-tiago', 'Wardrobe', 'tiago', 'storage', (3.34, 6.25, 3.90, D), 2.10, 0),
     ('wardrobe-main', 'Wardrobe', 'bedroom', 'storage', (12.03, 5.25, 12.63, D), 2.10, 0),
-    ('bad-cupboard', 'Cupboard', 'bathroom', 'storage', (12.03, 3.45, 12.78, 4.20), CEILING, 0),
+    ('bad-cupboard', 'Cupboard', 'bathroom', 'storage', (12.03, 3.45, 12.78, 4.10), CEILING, 0),
     ('bad-basin', 'Basin', 'bathroom', 'sink', (13.61, 2.40, 14.21, 2.85), 0.85, 0),
     ('bad-toilet', 'Toilet', 'bathroom', 'toilet', (14.38, 2.40, 14.76, 3.05), 0.40, 0),
     ('bathtub', 'Bathtub', 'bathroom', 'bath', (15.08, 2.45, W, 4.08), 0.55, 0),
