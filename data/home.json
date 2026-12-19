@@ -2269,6 +2269,61 @@
     "d": 1.5,
     "h": 1.5,
     "source": "photo"
+   },
+   {
+    "id": "tree-1",
+    "name": "Young tree",
+    "kind": "tree",
+    "x": 3.05,
+    "y": 12.75,
+    "d": 0.9,
+    "h": 2.2,
+    "ring": 0.8,
+    "source": "photo"
+   },
+   {
+    "id": "tree-2",
+    "name": "Young tree",
+    "kind": "tree",
+    "x": 1.4,
+    "y": 14.6,
+    "d": 0.9,
+    "h": 2.0,
+    "ring": 0.7,
+    "source": "photo"
+   },
+   {
+    "id": "tree-3",
+    "name": "Young tree",
+    "kind": "tree",
+    "x": 4.3,
+    "y": 15.7,
+    "d": 0.9,
+    "h": 2.8,
+    "ring": 1.3,
+    "source": "photo"
+   },
+   {
+    "id": "tree-4",
+    "name": "Young tree",
+    "kind": "tree",
+    "x": 4.15,
+    "y": 18.9,
+    "d": 0.9,
+    "h": 2.0,
+    "ring": 0.6,
+    "source": "photo"
+   },
+   {
+    "id": "tree-5",
+    "name": "Young tree",
+    "kind": "tree",
+    "x": 6.8,
+    "y": 18.35,
+    "d": 0.9,
+    "h": 2.0,
+    "ring": 0.7,
+    "source": "photo"
    }
   ],
   "roof": {
