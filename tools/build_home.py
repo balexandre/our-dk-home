@@ -376,13 +376,13 @@ def build():
     sy = round(2 * EXT + STUE_END + 0.8, 2)                 # just clear of the glass front
     site['plants'] = [{'id': 'shrub-w', 'name': 'Box shrub', 'x': 7.2, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'},
                       {'id': 'shrub-e', 'name': 'Box shrub', 'x': 12.1, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'}]
-    # Five young trees in the lawn on the garden side, each in a ring of bark mulch. Placed from one
-    # wide-angle photo taken at the living room's west corner, so good to a metre or so; d is the crown.
+    # Five young trees in the south-west corner of the lawn, each in a ring of bark mulch. Positions marked
+    # by hand on a screenshot of the plan; heights and rings from a photo. d is the crown.
     site['plants'] += [{'id': f'tree-{n}', 'name': 'Young tree', 'kind': 'tree', 'x': u, 'y': v, 'd': 0.9, 'h': h,
-                        'ring': ring, 'source': 'photo'}
-                       for n, (u, v, h, ring) in enumerate([(3.05, 12.75, 2.2, 0.8), (1.4, 14.6, 2.0, 0.7),
-                                                            (4.3, 15.7, 2.8, 1.3), (4.15, 18.9, 2.0, 0.6),
-                                                            (6.8, 18.35, 2.0, 0.7)], 1)]
+                        'ring': ring, 'source': 'sketch'}
+                       for n, (u, v, h, ring) in enumerate([(0.3, 11.6, 2.2, 0.8), (-3.8, 12.75, 2.0, 0.7),
+                                                            (-0.6, 14.7, 2.8, 1.3), (-3.55, 16.7, 2.0, 0.6),
+                                                            (-0.05, 18.35, 2.0, 0.7)], 1)]
     # Paving around the house, from photos taken on the path (widths and curves estimated, nothing taped yet):
     #   yard       in front of the garage, about 3 m deep, then lawn, with a straight edge
     #   east path  along the east gable, on past the corner and round to the patio, in front of the terrace
