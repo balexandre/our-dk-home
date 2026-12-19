@@ -1107,34 +1107,20 @@
    "kind": "door",
    "a": [
     12.575,
-    8.18
+    8.36
    ],
    "b": [
     12.575,
-    8.95
+    10.18
    ],
    "sill": 0,
    "head": 2.05,
    "hinge": "a",
    "side": -1,
-   "note": "to the covered terrace",
-   "source": "drawing"
-  },
-  {
-   "id": "o15",
-   "kind": "window",
-   "a": [
-    12.575,
-    9.09
-   ],
-   "b": [
-    12.575,
-    10.22
-   ],
-   "sill": 0.9,
-   "head": 2.1,
-   "room": "living",
-   "source": "drawing"
+   "leaves": 2,
+   "glazed": true,
+   "note": "double glass door to the covered terrace",
+   "source": "photo"
   },
   {
    "id": "o16",
@@ -1376,6 +1362,57 @@
    "head": 2.0,
    "note": "garage to office",
    "source": "ha"
+  },
+  {
+   "id": "o30",
+   "kind": "window",
+   "a": [
+    19.144,
+    -1.99
+   ],
+   "b": [
+    20.836,
+    -1.99
+   ],
+   "sill": 1.4,
+   "head": 2.1,
+   "room": "garage",
+   "note": "faces the yard, two panes",
+   "source": "photo"
+  },
+  {
+   "id": "o31",
+   "kind": "window",
+   "a": [
+    23.738,
+    -1.99
+   ],
+   "b": [
+    25.446,
+    -1.99
+   ],
+   "sill": 1.4,
+   "head": 2.1,
+   "room": "garage",
+   "note": "faces the yard",
+   "source": "photo"
+  },
+  {
+   "id": "o32",
+   "kind": "window",
+   "a": [
+    30.703,
+    -4.693
+   ],
+   "b": [
+    30.703,
+    -5.788
+   ],
+   "sill": 1.4,
+   "head": 2.1,
+   "room": "office",
+   "note": "east end wall, under the bike shelter",
+   "source": "photo"
   }
  ],
  "furniture": [

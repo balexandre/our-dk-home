@@ -140,8 +140,11 @@ OPENINGS = [
     ('window', along_i(BACK, 0.92, 2.06), 0.85, 2.10, {'room': 'andre'}),
     ('window', along_i(BACK, 4.04, 5.04), 0.85, 2.10, {'room': 'tiago'}),
     # living room extension
-    ('door', along_j(EXT_E, 7.75, 8.52), 0, 2.05, {'hinge': 'a', 'side': -1, 'note': 'to the covered terrace'}),
-    ('window', along_j(EXT_E, 8.66, 9.79), 0.90, 2.10, {'room': 'living'}),
+    # Two glass doors, both opening out onto the covered terrace; the leaf nearest the main wing folds back
+    # against its garden wall. The sale plan drew a door and a window here. Width estimated from photos.
+    ('door', along_j(EXT_E, 7.93, 9.75), 0, 2.05, {'hinge': 'a', 'side': -1, 'leaves': 2, 'glazed': True,
+                                                   'note': 'double glass door to the covered terrace', 'source': 'photo'}),
+    None,   # was the window next to that door; the gap keeps the later opening ids where they were
     ('window', along_i(EXT_S, 7.52, 10.99), 0.25, 2.20, {'room': 'living', 'note': 'glass front to the garden'}),
     # inside
     ('door', along_j(4.69, 0.30, 1.00), 0, 2.00, {'hinge': 'b', 'side': 1, 'note': 'WC'}),
@@ -272,16 +275,28 @@ def build():
         wall(P(*a), P(*b), 'interior', INT)
 
     openings = []
-    for kind, (a, b), sill, head, extra in OPENINGS:
-        openings.append({'id': f'o{len(openings) + 1}', 'kind': kind, 'a': a, 'b': b, 'sill': sill, 'head': head,
-                         **extra, 'source': 'drawing'})
-    for kind, (x0, y0, x1, y1), head, note in [
+    for n, o in enumerate(OPENINGS, 1):
+        if o is None:
+            continue
+        kind, (a, b), sill, head, extra = o
+        openings.append({'id': f'o{n}', 'kind': kind, 'a': a, 'b': b, 'sill': sill, 'head': head,
+                         **extra, 'source': extra.get('source', 'drawing')})
+    for n, (kind, (x0, y0, x1, y1), head, note) in enumerate([
             ('garage-door', (985, -350, 985, -200), 2.2, 'garage door, faces the driveway'),
             ('door', (985, -88, 985, -32), 1.9, 'metal gate in the arched garden wall'),
             ('door', (1692, -120, 1746, -120), 2.05, 'office door from the yard'),
-            ('door', (1605, -212, 1605, -157), 2.0, 'garage to office')]:
-        openings.append({'id': f'o{len(openings) + 1}', 'kind': kind, 'a': [shift(x0), gy(y0)], 'b': [shift(x1), gy(y1)],
+            ('door', (1605, -212, 1605, -157), 2.0, 'garage to office')], len(OPENINGS) + 1):
+        openings.append({'id': f'o{n}', 'kind': kind, 'a': [shift(x0), gy(y0)], 'b': [shift(x1), gy(y1)],
                          'sill': 0, 'head': head, 'note': note, 'source': 'ha'})
+    # Garage and office windows, placed and sized from photos (the wall lengths are still the HA estimate):
+    # two on the wall facing the yard, one on the office's east end wall under the bike shelter
+    for kind, (x0, y0, x1, y1), sill, head, room, note in [
+            ('window', (1136, -120, 1238, -120), 1.40, 2.10, 'garage', 'faces the yard, two panes'),
+            ('window', (1413, -120, 1516, -120), 1.40, 2.10, 'garage', 'faces the yard'),
+            ('window', (1833, -283, 1833, -349), 1.40, 2.10, 'office', 'east end wall, under the bike shelter')]:
+        openings.append({'id': f"o{int(openings[-1]['id'][1:]) + 1}", 'kind': kind, 'a': [shift(x0), gy(y0)],
+                         'b': [shift(x1), gy(y1)], 'sill': sill, 'head': head, 'room': room, 'note': note,
+                         'source': 'photo'})
 
     furniture = []
     for fid, name, room, kind, (i0, j0, i1, j1), hgt, z in BUILT_IN:
