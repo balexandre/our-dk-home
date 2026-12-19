@@ -253,13 +253,17 @@ function drawPlan() {
       el('line', { x1: o.a[0], y1: o.a[1], x2: o.b[0], y2: o.b[1], stroke: '#a39a8d', 'stroke-width': 0.03, 'stroke-dasharray': '0.08 0.08' }, gO);
     } else if (o.hinge) {
       // hinge end, the leaf drawn open at 90° and its swing
-      const h0 = o.hinge === 'a' ? o.a : o.b, o0 = o.hinge === 'a' ? o.b : o.a, s = o.side || 1;
-      const leaf = [h0[0] - dy / L * L * s, h0[1] + dx / L * L * s];
+      // (a double door has a leaf at each end, each half as wide)
+      for (const end of o.leaves === 2 ? ['a', 'b'] : [o.hinge]) {
+      const h0 = end === 'a' ? o.a : o.b, far = end === 'a' ? o.b : o.a, s = o.side || 1, R = o.leaves === 2 ? L / 2 : L;
+      const o0 = [h0[0] + (far[0] - h0[0]) * R / L, h0[1] + (far[1] - h0[1]) * R / L];
+      const leaf = [h0[0] - dy / L * R * s, h0[1] + dx / L * R * s];
       const cross = (o0[0] - h0[0]) * (leaf[1] - h0[1]) - (o0[1] - h0[1]) * (leaf[0] - h0[0]);
-      el('path', { d: `M${o0[0]} ${o0[1]}A${L} ${L} 0 0 ${cross > 0 ? 1 : 0} ${leaf[0]} ${leaf[1]}`, fill: 'none', stroke: css('--door'),
+      el('path', { d: `M${o0[0]} ${o0[1]}A${R} ${R} 0 0 ${cross > 0 ? 1 : 0} ${leaf[0]} ${leaf[1]}`, fill: 'none', stroke: css('--door'),
         'stroke-width': 0.015, 'stroke-dasharray': '0.06 0.05', 'stroke-opacity': 0.8 }, gO);
       el('line', { x1: h0[0], y1: h0[1], x2: leaf[0], y2: leaf[1], stroke: css('--door'), 'stroke-width': o.kind === 'front-door' ? 0.06 : 0.04,
         'stroke-linecap': 'round' }, gO);
+      }
     } else {
       el('line', { x1: o.a[0], y1: o.a[1], x2: o.b[0], y2: o.b[1], stroke: css('--door'), 'stroke-width': o.kind === 'garage-door' ? 0.12 : 0.08,
         'stroke-dasharray': o.kind === 'garage-door' ? '0.2 0.1' : null }, gO);
@@ -463,7 +467,7 @@ async function build3d() {
       piece(pos, t0, 0, Ht);
       if (o.sill > 0) piece(t0, t1, 0, o.sill);
       if (o.head < Ht) piece(t0, t1, o.head, Ht);
-      if (o.kind === 'window') piece(t0, t1, o.sill, o.head, glass);
+      if (o.kind === 'window' || o.glazed) piece(t0, t1, o.sill, o.head, glass);
       pos = t1;
     }
     piece(pos, L, 0, Ht);
