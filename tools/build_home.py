@@ -185,10 +185,12 @@ BUILT_IN = [
 ]
 
 # Cupboard fronts with visible doors (photos): the face they are on (+u, -u, +v, -v), the number of
-# door leaves side by side, and the height where the top row of doors starts, if there are two rows
+# door leaves side by side, and the height where the top row of doors starts, if there are two rows.
+# A single door also says which end of the front carries its hinges ('lo' or 'hi' along u or v).
 DOORS = {
     'gang-cupboard-1': {'face': '+v', 'leaves': 2, 'split': 1.85},
     'gang-cupboard-2': {'face': '+u', 'leaves': 2},
+    'bad-cupboard': {'face': '+u', 'leaves': 1, 'split': 1.85, 'hinge': 'hi'},   # hinged on the bedroom wall side
 }
 
 # Loose furniture seen in photos (position estimated, size from the product)

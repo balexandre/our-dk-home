@@ -1638,7 +1638,13 @@
    "h": 2.3,
    "z": 0,
    "rot": 0,
-   "source": "drawing"
+   "source": "drawing",
+   "doors": {
+    "face": "+u",
+    "leaves": 1,
+    "split": 1.85,
+    "hinge": "hi"
+   }
   },
   {
    "id": "bad-basin",
