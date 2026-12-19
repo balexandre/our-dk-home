@@ -353,11 +353,14 @@ def build():
     office_end = shift(1833) + 0.125
     site['areas'] += [
         {'id': 'bike-shelter', 'name': 'Bike shelter', 'kind': 'paving', 'source': 'photo',
-         'polygon': [[office_end, gy(-428)], [plot[1][0], gy(-428)], [plot[1][0], gy(-120)], [office_end, gy(-120)]]},
+         'polygon': [[office_end, gy(-428)], [32.6, gy(-428)], [32.6, gy(-120)], [office_end, gy(-120)]]},   # paving stops short of the fence
         # paved half-circle in front of the living room's glass front (photos/exterior/garden-*.webp)
-        {'id': 'patio', 'name': 'Patio', 'kind': 'paving', 'source': 'photo',
-         'polygon': [[round(10.5 + 4.3 * math.cos(math.pi * n / 12), 2),
-                      round(2 * EXT + STUE_END + 3.8 * math.sin(math.pi * n / 12), 2)] for n in range(13)]},
+        # outline drawn by hand on a screenshot of the plan: it starts at the west path, is flatter along the
+        # garden side than a half-circle, and cuts back in at the east end where the lawn comes in
+        {'id': 'patio', 'name': 'Patio', 'kind': 'paving', 'source': 'sketch',
+         'polygon': [[5.44, 11.67], [5.44, 13.15], [5.6, 13.7], [5.95, 14.2], [6.5, 14.7], [7.2, 14.95], [7.9, 15.05],
+                     [12.7, 15.0], [13.2, 14.75], [13.7, 14.4], [14.1, 14.0], [14.5, 13.55], [14.7, 13.16],
+                     [14.7, 11.67]]},
     ]
     # Bike shelter (photos/exterior/bike-shelter.webp): a lean-to against the office's east end wall,
     # timber posts, clear corrugated roof falling away from the wall, the office's air-to-air heat
@@ -373,8 +376,15 @@ def build():
     sy = round(2 * EXT + STUE_END + 0.8, 2)                 # just clear of the glass front
     site['plants'] = [{'id': 'shrub-w', 'name': 'Box shrub', 'x': 7.2, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'},
                       {'id': 'shrub-e', 'name': 'Box shrub', 'x': 12.1, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'}]
+    # Five young trees in the south-west corner of the lawn, each in a ring of bark mulch. Positions marked
+    # by hand on a screenshot of the plan; heights and rings from a photo. d is the crown.
+    site['plants'] += [{'id': f'tree-{n}', 'name': 'Young tree', 'kind': 'tree', 'x': u, 'y': v, 'd': 0.9, 'h': h,
+                        'ring': ring, 'source': 'sketch'}
+                       for n, (u, v, h, ring) in enumerate([(0.3, 11.6, 2.2, 0.8), (-3.8, 12.75, 2.0, 0.7),
+                                                            (-0.6, 14.7, 2.8, 1.3), (-3.55, 16.7, 2.0, 0.6),
+                                                            (-0.05, 18.35, 2.0, 0.7)], 1)]
     # Paving around the house, from photos taken on the path (widths and curves estimated, nothing taped yet):
-    #   yard       in front of the garage, about 3 m deep, then lawn; it narrows into the east path
+    #   yard       in front of the garage, about 3 m deep, then lawn, with a straight edge
     #   east path  along the east gable, on past the corner and round to the patio, in front of the terrace
     #   west path  from the driveway down the west gable, along the garden wall of the bedrooms and down the
     #              west wall of the living room to the patio
@@ -383,20 +393,25 @@ def build():
                                            round(cv + r * math.sin(math.radians(a0 + (a1 - a0) * k / n)), 2)]
                                           for k in range(n + 1)]
     pe, pw = 1.9, 1.2                       # path widths: east side, west and garden side
+    yard_s, yard_e = 1.3, 32.6              # yard paving: garden edge and east edge (drawn by hand on the plan)
+    # The terrace is one step up and reaches from the living room to the line of the east gable; its edge
+    # towards the garden has a rounded bulge (drawn by hand on the plan, seen in photos)
+    step = [[round(15.4 + 0.7 * math.cos(math.radians(180 - 30 * k)), 2),
+             round(ext_s + 0.55 * math.sin(math.radians(180 - 30 * k)), 2)] for k in range(7)]
+    terrace['polygon'] = [[t0, back], [east, back], [east, ext_s]] + step[::-1] + [[t0, ext_s]]
+    terrace['source'] = 'sketch'
     for a in site['areas']:
         if a['id'] == 'yard':
-            a['polygon'] = [[east, gy(-120)], [shift(1833), gy(-120)], [shift(1833), 1.2], [east + 2.7, 1.4],
-                            [east + 2.2, 1.6], [east + pe, 2.1], [east, 2.1]]
+            # one straight edge to the lawn, 3.3 m from the garage, stopping just short of the east fence
+            a['polygon'] = [[east, gy(-120)], [yard_e, gy(-120)], [yard_e, yard_s], [east, yard_s]]
             a['source'] = 'photo'
     site['areas'] += [
         {'id': 'path-east', 'name': 'Path', 'kind': 'paving', 'source': 'photo',
-         'polygon': [[east, 2.1], [east + pe, 2.1]] + arc(east + pe - 0.6, ext_s + 0.03, 0.6, 0, 90)
-                    + [[t0 + 1.8, round(ext_s + 0.63, 2)], [t0 + 1.8, ext_s], [t0 + 2.0, ext_s], [t0 + 2.0, back], [east, back]]},
+         'polygon': [[east, yard_s], [east + pe, yard_s]] + arc(east + pe - 0.3, 12.86, 0.3, 0, 90)
+                    + [[14.7, 13.16]] + step + [[east, ext_s]]},
         {'id': 'path-west', 'name': 'Path', 'kind': 'paving', 'source': 'photo',
          'polygon': [[0, 0], [-pw, 0]] + arc(-pw + 0.6, back + pw - 0.6, 0.6, 180, 90)
-                    + [[ext_w - pw, back + pw], [ext_w - pw, ext_s - 0.5], [ext_w - 0.9, ext_s + 0.3],
-                       [ext_w - 0.3, ext_s + 1.0], [ext_w + 0.55, ext_s + 0.3], [ext_w + 0.55, ext_s], [ext_w, ext_s],
-                       [ext_w, back], [0, back]]},
+                    + [[ext_w - pw, back + pw], [ext_w - pw, ext_s], [ext_w, ext_s], [ext_w, back], [0, back]]},
     ]
     for a in site['areas']:
         if a['id'] in ('yard', 'path-east', 'path-west'):
