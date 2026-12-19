@@ -64,10 +64,11 @@ ROOMS = [
      poly((0, 0), (3.12, 0), (3.12, 3.40), (1.65, 3.40), (1.65, 4.05), (0, 4.05))),
     ('wc', 'WC', None, 'bathroom', 'tiles',
      poly((3.22, 0), (4.64, 0), (4.64, 1.90), (4.25, 1.90), (4.25, 2.80), (3.22, 2.80))),
-    ('entrance', 'Entrance', None, 'hall', 'stone', rect(4.74, 0, 6.54, 3.50)),
+    ('entrance', 'Entrance', None, 'hall', 'stone',      # with the coat niche, open towards it
+     poly((4.74, 0), (6.54, 0), (6.54, 3.50), (4.74, 3.50), (4.74, 3.40), (4.35, 3.40), (4.35, 2.00), (4.74, 2.00))),
     ('hallway', 'Hallway', None, 'hall', 'wood',
-     poly((1.75, 3.50), (3.22, 3.50), (3.22, 2.90), (4.35, 2.90), (4.35, 1.95), (4.64, 1.95),
-          (4.64, 3.50), (6.54, 3.50), (6.54, 4.70), (1.75, 4.70))),
+     poly((1.75, 3.50), (3.22, 3.50), (3.22, 2.90), (4.25, 2.90), (4.25, 3.50),
+          (6.54, 3.50), (6.54, 4.70), (1.75, 4.70))),
     ('andre', "André's room", None, 'bedroom', 'wood',
      poly((0, 4.15), (1.65, 4.15), (1.65, 4.80), (3.24, 4.80), (3.24, D), (0, D))),
     ('tiago', "Tiago's room", None, 'bedroom', 'wood', rect(3.34, 4.80, 6.54, D)),
@@ -88,9 +89,9 @@ OUTLINE = [(-h, -h), (W + h, -h), (W + h, D + h), (11.93 + h, D + h), (11.93 + h
 # Inner walls, centre lines, INT thick
 INNER = [
     ((3.17, 0), (3.17, 3.45)),      # Catarina | WC
-    ((4.69, 0), (4.69, 3.45)),      # WC + cupboard | Entrance
+    ((4.69, 0), (4.69, 1.95)),      # WC | Entrance; stops at the coat niche, which is open to the entrance
     ((3.17, 2.85), (4.30, 2.85)),   # WC | cupboard below it
-    ((4.30, 1.95), (4.30, 2.85)),   # WC notch
+    ((4.30, 1.95), (4.30, 3.45)),   # back of the coat niche: WC notch, then the hallway cupboard
     ((4.30, 1.95), (4.69, 1.95)),
     ((1.70, 3.45), (3.17, 3.45)),   # Catarina | Hallway
     ((1.70, 3.45), (1.70, 4.75)),   # Hallway, west end
@@ -102,6 +103,10 @@ INNER = [
     ((11.98, 0), (11.98, D)),       # one straight line: Kitchen|Utility, Living|Bathroom, Living|Main bedroom
     ((11.98, 2.35), (W, 2.35)),     # Utility | Bathroom
     ((11.98, 4.15), (W, 4.15)),     # Bathroom | Main bedroom, closed all the way: the cupboard at 12.03–12.78 is inside the bathroom
+]
+# Added later; built after all the other walls so the existing wall ids keep their numbers
+INNER_LATE = [
+    ((4.30, 3.45), (4.69, 3.45)),   # coat niche | Hallway
 ]
 
 # ------------------------------------------------------------------ openings
@@ -164,8 +169,10 @@ BUILT_IN = [
     ('loft-hatch', 'Loft hatch 65 × 117', 'utility', 'hatch', (12.95, 1.60, 14.12, 2.25), 0.01, CEILING - 0.01),
     ('wc-basin', 'Basin', 'wc', 'sink', (3.22, 0.30, 3.62, 0.75), 0.85, 0),
     ('wc-toilet', 'Toilet', 'wc', 'toilet', (3.22, 1.10, 3.87, 1.48), 0.40, 0),
-    ('gang-cupboard-1', 'Cupboard', 'hallway', 'storage', (3.22, 2.90, 4.25, 3.40), 2.10, 0),
-    ('gang-cupboard-2', 'Cupboard', 'hallway', 'storage', (4.35, 1.95, 4.64, 3.40), 2.10, 0),
+    # built into the hallway wall, floor to ceiling, flush with the wall face: two tall doors, two small ones above
+    ('gang-cupboard-1', 'Cupboard', 'hallway', 'storage', (3.22, 2.90, 4.25, 3.50), CEILING, 0),
+    # coat niche: open below for jackets and shoes, cupboards above (height from a photo)
+    ('gang-cupboard-2', 'Cupboards over the coat niche', 'entrance', 'storage', (4.35, 2.00, 4.74, 3.40), 0.45, 1.85),
     ('wardrobe-catarina', 'Wardrobe', 'catarina', 'storage', (0, 3.45, 1.62, 4.05), 2.10, 0),
     ('wardrobe-andre', 'Wardrobe', 'andre', 'storage', (0, 4.15, 1.62, 4.75), 2.10, 0),
     ('wardrobe-tiago', 'Wardrobe', 'tiago', 'storage', (3.34, 6.25, 3.90, D), 2.10, 0),
@@ -176,6 +183,15 @@ BUILT_IN = [
     ('bathtub', 'Bathtub', 'bathroom', 'bath', (15.08, 2.45, W, 4.08), 0.55, 0),
     ('stove', 'Wood stove (unused)', 'living', 'stove', (6.64, 9.10, 7.24, 10.20), 1.20, 0),
 ]
+
+# Cupboard fronts with visible doors (photos): the face they are on (+u, -u, +v, -v), the number of
+# door leaves side by side, and the height where the top row of doors starts, if there are two rows.
+# A single door also says which end of the front carries its hinges ('lo' or 'hi' along u or v).
+DOORS = {
+    'gang-cupboard-1': {'face': '+v', 'leaves': 2, 'split': 1.85},
+    'gang-cupboard-2': {'face': '+u', 'leaves': 2},
+    'bad-cupboard': {'face': '+u', 'leaves': 1, 'split': 1.85, 'hinge': 'hi'},   # hinged on the bedroom wall side
+}
 
 # Loose furniture seen in photos (position estimated, size from the product)
 PHOTO = [
@@ -252,6 +268,8 @@ def build():
     wall([shift(1605), gy(-428)], [shift(1605), gy(-212)], 'interior', INT, 2.6, 'ha')
     wall([shift(1605), gy(-157)], [shift(1605), gy(-120)], 'interior', INT, 2.6, 'ha')
     wall([shift(985), gy(-120)], [shift(985), 0], 'garden', 0.25, 1.9, 'ha')
+    for a, b in INNER_LATE:
+        wall(P(*a), P(*b), 'interior', INT)
 
     openings = []
     for kind, (a, b), sill, head, extra in OPENINGS:
@@ -271,6 +289,8 @@ def build():
         furniture.append({'id': fid, 'name': name, 'room': room, 'kind': kind, 'x': round((u0 + u1) / 2, 3),
                           'y': round((v0 + v1) / 2, 3), 'w': round(u1 - u0, 3), 'd': round(v1 - v0, 3),
                           'h': hgt, 'z': z, 'rot': 0, 'source': 'drawing'})
+        if fid in DOORS:
+            furniture[-1]['doors'] = DOORS[fid]
     new_box = {r['id']: bbox(r['polygon']) for r in rooms}
     for f in home['furniture'] if LOOSE_FURNITURE else []:
         if f['id'] in HA_SKIP or f['room'] not in HA_ROOM:
