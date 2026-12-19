@@ -1539,13 +1539,18 @@
    "room": "hallway",
    "kind": "storage",
    "x": 4.165,
-   "y": 3.58,
+   "y": 3.63,
    "w": 1.03,
-   "d": 0.5,
-   "h": 2.1,
+   "d": 0.6,
+   "h": 2.3,
    "z": 0,
    "rot": 0,
-   "source": "drawing"
+   "source": "drawing",
+   "doors": {
+    "face": "+v",
+    "leaves": 2,
+    "split": 1.85
+   }
   },
   {
    "id": "gang-cupboard-2",
@@ -1559,7 +1564,11 @@
    "h": 0.45,
    "z": 1.85,
    "rot": 0,
-   "source": "drawing"
+   "source": "drawing",
+   "doors": {
+    "face": "+u",
+    "leaves": 2
+   }
   },
   {
    "id": "wardrobe-catarina",

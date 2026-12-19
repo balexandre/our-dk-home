@@ -472,12 +472,29 @@ async function build3d() {
   const FURN = { bed: 0xe9e2d6, sofa: 0x8f9a8a, table: 0xa9835f, desk: 0xa9835f, counter: 0xf1eee8, bath: 0xffffff, tv: 0x1f1f1f,
     media: 0x2b2b2b, storage: 0xf3efe8, appliance: 0xfdfdfd, sink: 0xdfe6ea, toilet: 0xffffff, hob: 0x1c1c1c, stove: 0x3a3a3a, chair: 0x5d6066 };
   const furn = new THREE.Group(); scene.add(furn);
+  // door fronts on a built-in cupboard: a seam between the leaves, one between the rows, and finger holes
+  const seamMat = mat(0x8a8377);
+  const doorFront = (f, m) => {
+    const D = f.doors, alongU = D.face.endsWith('v'), sign = D.face[0] === '+' ? 1 : -1, z0 = f.z || 0;
+    const len = alongU ? f.w : f.d, out = (alongU ? f.d : f.w) / 2 + 0.002;
+    const put = (geo, a, z, hole) => { const k = new THREE.Mesh(geo, seamMat);
+      k.position.set(alongU ? a : sign * out, z - z0 - f.h / 2, alongU ? sign * out : a);
+      if (hole) k.rotation[alongU ? 'x' : 'z'] = Math.PI / 2; m.add(k); };
+    const strip = (la, lz) => new THREE.BoxGeometry(alongU ? la : 0.004, lz, alongU ? 0.004 : la);
+    const rows = D.split ? [[z0, D.split], [D.split, z0 + f.h]] : [[z0, z0 + f.h]];
+    if (D.split) put(strip(len, 0.012), 0, D.split);
+    for (let k = 1; k < D.leaves; k++) { const a = -len / 2 + k * len / D.leaves;
+      put(strip(0.012, f.h), a, z0 + f.h / 2);
+      for (const [lo, hi] of rows) for (const side of [-0.06, 0.06])   // tall doors: at hand height; small ones: at their lower edge
+        put(new THREE.CylinderGeometry(0.022, 0.022, 0.004, 20), a + side, hi - lo > 1.2 ? lo + 1.0 : lo + 0.09, true); }
+  };
   for (const f of H.furniture) {
     if (f.kind === 'hatch') continue;
     const geo = f.shape === 'round' ? new THREE.CylinderGeometry(f.w / 2, f.w / 2, f.h, 40) : new THREE.BoxGeometry(f.w, f.h, f.d);
     const m = new THREE.Mesh(geo, mat(FURN[f.kind] ?? 0xcfc6b8));
     m.position.set(f.x, (f.z || 0) + f.h / 2, f.y); m.rotation.y = -(f.rot || 0) * Math.PI / 180;
     m.castShadow = m.receiveShadow = true; furn.add(m);
+    if (f.doors) doorFront(f, m);
   }
 
   // roof: pitched parts as planes (where two parts overlap the higher one shows, which draws the valleys),

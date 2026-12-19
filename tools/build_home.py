@@ -169,7 +169,8 @@ BUILT_IN = [
     ('loft-hatch', 'Loft hatch 65 × 117', 'utility', 'hatch', (12.95, 1.60, 14.12, 2.25), 0.01, CEILING - 0.01),
     ('wc-basin', 'Basin', 'wc', 'sink', (3.22, 0.30, 3.62, 0.75), 0.85, 0),
     ('wc-toilet', 'Toilet', 'wc', 'toilet', (3.22, 1.10, 3.87, 1.48), 0.40, 0),
-    ('gang-cupboard-1', 'Cupboard', 'hallway', 'storage', (3.22, 2.90, 4.25, 3.40), 2.10, 0),
+    # built into the hallway wall, floor to ceiling, flush with the wall face: two tall doors, two small ones above
+    ('gang-cupboard-1', 'Cupboard', 'hallway', 'storage', (3.22, 2.90, 4.25, 3.50), CEILING, 0),
     # coat niche: open below for jackets and shoes, cupboards above (height from a photo)
     ('gang-cupboard-2', 'Cupboards over the coat niche', 'entrance', 'storage', (4.35, 2.00, 4.74, 3.40), 0.45, 1.85),
     ('wardrobe-catarina', 'Wardrobe', 'catarina', 'storage', (0, 3.45, 1.62, 4.05), 2.10, 0),
@@ -182,6 +183,13 @@ BUILT_IN = [
     ('bathtub', 'Bathtub', 'bathroom', 'bath', (15.08, 2.45, W, 4.08), 0.55, 0),
     ('stove', 'Wood stove (unused)', 'living', 'stove', (6.64, 9.10, 7.24, 10.20), 1.20, 0),
 ]
+
+# Cupboard fronts with visible doors (photos): the face they are on (+u, -u, +v, -v), the number of
+# door leaves side by side, and the height where the top row of doors starts, if there are two rows
+DOORS = {
+    'gang-cupboard-1': {'face': '+v', 'leaves': 2, 'split': 1.85},
+    'gang-cupboard-2': {'face': '+u', 'leaves': 2},
+}
 
 # Loose furniture seen in photos (position estimated, size from the product)
 PHOTO = [
@@ -279,6 +287,8 @@ def build():
         furniture.append({'id': fid, 'name': name, 'room': room, 'kind': kind, 'x': round((u0 + u1) / 2, 3),
                           'y': round((v0 + v1) / 2, 3), 'w': round(u1 - u0, 3), 'd': round(v1 - v0, 3),
                           'h': hgt, 'z': z, 'rot': 0, 'source': 'drawing'})
+        if fid in DOORS:
+            furniture[-1]['doors'] = DOORS[fid]
     new_box = {r['id']: bbox(r['polygon']) for r in rooms}
     for f in home['furniture'] if LOOSE_FURNITURE else []:
         if f['id'] in HA_SKIP or f['room'] not in HA_ROOM:
