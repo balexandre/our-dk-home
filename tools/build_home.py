@@ -355,9 +355,12 @@ def build():
         {'id': 'bike-shelter', 'name': 'Bike shelter', 'kind': 'paving', 'source': 'photo',
          'polygon': [[office_end, gy(-428)], [plot[1][0], gy(-428)], [plot[1][0], gy(-120)], [office_end, gy(-120)]]},
         # paved half-circle in front of the living room's glass front (photos/exterior/garden-*.webp)
-        {'id': 'patio', 'name': 'Patio', 'kind': 'paving', 'source': 'photo',
-         'polygon': [[round(10.5 + 4.3 * math.cos(math.pi * n / 12), 2),
-                      round(2 * EXT + STUE_END + 3.8 * math.sin(math.pi * n / 12), 2)] for n in range(13)]},
+        # outline drawn by hand on a screenshot of the plan: it starts at the west path, is flatter along the
+        # garden side than a half-circle, and cuts back in at the east end where the lawn comes in
+        {'id': 'patio', 'name': 'Patio', 'kind': 'paving', 'source': 'sketch',
+         'polygon': [[5.44, 11.67], [5.44, 13.15], [5.6, 13.7], [5.95, 14.2], [6.5, 14.7], [7.2, 14.95], [7.9, 15.05],
+                     [12.7, 15.0], [13.2, 14.75], [13.7, 14.4], [14.1, 14.0], [14.5, 13.55], [14.7, 13.16],
+                     [14.7, 11.67]]},
     ]
     # Bike shelter (photos/exterior/bike-shelter.webp): a lean-to against the office's east end wall,
     # timber posts, clear corrugated roof falling away from the wall, the office's air-to-air heat
@@ -383,6 +386,12 @@ def build():
                                            round(cv + r * math.sin(math.radians(a0 + (a1 - a0) * k / n)), 2)]
                                           for k in range(n + 1)]
     pe, pw = 1.9, 1.2                       # path widths: east side, west and garden side
+    # The terrace is one step up and reaches from the living room to the line of the east gable; its edge
+    # towards the garden has a rounded bulge (drawn by hand on the plan, seen in photos)
+    step = [[round(15.4 + 0.7 * math.cos(math.radians(180 - 30 * k)), 2),
+             round(ext_s + 0.55 * math.sin(math.radians(180 - 30 * k)), 2)] for k in range(7)]
+    terrace['polygon'] = [[t0, back], [east, back], [east, ext_s]] + step[::-1] + [[t0, ext_s]]
+    terrace['source'] = 'sketch'
     for a in site['areas']:
         if a['id'] == 'yard':
             a['polygon'] = [[east, gy(-120)], [shift(1833), gy(-120)], [shift(1833), 1.2], [east + 2.7, 1.4],
@@ -390,13 +399,11 @@ def build():
             a['source'] = 'photo'
     site['areas'] += [
         {'id': 'path-east', 'name': 'Path', 'kind': 'paving', 'source': 'photo',
-         'polygon': [[east, 2.1], [east + pe, 2.1]] + arc(east + pe - 0.6, ext_s + 0.03, 0.6, 0, 90)
-                    + [[t0 + 1.8, round(ext_s + 0.63, 2)], [t0 + 1.8, ext_s], [t0 + 2.0, ext_s], [t0 + 2.0, back], [east, back]]},
+         'polygon': [[east, 2.1], [east + pe, 2.1]] + arc(east + pe - 0.3, 12.86, 0.3, 0, 90)
+                    + [[14.7, 13.16]] + step + [[east, ext_s]]},
         {'id': 'path-west', 'name': 'Path', 'kind': 'paving', 'source': 'photo',
          'polygon': [[0, 0], [-pw, 0]] + arc(-pw + 0.6, back + pw - 0.6, 0.6, 180, 90)
-                    + [[ext_w - pw, back + pw], [ext_w - pw, ext_s - 0.5], [ext_w - 0.9, ext_s + 0.3],
-                       [ext_w - 0.3, ext_s + 1.0], [ext_w + 0.55, ext_s + 0.3], [ext_w + 0.55, ext_s], [ext_w, ext_s],
-                       [ext_w, back], [0, back]]},
+                    + [[ext_w - pw, back + pw], [ext_w - pw, ext_s], [ext_w, ext_s], [ext_w, back], [0, back]]},
     ]
     for a in site['areas']:
         if a['id'] in ('yard', 'path-east', 'path-west'):
