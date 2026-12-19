@@ -290,7 +290,11 @@ function drawPlan() {
     const b = bbox(target), off = selected ? 0.45 : 1.1, t = selected ? 0 : (H.meta.outerWall || 0) / 2;  // house: outer faces
     b.x0 -= t; b.y0 -= t; b.x1 += t; b.y1 += t;
     dimLine(gD, [b.x0, b.y0 - off], [b.x1, b.y0 - off], b.y0);
-    dimLine(gD, [b.x0 - off, b.y0], [b.x0 - off, b.y1], b.x0, true);
+    // the house's depth: step clear of a path running along that side, so the line is not drawn on top of it
+    let offV = off;
+    if (!selected && $('lSite').checked) for (const ar of H.site?.areas || []) { const p = bbox(ar.polygon);
+      if (p.x0 < b.x0 && p.x0 > b.x0 - 3 && Math.min(p.y1, b.y1) - Math.max(p.y0, b.y0) > 1) offV = Math.max(offV, b.x0 - p.x0 + 0.5); }
+    dimLine(gD, [b.x0 - offV, b.y0], [b.x0 - offV, b.y1], b.x0, true);
   }
 
   // measure tool
