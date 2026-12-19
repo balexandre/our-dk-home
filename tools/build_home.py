@@ -373,10 +373,34 @@ def build():
     sy = round(2 * EXT + STUE_END + 0.8, 2)                 # just clear of the glass front
     site['plants'] = [{'id': 'shrub-w', 'name': 'Box shrub', 'x': 7.2, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'},
                       {'id': 'shrub-e', 'name': 'Box shrub', 'x': 12.1, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'}]
+    # Paving around the house, from photos taken on the path (widths and curves estimated, nothing taped yet):
+    #   yard       in front of the garage, about 3 m deep, then lawn; it narrows into the east path
+    #   east path  along the east gable, on past the corner and round to the patio, in front of the terrace
+    #   west path  from the driveway down the west gable, along the garden wall of the bedrooms and down the
+    #              west wall of the living room to the patio
+    back, ext_s, ext_w = round(2 * EXT + D, 3), round(2 * EXT + STUE_END, 3), 6.64
+    arc = lambda cu, cv, r, a0, a1, n=6: [[round(cu + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), 2),
+                                           round(cv + r * math.sin(math.radians(a0 + (a1 - a0) * k / n)), 2)]
+                                          for k in range(n + 1)]
+    pe, pw = 1.9, 1.2                       # path widths: east side, west and garden side
     for a in site['areas']:
         if a['id'] == 'yard':
-            a['polygon'] = [[east, gy(-120)], [shift(1833), gy(-120)], [shift(1833) - 0.8, 6.2],
-                            [east + 3.2, 6.2], [east, 4.2]]
+            a['polygon'] = [[east, gy(-120)], [shift(1833), gy(-120)], [shift(1833), 1.2], [east + 2.7, 1.4],
+                            [east + 2.2, 1.6], [east + pe, 2.1], [east, 2.1]]
+            a['source'] = 'photo'
+    site['areas'] += [
+        {'id': 'path-east', 'name': 'Path', 'kind': 'paving', 'source': 'photo',
+         'polygon': [[east, 2.1], [east + pe, 2.1]] + arc(east + pe - 0.6, ext_s + 0.03, 0.6, 0, 90)
+                    + [[t0 + 1.8, round(ext_s + 0.63, 2)], [t0 + 1.8, ext_s], [t0 + 2.0, ext_s], [t0 + 2.0, back], [east, back]]},
+        {'id': 'path-west', 'name': 'Path', 'kind': 'paving', 'source': 'photo',
+         'polygon': [[0, 0], [-pw, 0]] + arc(-pw + 0.6, back + pw - 0.6, 0.6, 180, 90)
+                    + [[ext_w - pw, back + pw], [ext_w - pw, ext_s - 0.5], [ext_w - 0.9, ext_s + 0.3],
+                       [ext_w - 0.3, ext_s + 1.0], [ext_w + 0.55, ext_s + 0.3], [ext_w + 0.55, ext_s], [ext_w, ext_s],
+                       [ext_w, back], [0, back]]},
+    ]
+    for a in site['areas']:
+        if a['id'] in ('yard', 'path-east', 'path-west'):
+            a['polygon'] = [[round(u, 2), round(v, 2)] for u, v in a['polygon']]
 
     # Roof, from the photos: dark fibre-cement, about 30°. The main wing has a gable at each end
     # (photos/exterior/east-gable.webp, west-gable.webp); the living room and the covered terrace share one wide
