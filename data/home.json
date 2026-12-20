@@ -386,11 +386,11 @@
     ],
     [
      26.922,
-     -1.99
+     -1.52
     ],
     [
      16.64,
-     -1.99
+     -1.52
     ]
    ],
    "source": "ha"
@@ -411,11 +411,11 @@
     ],
     [
      30.703,
-     -1.99
+     -1.52
     ],
     [
      26.922,
-     -1.99
+     -1.52
     ]
    ],
    "source": "ha"
@@ -791,7 +791,7 @@
    ],
    "b": [
     30.703,
-    -1.99
+    -1.52
    ],
    "thickness": 0.25,
    "height": 2.6,
@@ -802,11 +802,11 @@
    "kind": "garage",
    "a": [
     30.703,
-    -1.99
+    -1.52
    ],
    "b": [
     16.64,
-    -1.99
+    -1.52
    ],
    "thickness": 0.25,
    "height": 2.6,
@@ -817,7 +817,7 @@
    "kind": "garage",
    "a": [
     16.64,
-    -1.99
+    -1.52
    ],
    "b": [
     16.64,
@@ -851,7 +851,7 @@
    ],
    "b": [
     26.922,
-    -1.99
+    -1.52
    ],
    "thickness": 0.1,
    "height": 2.6,
@@ -862,15 +862,15 @@
    "kind": "garden",
    "a": [
     16.64,
-    -1.99
+    -1.52
    ],
    "b": [
     16.64,
     0
    ],
    "thickness": 0.25,
-   "height": 2.5,
-   "source": "photo"
+   "height": 2.15,
+   "source": "tape"
   },
   {
    "id": "w31",
@@ -1304,15 +1304,15 @@
    "kind": "garage-door",
    "a": [
     16.64,
-    -5.804
+    -4.207
    ],
    "b": [
     16.64,
-    -3.317
+    -1.72
    ],
    "sill": 0,
    "head": 2.2,
-   "note": "garage door, faces the driveway",
+   "note": "garage door, faces the driveway; south edge taped from the gate, width from the HA plan",
    "source": "ha"
   },
   {
@@ -1320,29 +1320,29 @@
    "kind": "door",
    "a": [
     16.64,
-    -1.76
+    -1.25
    ],
    "b": [
     16.64,
-    -0.861
+    -0.24
    ],
    "sill": 0,
-   "head": 2.1,
+   "head": 1.91,
    "note": "metal gate in the arched garden wall, the only way into the garden",
-   "source": "photo",
+   "source": "tape",
    "arch": true,
-   "gate": "wrought iron"
+   "gate": "wrought iron, scrolls and hearts"
   },
   {
    "id": "o28",
    "kind": "door",
    "a": [
     28.365,
-    -1.99
+    -1.52
    ],
    "b": [
     29.26,
-    -1.99
+    -1.52
    ],
    "sill": 0,
    "head": 2.05,
@@ -1370,11 +1370,11 @@
    "kind": "window",
    "a": [
     19.144,
-    -1.99
+    -1.52
    ],
    "b": [
     20.836,
-    -1.99
+    -1.52
    ],
    "sill": 1.4,
    "head": 2.1,
@@ -1387,11 +1387,11 @@
    "kind": "window",
    "a": [
     23.738,
-    -1.99
+    -1.52
    ],
    "b": [
     25.446,
-    -1.99
+    -1.52
    ],
    "sill": 1.4,
    "head": 2.1,
@@ -1747,7 +1747,7 @@
    "room": "bike-shelter",
    "kind": "appliance",
    "x": 31.03,
-   "y": -2.89,
+   "y": -2.42,
    "w": 0.3,
    "d": 0.8,
    "h": 0.55,
@@ -1943,11 +1943,11 @@
     "polygon": [
      [
       16.64,
-      -1.99
+      -1.52
      ],
      [
       32.6,
-      -1.99
+      -1.52
      ],
      [
       32.6,
@@ -1976,11 +1976,11 @@
      ],
      [
       32.6,
-      -1.99
+      -1.52
      ],
      [
       30.828,
-      -1.99
+      -1.52
      ]
     ]
    },
@@ -2472,7 +2472,7 @@
       16.44,
       -7.298,
       30.903,
-      -1.79
+      -1.32
      ],
      "height": 2.6
     }
@@ -2489,12 +2489,12 @@
     ],
     [
      31.18,
-     -4.54,
+     -4.31,
      2.56
     ],
     [
      31.18,
-     -2.09,
+     -1.62,
      2.56
     ],
     [
@@ -2504,12 +2504,12 @@
     ],
     [
      33.08,
-     -4.54,
+     -4.31,
      2.31
     ],
     [
      33.08,
-     -2.09,
+     -1.62,
      2.31
     ]
    ],
@@ -2520,7 +2520,7 @@
       30.828,
       -7.098,
       33.18,
-      -1.99
+      -1.52
      ],
      "high": 2.6,
      "low": 2.3,
@@ -2617,9 +2617,10 @@
   },
   "gardenGate": {
    "applies": "openings with arch: true (the wall between the house and the garage)",
-   "look": "round brick arch with a soldier course; black wrought-iron gate with scrolls and hearts; light grey metal coping on top of the wall",
+   "look": "half-round arch with a ring of bricks set on end round it; black wrought-iron gate: frame following the arch, upright bars, a band of C-scrolls under the arch, hearts made of S-scrolls in the lower panel; light grey metal coping on top of the wall",
    "color": "#15171a",
    "coping": "#c9ccd0",
+   "archRing": 0.11,
    "photos": [
     "garden-gate.webp"
    ]

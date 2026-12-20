@@ -468,23 +468,41 @@ async function build3d() {
   const walls = new THREE.Group(); scene.add(walls);
   const wallMat = mat(0xf7f4ef), extMat = mat(0xece6dc), glass = new THREE.MeshStandardMaterial({ color: 0x9ec3dd, transparent: true, opacity: 0.35, roughness: 0.1 });
   const ceiling = H.meta.ceilingHeight || 2.5;
-  // a round-arched opening: brick in the two corners under the head, and a wrought-iron gate in it
-  const ironMat = mat(0x26282b);
+  // a round-arched opening: brick in the two corners under the head, a ring of bricks on end round the arch,
+  // and a wrought-iron gate in it (frame, upright bars, C-scrolls under the arch, S-scroll hearts low down)
+  const ironMat = mat(0x26282b), ringMat = mat(0xe9e4da);
   const archIn = (w, ux, uy, mid, r, o, t, m) => {
-    const spring = o.head - r, place = (geo, mm, z = 0) => { const x = new THREE.Mesh(geo, mm);
+    const spring = o.head - r, place = (geo, mm) => { const x = new THREE.Mesh(geo, mm);
       x.position.set(w.a[0] + ux * mid, 0, w.a[1] + uy * mid); x.rotation.y = -Math.atan2(uy, ux);
-      geo.translate(0, 0, z); x.castShadow = x.receiveShadow = true; walls.add(x); };
+      x.castShadow = x.receiveShadow = true; walls.add(x); };
     const s = new THREE.Shape(); s.moveTo(-r, spring); s.lineTo(-r, o.head + 0.05); s.lineTo(r, o.head + 0.05); s.lineTo(r, spring);
     s.absarc(0, spring, r, 0, Math.PI, false);
-    place(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false }), m, -t / 2);
+    place(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false }).translate(0, 0, -t / 2), m);
+    const rw = 0.11, ring = new THREE.Shape(); ring.absarc(0, spring, r + rw, 0, Math.PI, false); ring.lineTo(-r, spring);
+    ring.absarc(0, spring, r, Math.PI, 0, true); ring.lineTo(r + rw, spring);
+    place(new THREE.ExtrudeGeometry(ring, { depth: t + 0.03, bevelEnabled: false }).translate(0, 0, -(t + 0.03) / 2), ringMat);
     if (!o.gate) return;
-    const bar = (x0, x1, z0, z1, d = 0.025) => { const g = new THREE.BoxGeometry(Math.max(x1 - x0, 0.02), z1 - z0, d);
-      g.translate((x0 + x1) / 2, (z0 + z1) / 2, 0); place(g, ironMat); };
-    const rr = r - 0.03;
-    for (let x = -rr; x <= rr + 1e-6; x += rr / 4) bar(x - 0.01, x + 0.01, 0.03, spring + Math.sqrt(Math.max(rr * rr - x * x, 0)));
-    for (const z of [0.05, 0.95, spring]) bar(-rr, rr, z - 0.015, z + 0.015);
-    const ring = new THREE.TorusGeometry(rr, 0.015, 6, 32, Math.PI); ring.translate(0, spring, 0); place(ring, ironMat);
+    const d = 0.02, rr = r - 0.03;
+    const bar = (x0, x1, z0, z1) => place(new THREE.BoxGeometry(Math.max(x1 - x0, 0.018), z1 - z0, d).translate((x0 + x1) / 2, (z0 + z1) / 2, 0), ironMat);
+    const arc = (cx, cy, rad, a0, len, th = 0.009) => place(new THREE.TorusGeometry(rad, th, 5, 20, len).rotateZ(a0).translate(cx, cy, 0), ironMat);
+    const top = x => spring + Math.sqrt(Math.max(rr * rr - x * x, 0));
+    bar(-rr, -rr + 0.03, 0.03, spring); bar(rr - 0.03, rr, 0.03, spring);              // stiles
+    arc(0, spring, rr - 0.015, 0, Math.PI, 0.015);                                       // arched top rail
+    for (const z of [0.06, 0.95, spring - 0.02]) bar(-rr, rr, z - 0.015, z + 0.015);     // rails
+    for (const x of [-0.29, -0.1, 0.1, 0.29].map(f => f * rr / 0.47)) bar(x - 0.008, x + 0.008, 0.06, top(x) - 0.02);
+    // C-scrolls between the rail at the spring and the arch, and a row above the middle rail
+    for (const x of [-0.38, -0.19, 0, 0.19, 0.38].map(f => f * rr / 0.47)) {
+      arc(x, spring + 0.08, 0.06, -Math.PI / 2, Math.PI * 1.5);
+      arc(x, 1.05, 0.05, Math.PI / 2, Math.PI * 1.5);
+    }
+    // two hearts of S-scrolls in the lower panel
+    for (const cx of [-0.2, 0.2].map(f => f * rr / 0.47)) {
+      arc(cx - 0.06, 0.62, 0.06, 0, Math.PI); arc(cx + 0.06, 0.62, 0.06, 0, Math.PI);
+      for (const sgn of [-1, 1]) { const g = new THREE.BoxGeometry(0.016, 0.31, d); g.rotateZ(-sgn * 0.39).translate(cx + sgn * 0.06, 0.475, 0); place(g, ironMat); }
+    }
   };
+  // metal coping on top of a garden wall
+  const copeMat = mat(0xc9ccd0);
   for (const w of H.walls) {
     const L = dist(w.a, w.b); if (L < 0.01) continue;
     const ux = (w.b[0] - w.a[0]) / L, uy = (w.b[1] - w.a[1]) / L, Ht = w.height || ceiling, t = w.thickness;
@@ -507,6 +525,8 @@ async function build3d() {
       pos = t1;
     }
     piece(pos, L, 0, Ht);
+    if (w.kind === 'garden') { const c = new THREE.Mesh(new THREE.BoxGeometry(L + 0.04, 0.04, t + 0.06), copeMat);
+      c.position.set((w.a[0] + w.b[0]) / 2, Ht + 0.02, (w.a[1] + w.b[1]) / 2); c.rotation.y = -Math.atan2(uy, ux); c.castShadow = true; walls.add(c); }
   }
 
   const FURN = { bed: 0xe9e2d6, sofa: 0x8f9a8a, table: 0xa9835f, desk: 0xa9835f, counter: 0xf1eee8, bath: 0xffffff, tv: 0x1f1f1f,

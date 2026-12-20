@@ -269,8 +269,10 @@ APPEARANCE = {
                    'look': 'white sectional door with horizontal ribs, some green weathering at the bottom',
                    'color': '#e6e8ea', 'photos': ['garage-door.webp']},
     'gardenGate': {'applies': 'openings with arch: true (the wall between the house and the garage)',
-                   'look': 'round brick arch with a soldier course; black wrought-iron gate with scrolls and hearts; '
-                           'light grey metal coping on top of the wall', 'color': '#15171a', 'coping': '#c9ccd0',
+                   'look': 'half-round arch with a ring of bricks set on end round it; black wrought-iron gate: frame '
+                           'following the arch, upright bars, a band of C-scrolls under the arch, hearts made of '
+                           'S-scrolls in the lower panel; light grey metal coping on top of the wall',
+                   'color': '#15171a', 'coping': '#c9ccd0', 'archRing': 0.11,
                    'photos': ['garden-gate.webp']},
     'downpipes': {'look': 'white round downpipes at the corners, dark grey gutters', 'color': '#eeeeee'},
     'wallLamps': {'look': 'black half-dome wall lights by the doors and on the terrace', 'color': '#1c1d20'},
@@ -308,7 +310,12 @@ def build():
     S = ha.S
     east = round(EXT * 2 + W, 3)            # outer east face of the house
     shift = lambda x: round(east + (x - 985) / S, 3)        # HA garage x -> u
-    gy = lambda y: round(y / S, 3)
+    # The garage's south face (towards the house) is 1.52 m from the house's north wall, not the HA plan's 1.99 m:
+    # the garden gate (1.01 m, taped) sits 0.24 m from the house wall and 0.47 m from the garage door (taped); from
+    # the yard there is about 0.27 m of wall between the gate and the garage (photos/exterior/garden-gate*.webp).
+    GATE_V = (-0.24 - 1.01, -0.24)                 # gate jambs, taped
+    GS = round(GATE_V[0] - 0.27, 3)                # garage south face (photo)
+    gy = lambda y: GS if y == -120 else round(y / S, 3)   # HA y -120 is the garage's south line
 
     rooms = [{'id': i, 'name': n, 'type': t, 'floor': f, 'polygon': p, 'source': 'plan'}
              for i, n, en, t, f, p in ROOMS]
@@ -334,8 +341,8 @@ def build():
         wall(g[k], g[(k + 1) % 4], 'garage', 0.25, 2.6, 'ha')
     wall([shift(1605), gy(-428)], [shift(1605), gy(-212)], 'interior', INT, 2.6, 'ha')
     wall([shift(1605), gy(-157)], [shift(1605), gy(-120)], 'interior', INT, 2.6, 'ha')
-    # up to the eaves, with a coping under the roof edges of the garage and the house (photo)
-    wall([shift(985), gy(-120)], [shift(985), 0], 'garden', 0.25, EAVE, 'photo')
+    # 2.15 m to the top of its metal coping (taped), a little below the garage's roof edge
+    wall([shift(985), gy(-120)], [shift(985), 0], 'garden', 0.25, 2.15, 'tape')
     for a, b in INNER_LATE:
         wall(P(*a), P(*b), 'interior', INT)
 
@@ -354,9 +361,15 @@ def build():
         openings.append({'id': f'o{n}', 'kind': kind, 'a': [shift(x0), gy(y0)], 'b': [shift(x1), gy(y1)],
                          'sill': 0, 'head': head, 'note': note, 'source': 'ha'})
     # The brick wall between the house and the garage has a round-arched opening with a wrought-iron gate
-    # (photos/exterior/garden-gate.webp): about 0.9 m wide, 0.86 m of wall on the house side, crown about 2.1 m
+    # (photos/exterior/garden-gate*.webp), taped: 1.01 m wide, 0.24 m from the house wall, 0.47 m from the garage
+    # door, crown 0.24 m under the 2.15 m wall top. The arch is a half circle over the full width.
     gate = next(o for o in openings if o.get('note', '').startswith('metal gate'))
-    gate.update(arch=True, gate='wrought iron', source='photo')
+    gate.update(a=[shift(985), GATE_V[0]], b=[shift(985), GATE_V[1]], head=round(2.15 - 0.24, 2), arch=True,
+                gate='wrought iron, scrolls and hearts', source='tape')
+    # the garage door's south edge is 0.47 m from the gate (taped); its width is still the HA plan's 2.49 m
+    gd = next(o for o in openings if o['kind'] == 'garage-door')
+    gd.update(a=[shift(985), round(GATE_V[0] - 0.47 - 2.487, 3)], b=[shift(985), round(GATE_V[0] - 0.47, 3)],
+              note='garage door, faces the driveway; south edge taped from the gate, width from the HA plan')
     # Garage and office windows, placed and sized from photos (the wall lengths are still the HA estimate):
     # two on the wall facing the yard, one on the office's east end wall under the bike shelter
     for kind, (x0, y0, x1, y1), sill, head, room, note in [
