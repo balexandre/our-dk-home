@@ -309,7 +309,13 @@ def build():
     home = ha.build()                       # site, garage, office, garden wall, furniture hints
     S = ha.S
     east = round(EXT * 2 + W, 3)            # outer east face of the house
-    shift = lambda x: round(east + (x - 985) / S, 3)        # HA garage x -> u
+    # Garage + office along the yard (taped 2026-12-20), from the arch wall's yard face eastwards on the outside:
+    # 1.55 wall, 1.20 window, 1.80 wall, 1.20 window, 1.80 wall, 0.96 office door, 1.30 wall = 9.81 m (the HA plan
+    # had about 14.1 m). The office is 3.00 m wide inside. Wall lines are centre lines, walls 0.25 m (garage) / INT.
+    A0 = round(east + 0.125, 3)                                # yard face of the arch wall, start of the tape
+    UE = round(A0 + 9.81 - 0.125, 3)                           # centre of the office's east end wall
+    UI = round(UE - 0.125 - 3.00 - INT / 2, 3)                 # centre of the garage | office wall
+    shift = lambda x: UE if x == 1833 else UI if x == 1605 else round(east + (x - 985) / S, 3)   # HA garage x -> u
     # The garage's south face (towards the house) is 1.52 m from the house's north wall, not the HA plan's 1.99 m:
     # the garden gate (1.01 m, taped) sits 0.24 m from the house wall and 0.47 m from the garage door (taped); from
     # the yard there is about 0.27 m of wall between the gate and the garage (photos/exterior/garden-gate*.webp).
@@ -326,10 +332,10 @@ def build():
     rooms += [
         {'id': 'garage', 'name': 'Garage', 'type': 'garage', 'floor': 'concrete',
          'polygon': [[shift(985), gy(-428)], [shift(1605), gy(-428)], [shift(1605), gy(-120)], [shift(985), gy(-120)]],
-         'source': 'ha'},
+         'ceilingHeight': 2.15, 'source': 'tape'},
         {'id': 'office', 'name': 'Office', 'type': 'office', 'floor': 'concrete',
          'polygon': [[shift(1605), gy(-428)], [shift(1833), gy(-428)], [shift(1833), gy(-120)], [shift(1605), gy(-120)]],
-         'source': 'ha'},
+         'ceilingHeight': 2.15, 'source': 'tape'},
     ]
 
     walls = []
@@ -342,9 +348,11 @@ def build():
         wall(P(*a), P(*b), 'interior', INT)
     g = [[shift(985), gy(-428)], [shift(1833), gy(-428)], [shift(1833), gy(-120)], [shift(985), gy(-120)]]
     for k in range(4):
-        wall(g[k], g[(k + 1) % 4], 'garage', 0.25, 2.6, 'ha')
-    wall([shift(1605), gy(-428)], [shift(1605), gy(-212)], 'interior', INT, 2.6, 'ha')
-    wall([shift(1605), gy(-157)], [shift(1605), gy(-120)], 'interior', INT, 2.6, 'ha')
+        wall(g[k], g[(k + 1) % 4], 'garage', 0.25, 2.6, 'tape')   # brick to 2.15 m (ceiling), fascia to the roof edge
+    # garage | office wall: from the yard wall's inside face 0.80 m of wall, then the 0.56 m door (taped)
+    ODOOR = (round(gy(-120) - 0.125 - 0.80 - 0.56, 3), round(gy(-120) - 0.125 - 0.80, 3))
+    wall([shift(1605), gy(-428)], [shift(1605), ODOOR[0]], 'interior', INT, 2.6, 'tape')
+    wall([shift(1605), ODOOR[1]], [shift(1605), gy(-120)], 'interior', INT, 2.6, 'tape')
     # 2.15 m to the top of its metal coping (taped), a little below the garage's roof edge
     wall([shift(985), gy(-120)], [shift(985), 0], 'garden', 0.25, 2.15, 'tape')
     for a, b in INNER_LATE:
@@ -373,6 +381,11 @@ def build():
     gd = next(o for o in openings if o['kind'] == 'garage-door')
     gd.update(a=[shift(985), GD[0]], b=[shift(985), GD[1]], head=2.15, source='tape',
               note='garage door, white sectional, faces the driveway')
+    for o in openings:
+        if o.get('note') == 'office door from the yard':
+            o.update(a=[round(A0 + 7.55, 3), gy(-120)], b=[round(A0 + 8.51, 3), gy(-120)], source='tape')
+        elif o.get('note') == 'garage to office':
+            o.update(a=[shift(1605), ODOOR[0]], b=[shift(1605), ODOOR[1]], source='tape')
     # Garage and office windows, placed and sized from photos (the wall lengths are still the HA estimate):
     # two on the wall facing the yard, one on the office's east end wall under the bike shelter
     for kind, (x0, y0, x1, y1), sill, head, room, note in [
@@ -383,6 +396,17 @@ def build():
                          'b': [shift(x1), gy(y1)], 'sill': sill, 'head': head, 'room': room, 'note': note,
                          'source': 'photo'})
 
+    # windows taped 2026-12-20 (positions and widths; sill and head still from photos): two on the yard wall, and
+    # on the office's east end wall 2.20 m of wall from the yard corner, then the 1.20 m window
+    for o in openings:
+        n = o.get('note')
+        if n == 'faces the yard, two panes':
+            o.update(a=[round(A0 + 1.55, 3), gy(-120)], b=[round(A0 + 2.75, 3), gy(-120)], source='tape')
+        elif n == 'faces the yard':
+            o.update(a=[round(A0 + 4.55, 3), gy(-120)], b=[round(A0 + 5.75, 3), gy(-120)], source='tape')
+        elif n == 'east end wall, under the bike shelter':
+            o.update(a=[shift(1833), round(gy(-120) + 0.125 - 2.20, 3)], b=[shift(1833), round(gy(-120) + 0.125 - 3.40, 3)],
+                     source='tape')
     furniture = []
     for fid, name, room, kind, (i0, j0, i1, j1), hgt, z in BUILT_IN:
         (u0, v0), (u1, v1) = P(i0, j0), P(i1, j1)
@@ -430,6 +454,15 @@ def build():
     k = SKETCH
     plot = [sketch(k['west_x'], k['north_y']), sketch(k['east_x'], k['north_y'])]
     plot += [sketch(x, y) for x, y in k['east'] + k['south']]
+    # The sketch was drawn round the HA plan's garage, which was 4.25 m too long, with the east line just past the
+    # bike shelter. The shelter is 2.60 m from the office wall to the outside of its posts (taped), and the fence
+    # stands about 0.9 m further on, behind a water tank on a pallet (photos/exterior/bike-shelter-tape.webp).
+    # The south line bends in gradually: fully at the east end, not at all at the line of the house's east wall.
+    SHELTER = 2.60
+    e_old = plot[1][0]
+    e_new = round(shift(1833) + 0.125 + SHELTER + 0.9, 3)
+    f = lambda u: max(0.0, min(1.0, (u - east) / (e_old - east)))
+    plot = [plot[0]] + [[round(u + (e_new - e_old) * f(u), 2), v] for u, v in plot[1:]]
     site['plot'] = {'polygon': plot, 'source': 'sketch'}
     west = plot[0][0]
     for a in site['areas']:
@@ -438,9 +471,10 @@ def build():
             a['polygon'] = [[west, GD[0]], [16.2, GD[0]], [16.2, 0], [west, 0]]
             a['source'] = 'tape'
     office_end = shift(1833) + 0.125
+    yard_e = round(plot[1][0] - 0.88, 2)    # paving's east edge, just short of the fence (drawn by hand on the plan)
     site['areas'] += [
         {'id': 'bike-shelter', 'name': 'Bike shelter', 'kind': 'paving', 'source': 'photo',
-         'polygon': [[office_end, gy(-428)], [32.6, gy(-428)], [32.6, gy(-120)], [office_end, gy(-120)]]},   # paving stops short of the fence
+         'polygon': [[office_end, gy(-428)], [yard_e, gy(-428)], [yard_e, gy(-120)], [office_end, gy(-120)]]},   # paving stops short of the fence
         # paved half-circle in front of the living room's glass front (photos/exterior/garden-*.webp)
         # outline drawn by hand on a screenshot of the plan: it starts at the west path, is flatter along the
         # garden side than a half-circle, and cuts back in at the east end where the lawn comes in
@@ -452,10 +486,10 @@ def build():
     # Bike shelter (photos/exterior/bike-shelter.webp): a lean-to against the office's east end wall,
     # timber posts, clear corrugated roof falling away from the wall, the office's air-to-air heat
     # pump on the wall, a fence on the boundary and a hedge at the far end. Sizes estimated.
-    sh_u0, sh_u1, sh_v0, sh_v1 = office_end, round(plot[1][0] - 0.3, 2), gy(-428), gy(-120)
+    sh_u0, sh_u1, sh_v0, sh_v1 = office_end, round(office_end + SHELTER, 2), gy(-428), gy(-120)
     site['fences'] = [
         {'id': 'fence-east', 'name': 'Fence', 'kind': 'fence', 'h': 1.8, 'source': 'photo',
-         'points': [plot[1]] + [sketch(x, y) for x, y in k['east']]},
+         'points': plot[1:2 + len(k['east'])]},
         {'id': 'hedge-north', 'name': 'Hedge', 'kind': 'hedge', 'h': 2.0, 'source': 'photo',
          'points': [[office_end, plot[0][1]], [plot[1][0], plot[0][1]]]},   # on the boundary
         # the same hedge runs along the north side of the driveway, from the street to the garage
@@ -489,7 +523,7 @@ def build():
                                            round(cv + r * math.sin(math.radians(a0 + (a1 - a0) * k / n)), 2)]
                                           for k in range(n + 1)]
     pe, pw = 1.9, 1.2                       # path widths: east side, west and garden side
-    yard_s, yard_e = 1.3, 32.6              # yard paving: garden edge and east edge (drawn by hand on the plan)
+    yard_s = 1.3                            # yard paving: garden edge (drawn by hand on the plan)
     # The terrace is one step up and reaches from the living room to the line of the east gable; its edge
     # towards the garden has a rounded bulge (drawn by hand on the plan, seen in photos)
     step = [[round(15.4 + 0.7 * math.cos(math.radians(180 - 30 * k)), 2),
@@ -533,7 +567,7 @@ def build():
         for v in (sh_v0 + 0.1, (sh_v0 + sh_v1) / 2, sh_v1 - 0.1)],
         # brick chimney over the wood stove, on the west slope of the living room roof
         'leanTos': [{'id': 'bike-shelter', 'box': [sh_u0, sh_v0, sh_u1, sh_v1], 'high': 2.6, 'low': 2.3,
-                     'material': 'clear corrugated polycarbonate', 'source': 'photo'}],
+                     'material': 'clear corrugated polycarbonate', 'source': 'tape'}],
         'chimneys': [{'x': 7.3, 'y': 10.0, 'w': 0.55, 'd': 0.7, 'top': 5.3}],
         'note': 'red and white striped awning over the glass front (photos/exterior/garden-summer.webp)'}
 
