@@ -234,6 +234,65 @@ HA_NAMES = {}   # HA furniture names are already English
 HA_SKIP = {'bath', 'counter-back', 'counter-side'}   # the sale plan has these
 
 
+# ------------------------------------------------------------------ appearance (photos/exterior/*)
+# What each part looks like, for anything that renders the model (the viewer, the Front dashboard's 3D card, future
+# renders). Colours are sRGB hex picked from the photos; sizes in metres. `applies` says which part of home.json
+# it is for. Everything here is an estimate from photos (source "photo") unless it says otherwise.
+APPEARANCE = {
+    'brick': {'applies': "walls of kind 'exterior', 'garage' and 'garden' (outside face, up to the dark band)",
+              'look': 'light grey-white brick, stretcher bond, slightly darker mortar', 'color': '#e4e2dc',
+              'mortar': '#b9b6ae', 'course': 0.07, 'brickLength': 0.25,
+              'photos': ['covered-terrace.webp', 'garden-gate.webp']},
+    'band': {'applies': 'a horizontal band on the outer walls of the house, from 2.35 m up to the eave',
+             'look': 'dark grey painted boards, the top of the wall under the roof edge', 'color': '#2b2d31', 'z0': 2.35},
+    'gable': {'applies': "the triangle under every roof end marked 'gable' (east and west of the main wing, south of the "
+                         "living room up to the part's openFrom): never brick",
+              'look': 'white vertical wooden boards (board-on-board cladding), weathered, dark shadow lines at the joints',
+              'color': '#d9dcdd', 'joint': '#7d8286', 'boardWidth': 0.12,
+              'photos': ['east-gable.webp', 'west-gable.webp', 'covered-terrace.webp']},
+    'roof': {'applies': 'site.roof.parts that are not flat',
+             'look': 'dark grey tile-profile roofing sheets (fibre-cement), a little moss, black fascia boards on the edges',
+             'color': '#3d4044', 'fascia': '#26282c'},
+    'soffit': {'applies': 'underside of the roof overhangs',
+               'look': 'white painted boards (a renovation may turn them black later)', 'color': '#ece9e2'},
+    'terraceCeiling': {'applies': "site.roof.parts[].soffit (the covered terrace)",
+                       'look': 'white painted panels following the roof slope, one round flush ceiling light',
+                       'color': '#f1efea', 'photos': ['covered-terrace.webp']},
+    'posts': {'applies': 'site.roof.posts',
+              'look': 'square timber posts, about 0.12 m; the terrace post is weathered grey-brown, the bike shelter '
+                      'posts are pale pressure-treated pine', 'color': '#7a6a58', 'bikeShelter': '#c9b58a',
+              'photos': ['covered-terrace.webp', 'bike-shelter.webp']},
+    'windows': {'applies': "openings of kind 'window' and glazed doors",
+                'look': 'dark grey frames on the entrance side; the double glass door to the covered terrace has white '
+                        'frames', 'frame': '#3b4048', 'terraceDoorFrame': '#e9e9e6', 'glass': '#10151c'},
+    'garageDoor': {'applies': "openings of kind 'garage-door'",
+                   'look': 'white sectional door with horizontal ribs, some green weathering at the bottom',
+                   'color': '#e6e8ea', 'photos': ['garage-door.webp']},
+    'gardenGate': {'applies': 'openings with arch: true (the wall between the house and the garage)',
+                   'look': 'round brick arch with a soldier course; black wrought-iron gate with scrolls and hearts; '
+                           'light grey metal coping on top of the wall', 'color': '#15171a', 'coping': '#c9ccd0',
+                   'photos': ['garden-gate.webp']},
+    'downpipes': {'look': 'white round downpipes at the corners, dark grey gutters', 'color': '#eeeeee'},
+    'wallLamps': {'look': 'black half-dome wall lights by the doors and on the terrace', 'color': '#1c1d20'},
+    'hedge': {'applies': "site.fences of kind 'hedge'",
+              'look': 'dense evergreen hedge, clipped flat on top and sides, about 2 m', 'color': '#2c4a24',
+              'photos': ['front-driveway.webp', 'garage-door.webp', 'bike-shelter.webp']},
+    'fence': {'applies': "site.fences of kind 'fence'",
+              'look': 'wooden panel fence, horizontal boards with a diagonal lattice on top, green-grey stain',
+              'color': '#6f7356', 'photos': ['bike-shelter.webp']},
+    'bikeShelterRoof': {'applies': 'site.roof.leanTos', 'look': 'clear blue-tinted corrugated polycarbonate',
+                        'color': '#8fb6dd', 'opacity': 0.45, 'photos': ['bike-shelter.webp']},
+    'paving': {'applies': "site.areas of kind 'paving' and 'deck' (the covered terrace is paved too, one step up)",
+               'look': 'grey concrete pavers, some moss in the joints', 'color': '#8d8b86'},
+    'lawn': {'applies': 'the rest of the plot', 'color': '#5f7a45'},
+    'interior': {'applies': "walls of kind 'interior' and the inside faces", 'look': 'white painted plaster',
+                 'color': '#f1eee8', 'floors': {'wood': '#b48d62', 'tiles': '#c9cdcb', 'stone': '#a39f97',
+                                                'concrete': '#9a9a98'}},
+    'notModelled': ['two tall columnar conifers either side of the driveway at the street',
+                    'low stone-block kerb walls at the street', 'the planting bed with shrubs along the entrance wall',
+                    'a low white garden fence that keeps the dog in (left out on purpose)'],
+}
+
 def bbox(pts):
     us, vs = [p[0] for p in pts], [p[1] for p in pts]
     return min(us), min(vs), max(us), max(vs)
@@ -486,6 +545,7 @@ def build():
         'openings': openings,
         'furniture': furniture,
         'site': {**site, 'roof': roof},
+        'appearance': APPEARANCE,
     }
 
 
