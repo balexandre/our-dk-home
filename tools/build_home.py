@@ -513,8 +513,14 @@ def build():
     w0 = [round(u2 + (u2 - u1) / (v2 - v1) * (0 - v2), 2), 0.0]   # where the shrub border meets the driveway
     hand = [list(q) for q in HAND_SOUTH]
     se = [e_new, hand[0][1]]                                 # the fence's south end, where the user's line meets it
-    north = [q for q in line if q[1] < hand[-1][1] - 0.5]   # the aerial street line, north of the hand-drawn part
-    plot = [nw, [e_new, north_v], se] + chaikin([se] + hand[1:] + north[:1])[1:] + north[1:] + [w0]
+    # The west side is one smooth curve (cubic Bezier) from the driveway corner round into the south hedge, fitted
+    # to the hand-drawn line: within 0.33 m of it everywhere, without the wiggles of joining traced points.
+    P0, P1, P2, P3 = w0, [w0[0], 8.5], [-6.85, 29.9], [5.65, 27.4]
+    bez = lambda t: [round((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d, 2)
+                     for a, b, c, d in zip(P0, P1, P2, P3)]
+    south = [q for q in hand[1:] if q[0] > P3[0] + 0.5]
+    nw = [w0[0], north_v]                                     # street line straight on, no step at the driveway
+    plot = [nw, [e_new, north_v], se] + chaikin([se] + south + [P3])[1:] + [bez(1 - i / 24) for i in range(1, 25)]
     k = {'east': [se]}                                       # plot[1:2 + len(k['east'])] is the fence
     site['plot'] = {'polygon': plot, 'source': 'sketch'}   # hand tracing on the south, aerial on the street side
     west = plot[0][0]
