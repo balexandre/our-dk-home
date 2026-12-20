@@ -11,6 +11,8 @@
   nav { display: flex; gap: 6px; padding: 14px 20px; position: sticky; top: 0; background: #eef5faee; }
   button { font: inherit; border: 1px solid #c9d3dc; background: #fff; border-radius: 18px; padding: 6px 14px; cursor: pointer; }
   button[aria-pressed="true"] { background: #2b2d31; color: #fff; border-color: #2b2d31; }
+  nav a { margin-left: auto; align-self: center; color: #2b2d31; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
   img { display: block; width: 100%; height: auto; max-width: 1800px; margin: 0 auto; }
 </style>
 </head>
@@ -20,6 +22,7 @@
   <button data-v="west">West lawn</button>
   <button data-v="street">Street</button>
   <button data-v="east">Yard</button>
+  <a href="../viewer/">2D plan and 3D →</a>
 </nav>
 <img id="pic" src="isometric-garden.svg" alt="Isometric illustration of the house and garden">
 <script>
