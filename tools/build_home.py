@@ -399,7 +399,7 @@ def build():
     for k in range(4):
         wall(g[k], g[(k + 1) % 4], 'garage', 0.25, 2.6, 'tape')   # brick to 2.15 m (ceiling), fascia to the roof edge
     # garage | office wall: from the yard wall's inside face 0.80 m of wall, then the 0.56 m door (taped)
-    ODOOR = (round(gy(-120) - 0.125 - 0.80 - 0.56, 3), round(gy(-120) - 0.125 - 0.80, 3))
+    ODOOR = (round(gy(-120) - 0.125 - 0.50 - 0.80, 3), round(gy(-120) - 0.125 - 0.50, 3))   # 0.50 m of wall from the yard side, then 0.80 door (taped)
     # the first piece runs on over the door, so the door is an opening in it (wall above it); ids stay where they were
     wall([shift(1605), gy(-428)], [shift(1605), ODOOR[1]], 'interior', INT, 2.6, 'tape')
     wall([shift(1605), ODOOR[1]], [shift(1605), gy(-120)], 'interior', INT, 2.6, 'tape')
