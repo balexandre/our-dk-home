@@ -189,7 +189,7 @@ function drawPlan() {
     if (pl.kind === 'tree') el('circle', { cx: pl.x, cy: pl.y, r: 0.05, fill: '#7a5c40' }, gSite);                      // trunk
   }
   for (const f of H.site?.fences || []) el('polyline', { points: P(f.points), fill: 'none', 'stroke-linejoin': 'round',
-    stroke: f.kind === 'hedge' ? '#8fa87a' : '#9a7b5c', 'stroke-width': f.kind === 'hedge' ? 0.6 : 0.08 }, gSite);
+    stroke: f.kind === 'hedge' ? '#8fa87a' : '#9a7b5c', 'stroke-width': f.kind === 'hedge' ? f.width ?? 0.6 : 0.08 }, gSite);
   for (const l of H.site?.roof?.leanTos || []) { const [u0, v0, u1, v1] = l.box;
     el('rect', { x: u0, y: v0, width: u1 - u0, height: v1 - v0, fill: '#5b8db8', 'fill-opacity': 0.12, stroke: '#5b8db8',
       'stroke-width': 0.04, 'stroke-dasharray': '0.25 0.12' }, gSite); }
@@ -446,8 +446,8 @@ async function build3d() {
   if (H.site?.plot) site.add(flat(H.site.plot.polygon, -0.03, css('--lawn')));
   for (const ar of H.site?.areas || []) site.add(flat(ar.polygon, -0.015, css(AREA[ar.kind] || '--paving')));
   for (const f of H.site?.fences || []) for (let k = 0; k + 1 < f.points.length; k++) {
-    const [a, b] = [f.points[k], f.points[k + 1]], L = dist(a, b), t = f.kind === 'hedge' ? 0.6 : 0.05;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(L + (f.kind === 'hedge' ? 0.3 : 0), f.h, t), mat(f.kind === 'hedge' ? 0x4f6b3a : 0x8a6d4f));
+    const [a, b] = [f.points[k], f.points[k + 1]], L = dist(a, b), t = f.kind === 'hedge' ? f.width ?? 0.6 : 0.05;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(L + (f.kind === 'hedge' ? 0.3 : 0), f.h, t), mat(f.kind === 'hedge' ? (f.style === 'informal' ? 0x5d7a45 : 0x4f6b3a) : 0x8a6d4f));
     m.position.set((a[0] + b[0]) / 2, f.h / 2, (a[1] + b[1]) / 2); m.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
     m.castShadow = m.receiveShadow = true; site.add(m);
   }

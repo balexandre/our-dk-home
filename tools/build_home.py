@@ -274,9 +274,14 @@ APPEARANCE = {
                    'photos': ['garden-gate.webp']},
     'downpipes': {'look': 'white round downpipes at the corners, dark grey gutters', 'color': '#eeeeee'},
     'wallLamps': {'look': 'black half-dome wall lights by the doors and on the terrace', 'color': '#1c1d20'},
-    'hedge': {'applies': "site.fences of kind 'hedge'",
+    'hedge': {'applies': "site.fences of kind 'hedge' without a style (north side: driveway and bike shelter)",
               'look': 'dense evergreen hedge, clipped flat on top and sides, about 2 m', 'color': '#2c4a24',
               'photos': ['front-driveway.webp', 'garage-door.webp', 'bike-shelter.webp']},
+    'gardenHedge': {'applies': "site.fences of kind 'hedge' with style 'informal' (round the garden)",
+                    'look': 'loose border of mixed shrubs, 1.5 to 2.5 m, uneven top, gaps, on a dark bark-mulch bed; '
+                            'thinner than the clipped driveway hedge; tall dark conifers in the south-east corner',
+                    'color': '#3d5a2e', 'mulch': '#4a3426',
+                    'photos': ['garden-border-south.webp', 'garden-border-west.webp', 'garden-border-east.webp']},
     'fence': {'applies': "site.fences of kind 'fence'",
               'look': 'wooden panel fence, horizontal boards with a diagonal lattice on top, green-grey stain',
               'color': '#6f7356', 'photos': ['bike-shelter.webp']},
@@ -439,6 +444,11 @@ def build():
         # (photos/exterior/front-driveway.webp, garage-door.webp); with it the plot is closed all round
         {'id': 'hedge-driveway', 'name': 'Hedge', 'kind': 'hedge', 'h': 2.0, 'source': 'photo',
          'points': [[west, plot[0][1]], [round(shift(985) - 0.125, 3), plot[0][1]]]},
+        # round the garden, from the end of the wooden fence along the south and west lines to the driveway: a looser,
+        # thinner border of mixed shrubs (laurel, box, some bare deciduous ones) on a bark-mulch bed (photos/exterior/
+        # garden-*.webp). Not clipped like the driveway hedge; with the fence and the garage it closes the garden all round.
+        {'id': 'hedge-garden', 'name': 'Shrub border', 'kind': 'hedge', 'style': 'informal', 'h': 1.8, 'width': 0.9,
+         'source': 'photo', 'points': [plot[1 + len(k['east'])]] + plot[2 + len(k['east']):] + [[plot[-1][0], 0]]},
     ]
     # the two round box shrubs either side of the glass front, and the summer dining table
     sy = round(2 * EXT + STUE_END + 0.8, 2)                 # just clear of the glass front

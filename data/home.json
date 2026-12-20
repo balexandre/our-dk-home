@@ -2268,6 +2268,85 @@
       -7.28
      ]
     ]
+   },
+   {
+    "id": "hedge-garden",
+    "name": "Shrub border",
+    "kind": "hedge",
+    "style": "informal",
+    "h": 1.8,
+    "width": 0.9,
+    "source": "photo",
+    "points": [
+     [
+      30.48,
+      13.35
+     ],
+     [
+      28.88,
+      14.89
+     ],
+     [
+      27.28,
+      16.17
+     ],
+     [
+      25.69,
+      17.06
+     ],
+     [
+      24.09,
+      17.64
+     ],
+     [
+      22.49,
+      18.34
+     ],
+     [
+      20.89,
+      18.98
+     ],
+     [
+      19.3,
+      19.36
+     ],
+     [
+      17.7,
+      19.62
+     ],
+     [
+      16.1,
+      19.68
+     ],
+     [
+      12.91,
+      19.68
+     ],
+     [
+      9.71,
+      20.0
+     ],
+     [
+      6.52,
+      20.38
+     ],
+     [
+      3.32,
+      20.51
+     ],
+     [
+      0.13,
+      20.7
+     ],
+     [
+      -4.47,
+      20.7
+     ],
+     [
+      -4.47,
+      0
+     ]
+    ]
    }
   ],
   "plants": [
@@ -2554,13 +2633,24 @@
    "color": "#1c1d20"
   },
   "hedge": {
-   "applies": "site.fences of kind 'hedge'",
+   "applies": "site.fences of kind 'hedge' without a style (north side: driveway and bike shelter)",
    "look": "dense evergreen hedge, clipped flat on top and sides, about 2 m",
    "color": "#2c4a24",
    "photos": [
     "front-driveway.webp",
     "garage-door.webp",
     "bike-shelter.webp"
+   ]
+  },
+  "gardenHedge": {
+   "applies": "site.fences of kind 'hedge' with style 'informal' (round the garden)",
+   "look": "loose border of mixed shrubs, 1.5 to 2.5 m, uneven top, gaps, on a dark bark-mulch bed; thinner than the clipped driveway hedge; tall dark conifers in the south-east corner",
+   "color": "#3d5a2e",
+   "mulch": "#4a3426",
+   "photos": [
+    "garden-border-south.webp",
+    "garden-border-west.webp",
+    "garden-border-east.webp"
    ]
   },
   "fence": {

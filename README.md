@@ -86,7 +86,9 @@ before drawing; don't guess materials. The main points:
 - **Arched garden gate** in black wrought iron between the house and the garage.
   It is the only way into the garden: hedges, the fence and the garage close the
   plot all round.
-- **Hedges** are dense, clipped flat, about 2 m. The east **fence** is
+- **Hedges**: on the north side (driveway, bike shelter) dense and clipped flat,
+  about 2 m; round the garden a looser, thinner border of mixed shrubs on a
+  bark-mulch bed (`style: "informal"`, `width`). The east **fence** is
   green-grey stained wood with a lattice top.
 - `appearance.notModelled` lists what is really there but not in the model
   (street conifers, kerb walls, the low dog fence).
