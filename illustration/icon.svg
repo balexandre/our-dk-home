@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Our DK Home, isometric: the plot as a faint tile, white walls under a dark gabled roof, a round tree. -->
+  <rect width="512" height="512" rx="112" fill="#2E8B57"/>
+  <polygon points="256,188 464,308 256,428 48,308" fill="#fff" fill-opacity=".2"/>
+  <polygon points="217,139 383,235 333,190 166,94" fill="#33424E"/>
+  <polygon points="365,308 282,356 282,274 324,188 365,226" fill="#fff" fill-opacity=".75"/>
+  <polygon points="134,271 282,356 282,274 134,188" fill="#fff"/>
+  <polygon points="212,316 238,331 238,277 212,262" fill="#2E8B57"/>
+  <polygon points="346,290 317,306 317,276 346,260" fill="#2E8B57" fill-opacity=".8"/>
+  <polygon points="116,197 282,293 333,190 166,94" fill="#1E2A33"/>
+  <rect x="406" y="255" width="16" height="52" rx="5" fill="#fff" fill-opacity=".75"/>
+  <circle cx="414" cy="237" r="44" fill="#fff"/>
+</svg>
