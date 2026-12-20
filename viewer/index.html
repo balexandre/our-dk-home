@@ -85,7 +85,7 @@
     <label><input type="checkbox" id="lDims" checked>Dimensions</label>
     <label><input type="checkbox" id="lEst" checked>Mark estimates</label>
     <button id="bMeasure" title="Click two points to measure (M)">📏 Measure</button>
-    <button id="bCut" title="Lower the walls to see inside" style="display:none">Dollhouse</button>
+    <button id="bCut" title="Take the roof off to look inside" style="display:none">No roof</button>
     <button id="bFit" title="Fit to view (F)">Fit</button>
   </div>
 </header>
@@ -669,7 +669,7 @@ for (const id of ['lFurn', 'lSite', 'lDims', 'lEst']) $(id).onchange = () => {
 const toggleMeasure = () => { measuring = !measuring; measurePts = []; $('bMeasure').classList.toggle('on', measuring); plan.classList.toggle('measuring', measuring); drawMeasure(); };
 $('bMeasure').onclick = toggleMeasure;
 $('bFit').onclick = () => select(selected, true);
-$('bCut').onclick = () => { T.cut = !T.cut; T.walls.scale.y = T.cut ? 0.4 : 1; T.roof.visible = !T.cut && !selected;
+$('bCut').onclick = () => { T.cut = !T.cut; T.roof.visible = !T.cut && !selected;   // walls stay full height
   $('bCut').classList.toggle('on', T.cut); };
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return;
   if (e.key === 'm' || e.key === 'M') toggleMeasure(); if (e.key === 'f' || e.key === 'F') $('bFit').click();
