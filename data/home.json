@@ -1235,17 +1235,19 @@
    "id": "o22",
    "kind": "arch",
    "a": [
-    8.64,
+    8.5,
     3.0
    ],
    "b": [
-    9.39,
+    9.53,
     3.0
    ],
    "sill": 0,
-   "head": 2.05,
-   "note": "open brick arch, no door",
-   "source": "drawing"
+   "head": 1.95,
+   "arch": true,
+   "surround": true,
+   "source": "tape",
+   "note": "open round brick arch, no door; white-painted bricks set on end round it"
   },
   {
    "id": "o23",

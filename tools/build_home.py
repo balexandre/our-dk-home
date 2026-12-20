@@ -152,7 +152,9 @@ OPENINGS = [
     ('door', along_i(4.75, 2.27, 3.02), 0, 2.00, {'hinge': 'b', 'side': 1, 'note': 'André'}),
     ('door', along_i(4.75, 3.58, 4.33), 0, 2.00, {'hinge': 'a', 'side': 1, 'note': 'Tiago'}),
     ('door', along_j(6.59, 3.17, 3.95), 0, 2.00, {'hinge': 'b', 'side': -1, 'note': 'hallway to living room, glazed'}),
-    ('arch', along_i(2.57, 8.21, 8.96), 0, 2.05, {'note': 'open brick arch, no door'}),
+    # taped 2026-12-20: 1.03 m wide, 1.95 m to the crown of the round arch, ceiling 2.30 (photos/living/arch-to-kitchen.webp)
+    ('arch', along_i(2.57, 8.585 - 0.515, 8.585 + 0.515), 0, 1.95, {'arch': True, 'surround': True, 'source': 'tape',
+                                                                  'note': 'open round brick arch, no door; white-painted bricks set on end round it'}),
     ('door', along_j(11.98, 1.45, 2.15), 0, 2.00, {'hinge': 'b', 'side': -1, 'note': 'kitchen to utility room'}),
     ('door', along_j(11.98, 4.30, 5.08), 0, 2.00, {'hinge': 'a', 'side': -1, 'note': 'living room to main bedroom'}),
     ('door', along_i(4.15, 12.92, 13.65), 0, 2.00, {'hinge': 'a', 'side': -1, 'note': 'main bedroom to bathroom'}),

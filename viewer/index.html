@@ -497,6 +497,8 @@ async function build3d() {
     const rw = 0.11, ring = new THREE.Shape(); ring.absarc(0, spring, r + rw, 0, Math.PI, false); ring.lineTo(-r, spring);
     ring.absarc(0, spring, r, Math.PI, 0, true); ring.lineTo(r + rw, spring);
     place(new THREE.ExtrudeGeometry(ring, { depth: t + 0.03, bevelEnabled: false }).translate(0, 0, -(t + 0.03) / 2), ringMat);
+    if (o.surround) for (const sx of [-1, 1])   // the brick border runs on down both jambs to the floor
+      place(new THREE.BoxGeometry(rw, spring, t + 0.03).translate(sx * (r + rw / 2), spring / 2, 0), ringMat);
     if (!o.gate) return;
     const d = 0.02, rr = r - 0.03;
     const bar = (x0, x1, z0, z1) => place(new THREE.BoxGeometry(Math.max(x1 - x0, 0.018), z1 - z0, d).translate((x0 + x1) / 2, (z0 + z1) / 2, 0), ironMat);
