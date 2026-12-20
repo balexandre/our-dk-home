@@ -47,10 +47,10 @@ importer will be written around the first file that arrives.
 ## How it fits together
 
 ```
-data/home.json      the model: rooms, walls, openings, furniture, site, roof (metres)
+data/home.json      the model: rooms, walls, openings, furniture, site, roof (metres), appearance
 tools/build_home.py builds home.json: the house from the sale plan, the rest from HA
 tools/import_ha.py  reads the Home Assistant dashboard plans (garage, site, furniture hints)
-reference/          the sale plan (salgsplan.png) and the plot sketch
+reference/          the sale plan (salgsplan.png) and the old plot sketch (the plot now comes from an aerial)
 viewer/index.html   2D + 3D viewer, reads data/home.json
 icons/              app icon (icon.svg, 180/192/512 PNG) and manifest.webmanifest at the root
 scans/              LiDAR room scans (USDZ), one per room
@@ -70,12 +70,41 @@ Værelse = bedroom. The heat-recovery ventilation plan
 ([hr-ventilation-plan](https://github.com/balexandre/hr-ventilation-plan)) was
 traced from the same drawing; its door positions agree with these to a few cm.
 
+## Rendering it
+
+Anything that draws the house (the viewer here, a dashboard, a render) takes the
+shapes from `data/home.json` and the look from its `appearance` section: what
+each part is made of, its colour, and which photos show it. Read that section
+before drawing; don't guess materials. The main points:
+
+- Outer walls, the garage and the garden wall are light grey-white **brick**,
+  with a **dark grey band** from 2.35 m up to the eave.
+- The **gables** (east and west of the main wing, south of the living room) are
+  **white vertical wooden boards**, never brick. Over the covered terrace the
+  gable is open, and you see its white panelled ceiling.
+- **Roof** dark grey, black fascias, white soffits. The garage roof is flat.
+- **Arched garden gate** in black wrought iron between the house and the garage.
+  It is the only way into the garden: hedges, the fence and the garage close the
+  plot all round.
+- **Hedges**: on the north side (driveway, bike shelter) dense and clipped flat,
+  about 2 m; round the garden a looser, thinner border of mixed shrubs on a
+  bark-mulch bed (`style: "informal"`, `width`). The east **fence** is
+  green-grey stained wood with a lattice top.
+- `appearance.notModelled` lists what is really there but not in the model
+  (street conifers, kerb walls, the low dog fence).
+
+Colours there are picked from photos. Change them in `tools/build_home.py`
+(`APPEARANCE`), not in the JSON.
+
 ## Roadmap
 
 1. **2D from the sale plan** (done): rooms, walls, doors with swings, windows,
    built-in cupboards and fixtures from the drawing; garage, driveway and yard
-   from Home Assistant; plot boundary from a hand sketch (`reference/plot-sketch.png`);
-   roof, chimney, patio, shrubs, bike shelter, fence and hedge from photos.
+   from Home Assistant; plot boundary traced on an aerial photo fitted to the roofs
+   (south and west, `AERIAL` in `tools/build_home.py`), east fence from the tape;
+   roof, chimney, patio, shrubs, bike shelter, fence and hedge from photos;
+   the terrace ceiling, the arched garden gate (the only way into the garden:
+   hedges, fence and garage close the plot all round) and the driveway hedge.
 2. **Measure**: ground‑truth tape measurements and per‑room LiDAR scans replace
    the estimates (see [CAPTURE.md](CAPTURE.md)).
 3. **Furniture**: real pieces with real sizes, from scans, photos and product names.

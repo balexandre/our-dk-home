@@ -13,7 +13,7 @@
     --paper: #f5f1ea; --panel: #fbf9f5; --ink: #2a2723; --ink-2: #6b645b; --line: #ddd5c9;
     --accent: #b4532a; --est: #d08a1e; --glass: #5b8db8; --door: #b4532a;
     --wood: #e8dcc7; --tiles: #dfe3e4; --stone: #e7e2da; --concrete: #dcd9d4;
-    --lawn: #dfe8d5; --paving: #e3dfd8; --deck: #e6d6bd;
+    --lawn: #dfe8d5; --paving: #e3dfd8; --deck: #e6d6bd; --gravel: #9d9a94;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink);
@@ -85,7 +85,7 @@
     <label><input type="checkbox" id="lDims" checked>Dimensions</label>
     <label><input type="checkbox" id="lEst" checked>Mark estimates</label>
     <button id="bMeasure" title="Click two points to measure (M)">📏 Measure</button>
-    <button id="bCut" title="Lower the walls to see inside" style="display:none">Dollhouse</button>
+    <button id="bCut" title="Take the roof off to look inside" style="display:none">No roof</button>
     <button id="bFit" title="Fit to view (F)">Fit</button>
   </div>
 </header>
@@ -168,7 +168,7 @@ const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS,
   for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 const P = pts => pts.map(p => p.join(',')).join(' ');
 const FLOOR = { wood: '--wood', tiles: '--tiles', stone: '--stone', concrete: '--concrete' };
-const AREA = { paving: '--paving', deck: '--deck', lawn: '--lawn' };
+const AREA = { paving: '--paving', deck: '--deck', lawn: '--lawn', gravel: '--gravel' };
 
 function drawPlan() {
   const svg = $('plan'); svg.innerHTML = '';
@@ -188,8 +188,11 @@ function drawPlan() {
     el('circle', { cx: pl.x, cy: pl.y, r: pl.d / 2, fill: '#b9cba6', 'fill-opacity': pl.kind === 'tree' ? 0.7 : 1, stroke: '#8fa87a', 'stroke-width': 0.05 }, gSite);
     if (pl.kind === 'tree') el('circle', { cx: pl.x, cy: pl.y, r: 0.05, fill: '#7a5c40' }, gSite);                      // trunk
   }
+  const PLANTER = { wood: '#c9a27a', stone: '#d8d4cc', 'black plastic': '#55575b' };
+  for (const b of H.site?.planters || []) el('rect', { x: b.x - b.w / 2, y: b.y - b.d / 2, width: b.w, height: b.d,
+    fill: PLANTER[b.material] || '#c9a27a', stroke: '#8a6d4f', 'stroke-width': 0.03 }, gSite);
   for (const f of H.site?.fences || []) el('polyline', { points: P(f.points), fill: 'none', 'stroke-linejoin': 'round',
-    stroke: f.kind === 'hedge' ? '#8fa87a' : '#9a7b5c', 'stroke-width': f.kind === 'hedge' ? 0.6 : 0.08 }, gSite);
+    stroke: f.kind === 'hedge' ? '#8fa87a' : '#9a7b5c', 'stroke-width': f.kind === 'hedge' ? f.width ?? 0.6 : 0.08 }, gSite);
   for (const l of H.site?.roof?.leanTos || []) { const [u0, v0, u1, v1] = l.box;
     el('rect', { x: u0, y: v0, width: u1 - u0, height: v1 - v0, fill: '#5b8db8', 'fill-opacity': 0.12, stroke: '#5b8db8',
       'stroke-width': 0.04, 'stroke-dasharray': '0.25 0.12' }, gSite); }
@@ -446,19 +449,32 @@ async function build3d() {
   if (H.site?.plot) site.add(flat(H.site.plot.polygon, -0.03, css('--lawn')));
   for (const ar of H.site?.areas || []) site.add(flat(ar.polygon, -0.015, css(AREA[ar.kind] || '--paving')));
   for (const f of H.site?.fences || []) for (let k = 0; k + 1 < f.points.length; k++) {
-    const [a, b] = [f.points[k], f.points[k + 1]], L = dist(a, b), t = f.kind === 'hedge' ? 0.6 : 0.05;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(L + (f.kind === 'hedge' ? 0.3 : 0), f.h, t), mat(f.kind === 'hedge' ? 0x4f6b3a : 0x8a6d4f));
+    const [a, b] = [f.points[k], f.points[k + 1]], L = dist(a, b), t = f.kind === 'hedge' ? f.width ?? 0.6 : 0.05;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(L + (f.kind === 'hedge' ? 0.3 : 0), f.h, t), mat(f.kind === 'hedge' ? (f.style === 'informal' ? 0x5d7a45 : 0x4f6b3a) : 0x8a6d4f));
     m.position.set((a[0] + b[0]) / 2, f.h / 2, (a[1] + b[1]) / 2); m.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
     m.castShadow = m.receiveShadow = true; site.add(m);
+  }
+  // raised beds and planters; 'cloche' = a low white half-tube over the bed, 'hoops' = tall white arches across it
+  const P3 = { wood: 0xa5774a, stone: 0xd6d2c8, 'black plastic': 0x2b2c2f }, coverMat = new THREE.MeshStandardMaterial({ color: 0xe9ecef,
+    transparent: true, opacity: 0.8, roughness: 0.7, side: THREE.DoubleSide }), hoopMat = mat(0xf2f2f2);
+  for (const b of H.site?.planters || []) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(b.w, b.h, b.d), mat(P3[b.material] ?? 0xa5774a));
+    m.position.set(b.x, b.h / 2, b.y); m.castShadow = m.receiveShadow = true; site.add(m);
+    if (b.cover === 'cloche') { const c = new THREE.Mesh(new THREE.CylinderGeometry(b.w / 2, b.w / 2, b.d, 20, 1, true, Math.PI / 2, Math.PI), coverMat);
+      c.rotation.x = Math.PI / 2; c.scale.set(1, 1, (b.coverH || b.w / 2) / (b.w / 2)); c.position.set(b.x, b.h, b.y); c.castShadow = true; site.add(c); }
+    if (b.cover === 'hoops') for (let k = 0, n = Math.max(2, Math.round(b.d / 0.7)); k <= n; k++) {
+      const hp = new THREE.Mesh(new THREE.TorusGeometry(b.w / 2, 0.015, 6, 20, Math.PI), hoopMat);
+      hp.scale.y = (b.coverH || 1) / (b.w / 2); hp.position.set(b.x, b.h, b.y - b.d / 2 + 0.1 + k * (b.d - 0.2) / n); hp.castShadow = true; site.add(hp); }
   }
   for (const pl of H.site?.plants || []) {
     if (pl.ring) { const r = new THREE.Mesh(new THREE.CylinderGeometry(pl.ring / 2, pl.ring / 2, 0.04, 24), mat(0x6b4f3a));
       r.position.set(pl.x, 0.02, pl.y); r.receiveShadow = true; site.add(r); }
-    if (pl.kind === 'tree') {   // a thin trunk with a small crown on top
-      const t = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, pl.h - pl.d / 2, 8), mat(0x6f5a45));
-      t.position.set(pl.x, (pl.h - pl.d / 2) / 2, pl.y); t.castShadow = true; site.add(t);
+    if (pl.kind === 'tree') {   // a trunk with the crown on top: no taller than 60 % of the tree, no rounder than a ball
+      const ch = Math.min(pl.d * 1.2, pl.h * 0.6), tk = (pl.trunk || 0.08) / 2;
+      const t = new THREE.Mesh(new THREE.CylinderGeometry(tk * 0.6, tk, pl.h - ch / 2, 8), mat(0x6f5a45));
+      t.position.set(pl.x, (pl.h - ch / 2) / 2, pl.y); t.castShadow = true; site.add(t);
       const c = new THREE.Mesh(new THREE.SphereGeometry(pl.d / 2, 16, 12), mat(0x6f8a4f));
-      c.scale.y = 1.2; c.position.set(pl.x, pl.h - pl.d * 0.6, pl.y); c.castShadow = true; site.add(c); continue; }
+      c.scale.y = ch / pl.d; c.position.set(pl.x, pl.h - ch / 2, pl.y); c.castShadow = true; site.add(c); continue; }
     const m = new THREE.Mesh(new THREE.SphereGeometry(pl.d / 2, 24, 16), mat(0x4f6b3a));
     m.scale.y = pl.h / pl.d; m.position.set(pl.x, pl.h / 2, pl.y); m.castShadow = true; site.add(m);
   }
@@ -468,6 +484,52 @@ async function build3d() {
   const walls = new THREE.Group(); scene.add(walls);
   const wallMat = mat(0xf7f4ef), extMat = mat(0xece6dc), glass = new THREE.MeshStandardMaterial({ color: 0x9ec3dd, transparent: true, opacity: 0.35, roughness: 0.1 });
   const ceiling = H.meta.ceilingHeight || 2.5;
+  // a round-arched opening: brick in the two corners under the head, a ring of bricks on end round the arch,
+  // and a wrought-iron gate in it (frame, upright bars, C-scrolls under the arch, S-scroll hearts low down)
+  const ironMat = mat(0x26282b), ringMat = mat(0xe9e4da);
+  const archIn = (w, ux, uy, mid, r, o, t, m) => {
+    const spring = o.head - r, place = (geo, mm) => { const x = new THREE.Mesh(geo, mm);
+      x.position.set(w.a[0] + ux * mid, 0, w.a[1] + uy * mid); x.rotation.y = -Math.atan2(uy, ux);
+      x.castShadow = x.receiveShadow = true; walls.add(x); };
+    const s = new THREE.Shape(); s.moveTo(-r, spring); s.lineTo(-r, o.head + 0.05); s.lineTo(r, o.head + 0.05); s.lineTo(r, spring);
+    s.absarc(0, spring, r, 0, Math.PI, false);
+    place(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false }).translate(0, 0, -t / 2), m);
+    const rw = 0.11, ring = new THREE.Shape(); ring.absarc(0, spring, r + rw, 0, Math.PI, false); ring.lineTo(-r, spring);
+    ring.absarc(0, spring, r, Math.PI, 0, true); ring.lineTo(r + rw, spring);
+    place(new THREE.ExtrudeGeometry(ring, { depth: t + 0.03, bevelEnabled: false }).translate(0, 0, -(t + 0.03) / 2), ringMat);
+    if (o.surround) for (const sx of [-1, 1])   // the brick border runs on down both jambs to the floor
+      place(new THREE.BoxGeometry(rw, spring, t + 0.03).translate(sx * (r + rw / 2), spring / 2, 0), ringMat);
+    if (!o.gate) return;
+    const d = 0.02, rr = r - 0.03;
+    const bar = (x0, x1, z0, z1) => place(new THREE.BoxGeometry(Math.max(x1 - x0, 0.018), z1 - z0, d).translate((x0 + x1) / 2, (z0 + z1) / 2, 0), ironMat);
+    const arc = (cx, cy, rad, a0, len, th = 0.009) => place(new THREE.TorusGeometry(rad, th, 5, 20, len).rotateZ(a0).translate(cx, cy, 0), ironMat);
+    const top = x => spring + Math.sqrt(Math.max(rr * rr - x * x, 0));
+    bar(-rr, -rr + 0.03, 0.03, spring); bar(rr - 0.03, rr, 0.03, spring);              // stiles
+    arc(0, spring, rr - 0.015, 0, Math.PI, 0.015);                                       // arched top rail
+    for (const z of [0.06, 0.95, spring - 0.02]) bar(-rr, rr, z - 0.015, z + 0.015);     // rails
+    for (const x of [-0.29, -0.1, 0.1, 0.29].map(f => f * rr / 0.47)) bar(x - 0.008, x + 0.008, 0.06, top(x) - 0.02);
+    // C-scrolls between the rail at the spring and the arch, and a row above the middle rail
+    for (const x of [-0.38, -0.19, 0, 0.19, 0.38].map(f => f * rr / 0.47)) {
+      arc(x, spring + 0.08, 0.06, -Math.PI / 2, Math.PI * 1.5);
+      arc(x, 1.05, 0.05, Math.PI / 2, Math.PI * 1.5);
+    }
+    // two hearts of S-scrolls in the lower panel
+    for (const cx of [-0.2, 0.2].map(f => f * rr / 0.47)) {
+      arc(cx - 0.06, 0.62, 0.06, 0, Math.PI); arc(cx + 0.06, 0.62, 0.06, 0, Math.PI);
+      for (const sgn of [-1, 1]) { const g = new THREE.BoxGeometry(0.016, 0.31, d); g.rotateZ(-sgn * 0.39).translate(cx + sgn * 0.06, 0.475, 0); place(g, ironMat); }
+    }
+  };
+  // a closed sectional garage door: white, a groove every 0.36 m or so, set a little back in the wall
+  const ribTex = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = '#eceef0'; g.fillRect(0, 0, 8, 256); g.fillStyle = '#b9bdc2'; g.fillRect(0, 0, 8, 6); g.fillStyle = '#ffffff'; g.fillRect(0, 6, 8, 4);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const sectional = (w, ux, uy, t0, t1, head, t) => {
+    const tex = ribTex.clone(); tex.needsUpdate = true; tex.repeat.set(1, Math.round(head / 0.36));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(t1 - t0, head, 0.04), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6 }));
+    const mid = (t0 + t1) / 2; m.position.set(w.a[0] + ux * mid, head / 2, w.a[1] + uy * mid); m.rotation.y = -Math.atan2(uy, ux);
+    m.castShadow = m.receiveShadow = true; walls.add(m); };
+  // metal coping on top of a garden wall
+  const copeMat = mat(0xc9ccd0);
   for (const w of H.walls) {
     const L = dist(w.a, w.b); if (L < 0.01) continue;
     const ux = (w.b[0] - w.a[0]) / L, uy = (w.b[1] - w.a[1]) / L, Ht = w.height || ceiling, t = w.thickness;
@@ -486,9 +548,13 @@ async function build3d() {
       if (o.sill > 0) piece(t0, t1, 0, o.sill);
       if (o.head < Ht) piece(t0, t1, o.head, Ht);
       if (o.kind === 'window' || o.glazed) piece(t0, t1, o.sill, o.head, glass);
+      if (o.kind === 'garage-door') sectional(w, ux, uy, t0, t1, o.head, t);
+      if (o.arch) archIn(w, ux, uy, (t0 + t1) / 2, (t1 - t0) / 2, o, t, w.kind === 'exterior' ? extMat : wallMat);
       pos = t1;
     }
     piece(pos, L, 0, Ht);
+    if (w.kind === 'garden') { const c = new THREE.Mesh(new THREE.BoxGeometry(L + 0.04, 0.04, t + 0.06), copeMat);
+      c.position.set((w.a[0] + w.b[0]) / 2, Ht + 0.02, (w.a[1] + w.b[1]) / 2); c.rotation.y = -Math.atan2(uy, ux); c.castShadow = true; walls.add(c); }
   }
 
   const FURN = { bed: 0xe9e2d6, sofa: 0x8f9a8a, table: 0xa9835f, desk: 0xa9835f, counter: 0xf1eee8, bath: 0xffffff, tv: 0x1f1f1f,
@@ -529,6 +595,7 @@ async function build3d() {
     const tan = Math.tan(R.pitch * Math.PI / 180), o = R.overhang, edge = R.eave - o * tan;
     const roofMat = new THREE.MeshStandardMaterial({ color: 0x3d4044, roughness: 0.95, side: THREE.DoubleSide });
     const cladMat = new THREE.MeshStandardMaterial({ color: 0xeae7e1, roughness: 0.9, side: THREE.DoubleSide });
+    const soffitMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ee, roughness: 0.8, side: THREE.DoubleSide });
     const mesh = (tris, m) => { const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(tris.flat(), 3)); g.computeVertexNormals();
       const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; roof.add(x); };
@@ -551,7 +618,17 @@ async function build3d() {
         const um = (u0 + u1) / 2, run = um - u0, top = edge + run * tan;
         mesh([...quad([u0, edge, v0], [u0, edge, v1], [um, top, v1], [um, top, v0]),
               ...quad([u1, edge, v0], [u1, edge, v1], [um, top, v1], [um, top, v0])], roofMat);
-        if (ends.south === 'gable') mesh([[u0 + o, R.eave, v1 - o], [u1 - o, R.eave, v1 - o], [um, top, v1 - o]], cladMat);
+        // the gable is clad over the walls only; where it stands over an open terrace (openFrom) it is left open
+        const ga = u0 + o, gb = Math.min(u1 - o, part.openFrom ?? Infinity), g = (u) => R.eave + (top - R.eave) * (1 - Math.abs(u - um) / (um - ga));
+        if (ends.south === 'gable') mesh(gb >= um ? [[ga, R.eave, v1 - o], [um, R.eave, v1 - o], [um, top, v1 - o],
+                                                     ...quad([um, R.eave, v1 - o], [gb, R.eave, v1 - o], [gb, g(gb), v1 - o], [um, top, v1 - o])]
+                                                  : [[ga, R.eave, v1 - o], [gb, R.eave, v1 - o], [gb, g(gb), v1 - o], [ga, R.eave, v1 - o], [gb, g(gb), v1 - o], [ga, R.eave, v1 - o]], cladMat);
+        // a lined ceiling under the east slope (over the covered terrace), just under the roof and following it
+        if (part.soffit) { const [su, sv] = part.soffit.from, d = 0.12, z = u => edge + (u1 - u) * tan - d;
+          mesh(quad([su, z(su), sv], [u1, z(u1), sv], [u1, z(u1), v1], [su, z(su), v1]), soffitMat);
+          mesh([[su, R.eave, v1 - o], [su, z(su), v1 - o], [su, z(su), sv], [su, R.eave, v1 - o], [su, z(su), sv], [su, R.eave, sv],
+                // and closed at the back, above the main wing's garden wall, so its roof doesn't show through
+                [su, R.eave, sv], [su, z(su), sv], [u1 - (R.eave + d - edge) / tan, R.eave, sv]], cladMat); }
       }
     }
     for (const c of R.chimneys || []) { const m = new THREE.Mesh(new THREE.BoxGeometry(c.w, c.top - 1.2, c.d), mat(0xe4e0d8));
@@ -592,7 +669,7 @@ for (const id of ['lFurn', 'lSite', 'lDims', 'lEst']) $(id).onchange = () => {
 const toggleMeasure = () => { measuring = !measuring; measurePts = []; $('bMeasure').classList.toggle('on', measuring); plan.classList.toggle('measuring', measuring); drawMeasure(); };
 $('bMeasure').onclick = toggleMeasure;
 $('bFit').onclick = () => select(selected, true);
-$('bCut').onclick = () => { T.cut = !T.cut; T.walls.scale.y = T.cut ? 0.4 : 1; T.roof.visible = !T.cut && !selected;
+$('bCut').onclick = () => { T.cut = !T.cut; T.roof.visible = !T.cut && !selected;   // walls stay full height
   $('bCut').classList.toggle('on', T.cut); };
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return;
   if (e.key === 'm' || e.key === 'M') toggleMeasure(); if (e.key === 'f' || e.key === 'F') $('bFit').click();

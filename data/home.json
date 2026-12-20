@@ -378,22 +378,23 @@
    "polygon": [
     [
      16.64,
-     -7.098
+     -6.97
     ],
     [
-     26.922,
-     -7.098
+     23.275,
+     -6.97
     ],
     [
-     26.922,
-     -1.99
+     23.275,
+     -1.52
     ],
     [
      16.64,
-     -1.99
+     -1.52
     ]
    ],
-   "source": "ha"
+   "ceilingHeight": 2.15,
+   "source": "tape"
   },
   {
    "id": "office",
@@ -402,23 +403,24 @@
    "floor": "concrete",
    "polygon": [
     [
-     26.922,
-     -7.098
+     23.275,
+     -6.97
     ],
     [
-     30.703,
-     -7.098
+     26.45,
+     -6.97
     ],
     [
-     30.703,
-     -1.99
+     26.45,
+     -1.52
     ],
     [
-     26.922,
-     -1.99
+     23.275,
+     -1.52
     ]
    ],
-   "source": "ha"
+   "ceilingHeight": 2.15,
+   "source": "tape"
   }
  ],
  "walls": [
@@ -772,105 +774,105 @@
    "kind": "garage",
    "a": [
     16.64,
-    -7.098
+    -6.97
    ],
    "b": [
-    30.703,
-    -7.098
+    26.45,
+    -6.97
    ],
    "thickness": 0.25,
    "height": 2.6,
-   "source": "ha"
+   "source": "tape"
   },
   {
    "id": "w25",
    "kind": "garage",
    "a": [
-    30.703,
-    -7.098
+    26.45,
+    -6.97
    ],
    "b": [
-    30.703,
-    -1.99
+    26.45,
+    -1.52
    ],
    "thickness": 0.25,
    "height": 2.6,
-   "source": "ha"
+   "source": "tape"
   },
   {
    "id": "w26",
    "kind": "garage",
    "a": [
-    30.703,
-    -1.99
+    26.45,
+    -1.52
    ],
    "b": [
     16.64,
-    -1.99
+    -1.52
    ],
    "thickness": 0.25,
    "height": 2.6,
-   "source": "ha"
+   "source": "tape"
   },
   {
    "id": "w27",
    "kind": "garage",
    "a": [
     16.64,
-    -1.99
+    -1.52
    ],
    "b": [
     16.64,
-    -7.098
+    -6.97
    ],
    "thickness": 0.25,
    "height": 2.6,
-   "source": "ha"
+   "source": "tape"
   },
   {
    "id": "w28",
    "kind": "interior",
    "a": [
-    26.922,
-    -7.098
+    23.275,
+    -6.97
    ],
    "b": [
-    26.922,
-    -3.516
+    23.275,
+    -2.145
    ],
    "thickness": 0.1,
    "height": 2.6,
-   "source": "ha"
+   "source": "tape"
   },
   {
    "id": "w29",
    "kind": "interior",
    "a": [
-    26.922,
-    -2.604
+    23.275,
+    -2.145
    ],
    "b": [
-    26.922,
-    -1.99
+    23.275,
+    -1.52
    ],
    "thickness": 0.1,
    "height": 2.6,
-   "source": "ha"
+   "source": "tape"
   },
   {
    "id": "w30",
    "kind": "garden",
    "a": [
     16.64,
-    -1.99
+    -1.52
    ],
    "b": [
     16.64,
     0
    ],
    "thickness": 0.25,
-   "height": 1.9,
-   "source": "ha"
+   "height": 2.15,
+   "source": "tape"
   },
   {
    "id": "w31",
@@ -1233,17 +1235,19 @@
    "id": "o22",
    "kind": "arch",
    "a": [
-    8.64,
+    8.5,
     3.0
    ],
    "b": [
-    9.39,
+    9.53,
     3.0
    ],
    "sill": 0,
-   "head": 2.05,
-   "note": "open brick arch, no door",
-   "source": "drawing"
+   "head": 1.95,
+   "arch": true,
+   "surround": true,
+   "source": "tape",
+   "note": "open round brick arch, no door; white-painted bricks set on end round it"
   },
   {
    "id": "o23",
@@ -1304,115 +1308,118 @@
    "kind": "garage-door",
    "a": [
     16.64,
-    -5.804
+    -6.67
    ],
    "b": [
     16.64,
-    -3.317
+    -1.72
    ],
    "sill": 0,
-   "head": 2.2,
-   "note": "garage door, faces the driveway",
-   "source": "ha"
+   "head": 2.15,
+   "note": "garage door, white sectional, faces the driveway",
+   "source": "tape"
   },
   {
    "id": "o27",
    "kind": "door",
    "a": [
     16.64,
-    -1.459
+    -1.25
    ],
    "b": [
     16.64,
-    -0.531
+    -0.24
    ],
    "sill": 0,
-   "head": 1.9,
-   "note": "metal gate in the arched garden wall",
-   "source": "ha"
+   "head": 1.91,
+   "note": "metal gate in the arched garden wall, the only way into the garden",
+   "source": "tape",
+   "arch": true,
+   "gate": "wrought iron, scrolls and hearts"
   },
   {
    "id": "o28",
    "kind": "door",
    "a": [
-    28.365,
-    -1.99
+    24.315,
+    -1.52
    ],
    "b": [
-    29.26,
-    -1.99
+    25.275,
+    -1.52
    ],
    "sill": 0,
-   "head": 2.05,
+   "head": 2.1,
    "note": "office door from the yard",
-   "source": "ha"
+   "source": "tape",
+   "glazed": true
   },
   {
    "id": "o29",
    "kind": "door",
    "a": [
-    26.922,
-    -3.516
+    23.275,
+    -2.945
    ],
    "b": [
-    26.922,
-    -2.604
+    23.275,
+    -2.145
    ],
    "sill": 0,
-   "head": 2.0,
+   "head": 2.1,
    "note": "garage to office",
-   "source": "ha"
+   "source": "tape"
   },
   {
    "id": "o30",
    "kind": "window",
    "a": [
-    19.144,
-    -1.99
+    18.315,
+    -1.52
    ],
    "b": [
-    20.836,
-    -1.99
+    19.515,
+    -1.52
    ],
    "sill": 1.4,
    "head": 2.1,
    "room": "garage",
    "note": "faces the yard, two panes",
-   "source": "photo"
+   "source": "tape"
   },
   {
    "id": "o31",
    "kind": "window",
    "a": [
-    23.738,
-    -1.99
+    21.315,
+    -1.52
    ],
    "b": [
-    25.446,
-    -1.99
+    22.515,
+    -1.52
    ],
    "sill": 1.4,
    "head": 2.1,
    "room": "garage",
    "note": "faces the yard",
-   "source": "photo"
+   "source": "tape"
   },
   {
    "id": "o32",
    "kind": "window",
    "a": [
-    30.703,
-    -4.693
+    26.45,
+    -3.595
    ],
    "b": [
-    30.703,
-    -5.788
+    26.45,
+    -4.795
    ],
    "sill": 1.4,
    "head": 2.1,
    "room": "office",
    "note": "east end wall, under the bike shelter",
-   "source": "photo"
+   "source": "tape"
   }
  ],
  "furniture": [
@@ -1744,8 +1751,8 @@
    "name": "Heat pump outdoor unit",
    "room": "bike-shelter",
    "kind": "appliance",
-   "x": 31.03,
-   "y": -2.89,
+   "x": 26.77,
+   "y": -2.42,
    "w": 0.3,
    "d": 0.8,
    "h": 0.55,
@@ -1759,100 +1766,148 @@
   "plot": {
    "polygon": [
     [
-     -4.47,
+     -6.89,
      -7.28
     ],
     [
-     33.48,
+     30.175,
      -7.28
     ],
     [
-     33.48,
-     7.86
+     30.175,
+     14.23
     ],
     [
-     33.04,
-     8.82
+     11.26,
+     25.44
     ],
     [
-     32.78,
-     9.78
+     9.73,
+     26.28
     ],
     [
-     32.46,
-     10.73
+     8.29,
+     26.93
     ],
     [
-     31.88,
-     11.69
+     6.94,
+     27.41
     ],
     [
-     31.05,
-     12.65
+     5.66,
+     27.71
     ],
     [
-     30.48,
-     13.35
+     4.47,
+     27.86
     ],
     [
-     28.88,
-     14.89
+     3.36,
+     27.86
     ],
     [
-     27.28,
-     16.17
+     2.32,
+     27.7
     ],
     [
-     25.69,
-     17.06
+     1.35,
+     27.42
     ],
     [
-     24.09,
-     17.64
+     0.45,
+     27.0
     ],
     [
-     22.49,
-     18.34
+     -0.38,
+     26.46
     ],
     [
-     20.89,
-     18.98
+     -1.15,
+     25.81
     ],
     [
-     19.3,
-     19.36
+     -1.85,
+     25.06
     ],
     [
-     17.7,
-     19.62
+     -2.5,
+     24.2
     ],
     [
-     16.1,
-     19.68
+     -3.09,
+     23.26
     ],
     [
-     12.91,
-     19.68
+     -3.62,
+     22.23
     ],
     [
-     9.71,
-     20.0
+     -4.11,
+     21.14
     ],
     [
-     6.52,
-     20.38
+     -4.54,
+     19.97
     ],
     [
-     3.32,
-     20.51
+     -4.93,
+     18.75
     ],
     [
-     0.13,
-     20.7
+     -5.27,
+     17.48
     ],
     [
-     -4.47,
-     20.7
+     -5.57,
+     16.16
+    ],
+    [
+     -5.83,
+     14.82
+    ],
+    [
+     -6.06,
+     13.44
+    ],
+    [
+     -6.25,
+     12.05
+    ],
+    [
+     -6.41,
+     10.65
+    ],
+    [
+     -6.55,
+     9.24
+    ],
+    [
+     -6.65,
+     7.84
+    ],
+    [
+     -6.74,
+     6.45
+    ],
+    [
+     -6.8,
+     5.09
+    ],
+    [
+     -6.84,
+     3.75
+    ],
+    [
+     -6.87,
+     2.45
+    ],
+    [
+     -6.89,
+     1.2
+    ],
+    [
+     -6.89,
+     0.0
     ]
    ],
    "source": "sketch"
@@ -1864,23 +1919,23 @@
     "kind": "paving",
     "polygon": [
      [
-      -4.47,
-      -7.098
+      -6.89,
+      -6.67
      ],
      [
       16.2,
-      -7.098
+      -6.67
      ],
      [
       16.2,
       0
      ],
      [
-      -4.47,
+      -6.89,
       0
      ]
     ],
-    "source": "ha"
+    "source": "tape"
    },
    {
     "id": "terrace",
@@ -1941,14 +1996,14 @@
     "polygon": [
      [
       16.64,
-      -1.99
+      -1.52
      ],
      [
-      32.6,
-      -1.99
+      29.18,
+      -1.52
      ],
      [
-      32.6,
+      29.18,
       1.3
      ],
      [
@@ -1965,20 +2020,20 @@
     "source": "photo",
     "polygon": [
      [
-      30.828,
-      -7.098
+      26.575,
+      -6.97
      ],
      [
-      32.6,
-      -7.098
+      29.18,
+      -6.97
      ],
      [
-      32.6,
-      -1.99
+      29.18,
+      -1.52
      ],
      [
-      30.828,
-      -1.99
+      26.575,
+      -1.52
      ]
     ]
    },
@@ -2043,6 +2098,30 @@
      [
       14.7,
       11.67
+     ]
+    ]
+   },
+   {
+    "id": "stone-strip",
+    "name": "Stones",
+    "kind": "gravel",
+    "source": "photo",
+    "polygon": [
+     [
+      30.175,
+      -6.97
+     ],
+     [
+      30.175,
+      14.23
+     ],
+     [
+      29.18,
+      14.23
+     ],
+     [
+      29.18,
+      -6.97
      ]
     ]
    },
@@ -2200,36 +2279,12 @@
     "source": "photo",
     "points": [
      [
-      33.48,
+      30.175,
       -7.28
      ],
      [
-      33.48,
-      7.86
-     ],
-     [
-      33.04,
-      8.82
-     ],
-     [
-      32.78,
-      9.78
-     ],
-     [
-      32.46,
-      10.73
-     ],
-     [
-      31.88,
-      11.69
-     ],
-     [
-      31.05,
-      12.65
-     ],
-     [
-      30.48,
-      13.35
+      30.175,
+      14.23
      ]
     ]
    },
@@ -2241,17 +2296,318 @@
     "source": "photo",
     "points": [
      [
-      30.828,
+      26.575,
       -7.28
      ],
      [
-      33.48,
+      30.175,
       -7.28
+     ]
+    ]
+   },
+   {
+    "id": "hedge-driveway",
+    "name": "Hedge",
+    "kind": "hedge",
+    "h": 2.0,
+    "source": "photo",
+    "points": [
+     [
+      -6.89,
+      -7.28
+     ],
+     [
+      16.515,
+      -7.28
+     ]
+    ]
+   },
+   {
+    "id": "hedge-garden",
+    "name": "Shrub border",
+    "kind": "hedge",
+    "style": "informal",
+    "h": 1.8,
+    "width": 0.9,
+    "source": "photo",
+    "points": [
+     [
+      30.175,
+      14.23
+     ],
+     [
+      11.26,
+      25.44
+     ],
+     [
+      9.73,
+      26.28
+     ],
+     [
+      8.29,
+      26.93
+     ],
+     [
+      6.94,
+      27.41
+     ],
+     [
+      5.66,
+      27.71
+     ],
+     [
+      4.47,
+      27.86
+     ],
+     [
+      3.36,
+      27.86
+     ],
+     [
+      2.32,
+      27.7
+     ],
+     [
+      1.35,
+      27.42
+     ],
+     [
+      0.45,
+      27.0
+     ],
+     [
+      -0.38,
+      26.46
+     ],
+     [
+      -1.15,
+      25.81
+     ],
+     [
+      -1.85,
+      25.06
+     ],
+     [
+      -2.5,
+      24.2
+     ],
+     [
+      -3.09,
+      23.26
+     ],
+     [
+      -3.62,
+      22.23
+     ],
+     [
+      -4.11,
+      21.14
+     ],
+     [
+      -4.54,
+      19.97
+     ],
+     [
+      -4.93,
+      18.75
+     ],
+     [
+      -5.27,
+      17.48
+     ],
+     [
+      -5.57,
+      16.16
+     ],
+     [
+      -5.83,
+      14.82
+     ],
+     [
+      -6.06,
+      13.44
+     ],
+     [
+      -6.25,
+      12.05
+     ],
+     [
+      -6.41,
+      10.65
+     ],
+     [
+      -6.55,
+      9.24
+     ],
+     [
+      -6.65,
+      7.84
+     ],
+     [
+      -6.74,
+      6.45
+     ],
+     [
+      -6.8,
+      5.09
+     ],
+     [
+      -6.84,
+      3.75
+     ],
+     [
+      -6.87,
+      2.45
+     ],
+     [
+      -6.89,
+      1.2
+     ],
+     [
+      -6.89,
+      0.0
      ]
     ]
    }
   ],
+  "planters": [
+   {
+    "id": "bed-low",
+    "name": "Raised bed",
+    "material": "wood",
+    "x": 28.68,
+    "y": 2.2,
+    "w": 0.8,
+    "d": 1.2,
+    "h": 0.3,
+    "source": "photo"
+   },
+   {
+    "id": "bed-cloche-1",
+    "name": "Raised bed with cloche",
+    "material": "wood",
+    "cover": "cloche",
+    "x": 28.68,
+    "y": 3.6,
+    "w": 0.8,
+    "d": 1.2,
+    "h": 0.3,
+    "coverH": 0.6,
+    "source": "photo"
+   },
+   {
+    "id": "bed-cloche-2",
+    "name": "Raised bed with cloche",
+    "material": "wood",
+    "cover": "cloche",
+    "x": 28.68,
+    "y": 4.85,
+    "w": 0.8,
+    "d": 1.2,
+    "h": 0.3,
+    "coverH": 0.6,
+    "source": "photo"
+   },
+   {
+    "id": "bed-cloche-3",
+    "name": "Raised bed with cloche",
+    "material": "wood",
+    "cover": "cloche",
+    "x": 28.68,
+    "y": 6.1,
+    "w": 0.8,
+    "d": 1.2,
+    "h": 0.3,
+    "coverH": 0.6,
+    "source": "photo"
+   },
+   {
+    "id": "bed-long",
+    "name": "Raised bed with hoops",
+    "material": "wood",
+    "cover": "hoops",
+    "x": 27.48,
+    "y": 4.3,
+    "w": 1.0,
+    "d": 3.8,
+    "h": 0.35,
+    "coverH": 1.5,
+    "source": "photo"
+   },
+   {
+    "id": "box-black",
+    "name": "Pallet-collar bed",
+    "material": "black plastic",
+    "x": 27.57,
+    "y": 7.3,
+    "w": 1.2,
+    "d": 0.8,
+    "h": 0.4,
+    "source": "photo"
+   },
+   {
+    "id": "planter-yard",
+    "name": "Stone planter",
+    "material": "stone",
+    "x": 22.9,
+    "y": -1.09,
+    "w": 1.8,
+    "d": 0.6,
+    "h": 0.45,
+    "source": "photo"
+   }
+  ],
   "plants": [
+   {
+    "id": "box-strip-1",
+    "name": "Box shrub",
+    "x": 29.53,
+    "y": 3.2,
+    "d": 1.1,
+    "h": 1.2,
+    "source": "photo"
+   },
+   {
+    "id": "box-strip-2",
+    "name": "Box shrub",
+    "x": 29.57,
+    "y": 5.9,
+    "d": 1.0,
+    "h": 1.1,
+    "source": "photo"
+   },
+   {
+    "id": "box-strip-3",
+    "name": "Box shrub",
+    "x": 29.32,
+    "y": 8.9,
+    "d": 1.5,
+    "h": 1.4,
+    "source": "photo"
+   },
+   {
+    "id": "tree-apple",
+    "name": "Apple tree",
+    "kind": "tree",
+    "x": 27.98,
+    "y": 10.6,
+    "d": 4.0,
+    "h": 4.5,
+    "trunk": 0.3,
+    "source": "photo"
+   },
+   {
+    "id": "tree-twisted",
+    "name": "Twisted weeping tree",
+    "kind": "tree",
+    "x": 21.6,
+    "y": 2.7,
+    "d": 3.0,
+    "h": 3.0,
+    "ring": 1.6,
+    "trunk": 0.15,
+    "source": "photo"
+   },
    {
     "id": "shrub-w",
     "name": "Box shrub",
@@ -2357,6 +2713,14 @@
      ],
      "ends": {
       "south": "gable"
+     },
+     "openFrom": 12.79,
+     "soffit": {
+      "from": [
+       12.79,
+       8.31
+      ],
+      "material": "white painted panels"
      }
     },
     {
@@ -2364,9 +2728,9 @@
      "flat": true,
      "box": [
       16.44,
-      -7.298,
-      30.903,
-      -1.79
+      -7.17,
+      26.65,
+      -1.32
      ],
      "height": 2.6
     }
@@ -2377,33 +2741,33 @@
      11.67
     ],
     [
-     31.18,
-     -7.0,
+     26.93,
+     -6.87,
      2.56
     ],
     [
-     31.18,
-     -4.54,
+     26.93,
+     -4.25,
      2.56
     ],
     [
-     31.18,
-     -2.09,
+     26.93,
+     -1.62,
      2.56
     ],
     [
-     33.08,
-     -7.0,
+     29.08,
+     -6.87,
      2.31
     ],
     [
-     33.08,
-     -4.54,
+     29.08,
+     -4.25,
      2.31
     ],
     [
-     33.08,
-     -2.09,
+     29.08,
+     -1.62,
      2.31
     ]
    ],
@@ -2411,15 +2775,15 @@
     {
      "id": "bike-shelter",
      "box": [
-      30.828,
-      -7.098,
-      33.18,
-      -1.99
+      26.575,
+      -6.97,
+      29.18,
+      -1.52
      ],
      "high": 2.6,
      "low": 2.3,
      "material": "clear corrugated polycarbonate",
-     "source": "photo"
+     "source": "tape"
     }
    ],
    "chimneys": [
@@ -2433,5 +2797,186 @@
    ],
    "note": "red and white striped awning over the glass front (photos/exterior/garden-summer.webp)"
   }
+ },
+ "appearance": {
+  "brick": {
+   "applies": "walls of kind 'exterior', 'garage' and 'garden' (outside face, up to the dark band)",
+   "look": "light grey-white brick, stretcher bond, slightly darker mortar",
+   "color": "#e4e2dc",
+   "mortar": "#b9b6ae",
+   "course": 0.07,
+   "brickLength": 0.25,
+   "photos": [
+    "covered-terrace.webp",
+    "garden-gate.webp"
+   ]
+  },
+  "band": {
+   "applies": "a horizontal band on the outer walls of the house, from 2.35 m up to the eave",
+   "look": "dark grey painted boards, the top of the wall under the roof edge",
+   "color": "#2b2d31",
+   "z0": 2.35
+  },
+  "gable": {
+   "applies": "the triangle under every roof end marked 'gable' (east and west of the main wing, south of the living room up to the part's openFrom): never brick",
+   "look": "white vertical wooden boards (board-on-board cladding), weathered, dark shadow lines at the joints",
+   "color": "#d9dcdd",
+   "joint": "#7d8286",
+   "boardWidth": 0.12,
+   "photos": [
+    "east-gable.webp",
+    "west-gable.webp",
+    "covered-terrace.webp"
+   ]
+  },
+  "roof": {
+   "applies": "site.roof.parts that are not flat",
+   "look": "dark grey tile-profile roofing sheets (fibre-cement), a little moss, black fascia boards on the edges",
+   "color": "#3d4044",
+   "fascia": "#26282c"
+  },
+  "soffit": {
+   "applies": "underside of the roof overhangs",
+   "look": "white painted boards (a renovation may turn them black later)",
+   "color": "#ece9e2"
+  },
+  "terraceCeiling": {
+   "applies": "site.roof.parts[].soffit (the covered terrace)",
+   "look": "white painted panels following the roof slope, one round flush ceiling light",
+   "color": "#f1efea",
+   "photos": [
+    "covered-terrace.webp"
+   ]
+  },
+  "posts": {
+   "applies": "site.roof.posts",
+   "look": "square timber posts, about 0.12 m; the terrace post is weathered grey-brown, the bike shelter posts are pale pressure-treated pine",
+   "color": "#7a6a58",
+   "bikeShelter": "#c9b58a",
+   "photos": [
+    "covered-terrace.webp",
+    "bike-shelter.webp"
+   ]
+  },
+  "windows": {
+   "applies": "openings of kind 'window' and glazed doors",
+   "look": "dark grey frames on the entrance side; the double glass door to the covered terrace has white frames",
+   "frame": "#3b4048",
+   "terraceDoorFrame": "#e9e9e6",
+   "glass": "#10151c"
+  },
+  "garageDoor": {
+   "applies": "openings of kind 'garage-door'",
+   "look": "white sectional door with horizontal ribs, some green weathering at the bottom",
+   "color": "#e6e8ea",
+   "photos": [
+    "garage-door.webp"
+   ]
+  },
+  "gardenGate": {
+   "applies": "openings with arch: true (the wall between the house and the garage)",
+   "look": "half-round arch with a ring of bricks set on end round it; black wrought-iron gate: frame following the arch, upright bars, a band of C-scrolls under the arch, hearts made of S-scrolls in the lower panel; light grey metal coping on top of the wall",
+   "color": "#15171a",
+   "coping": "#c9ccd0",
+   "archRing": 0.11,
+   "photos": [
+    "garden-gate.webp"
+   ]
+  },
+  "downpipes": {
+   "look": "white round downpipes at the corners, dark grey gutters",
+   "color": "#eeeeee"
+  },
+  "wallLamps": {
+   "look": "black half-dome wall lights by the doors and on the terrace",
+   "color": "#1c1d20"
+  },
+  "hedge": {
+   "applies": "site.fences of kind 'hedge' without a style (north side: driveway and bike shelter)",
+   "look": "dense evergreen hedge, clipped flat on top and sides, about 2 m",
+   "color": "#2c4a24",
+   "photos": [
+    "front-driveway.webp",
+    "garage-door.webp",
+    "bike-shelter.webp"
+   ]
+  },
+  "gardenHedge": {
+   "applies": "site.fences of kind 'hedge' with style 'informal' (round the garden)",
+   "look": "loose border of mixed shrubs, 1.5 to 2.5 m, uneven top, gaps, on a dark bark-mulch bed; thinner than the clipped driveway hedge; tall dark conifers in the south-east corner",
+   "color": "#3d5a2e",
+   "mulch": "#4a3426",
+   "photos": [
+    "garden-border-south.webp",
+    "garden-border-west.webp",
+    "garden-border-east.webp"
+   ]
+  },
+  "fence": {
+   "applies": "site.fences of kind 'fence'",
+   "look": "wooden panel fence, horizontal boards with a diagonal lattice on top, green-grey stain",
+   "color": "#6f7356",
+   "photos": [
+    "bike-shelter.webp"
+   ]
+  },
+  "bikeShelterRoof": {
+   "applies": "site.roof.leanTos",
+   "look": "clear blue-tinted corrugated polycarbonate",
+   "color": "#8fb6dd",
+   "opacity": 0.45,
+   "photos": [
+    "bike-shelter.webp"
+   ]
+  },
+  "paving": {
+   "applies": "site.areas of kind 'paving' and 'deck' (the covered terrace is paved too, one step up)",
+   "look": "grey concrete pavers, some moss in the joints",
+   "color": "#8d8b86"
+  },
+  "gravel": {
+   "applies": "site.areas of kind 'gravel' (the 1 m strip inside the east fence)",
+   "look": "dark grey slate chips with fallen leaves, edged towards the lawn by a row of grey kerb blocks; round box shrubs and a few pots on stands in it",
+   "color": "#4a4b4e",
+   "kerb": "#a9a69f",
+   "photos": [
+    "yard-east.webp",
+    "stone-strip-north.webp",
+    "stone-strip-south.webp",
+    "stone-strip-corner.webp"
+   ]
+  },
+  "planters": {
+   "applies": "site.planters",
+   "look": "raised beds of pressure-treated pine boards (material 'wood'); 'cloche' covers are white fleece over low hoops; 'hoops' are tall white PVC arches; a black plastic pallet-collar bed; a low planter of split-face concrete blocks against the garage",
+   "wood": "#a5774a",
+   "stone": "#d6d2c8",
+   "cover": "#e9ecef",
+   "photos": [
+    "garden-beds.webp",
+    "yard-east.webp"
+   ]
+  },
+  "lawn": {
+   "applies": "the rest of the plot",
+   "color": "#5f7a45"
+  },
+  "interior": {
+   "applies": "walls of kind 'interior' and the inside faces",
+   "look": "white painted plaster",
+   "color": "#f1eee8",
+   "floors": {
+    "wood": "#b48d62",
+    "tiles": "#c9cdcb",
+    "stone": "#a39f97",
+    "concrete": "#9a9a98"
+   }
+  },
+  "notModelled": [
+   "two tall columnar conifers either side of the driveway at the street",
+   "low stone-block kerb walls at the street",
+   "the planting bed with shrubs along the entrance wall",
+   "a low white garden fence that keeps the dog in (left out on purpose)"
+  ]
  }
 }
