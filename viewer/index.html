@@ -26,6 +26,8 @@
   .tabs { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-left: 12px; }
   .tabs button { border: 0; background: transparent; padding: 6px 16px; cursor: pointer; color: var(--ink-2); font: inherit; }
   .tabs button.on { background: var(--ink); color: var(--paper); }
+  .tabs a { padding: 6px 16px; color: var(--ink-2); text-decoration: none; border-left: 1px solid var(--line); }
+  .tabs a:hover { color: var(--ink); }
   .tools { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
   .tools label, .tools button { display: flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid var(--line);
     border-radius: 999px; background: var(--paper); cursor: pointer; font: 12px/1 inherit; color: var(--ink); user-select: none; }
@@ -78,7 +80,7 @@
 <body>
 <header>
   <h1>Home design<small id="subtitle">loading…</small></h1>
-  <div class="tabs"><button id="tab2d" class="on">2D plan</button><button id="tab3d">3D</button></div>
+  <div class="tabs"><button id="tab2d" class="on">2D plan</button><button id="tab3d">3D</button><a href="../illustration/" title="Isometric illustration of the house and garden">Illustration ↗</a></div>
   <div class="tools">
     <label><input type="checkbox" id="lFurn" checked>Furniture</label>
     <label><input type="checkbox" id="lSite" checked>Site</label>
