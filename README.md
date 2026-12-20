@@ -50,7 +50,7 @@ importer will be written around the first file that arrives.
 data/home.json      the model: rooms, walls, openings, furniture, site, roof (metres), appearance
 tools/build_home.py builds home.json: the house from the sale plan, the rest from HA
 tools/import_ha.py  reads the Home Assistant dashboard plans (garage, site, furniture hints)
-reference/          the sale plan (salgsplan.png) and the plot sketch
+reference/          the sale plan (salgsplan.png) and the old plot sketch (the plot now comes from an aerial)
 viewer/index.html   2D + 3D viewer, reads data/home.json
 icons/              app icon (icon.svg, 180/192/512 PNG) and manifest.webmanifest at the root
 scans/              LiDAR room scans (USDZ), one per room
@@ -100,7 +100,8 @@ Colours there are picked from photos. Change them in `tools/build_home.py`
 
 1. **2D from the sale plan** (done): rooms, walls, doors with swings, windows,
    built-in cupboards and fixtures from the drawing; garage, driveway and yard
-   from Home Assistant; plot boundary from a hand sketch (`reference/plot-sketch.png`);
+   from Home Assistant; plot boundary traced on an aerial photo fitted to the roofs
+   (south and west, `AERIAL` in `tools/build_home.py`), east fence from the tape;
    roof, chimney, patio, shrubs, bike shelter, fence and hedge from photos;
    the terrace ceiling, the arched garden gate (the only way into the garden:
    hedges, fence and garage close the plot all round) and the driveway hedge.

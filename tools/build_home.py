@@ -215,6 +215,36 @@ SKETCH = dict(scale=15.65, origin=(193, 192), west_x=123, north_y=78, east_x=717
                      (123, 516)])
 
 
+# Plot boundary from a Bing aerial photo (screenshot 685 x 604 px, 2026-12-20; not in the repo, it shows the street name
+# and house number). Fitted to the model on five roof-eave corners (main roof's three outer corners, garage roof's west
+# end): every corner within 3 px (~0.25 m). The fit is affine, not a plain scale: the photo comes out at 12.2 px/m along
+# the house and 10.7 px/m across it. AERIAL['m'] maps model (u, v) -> photo (x, y) = (a u + b v + c, d u + e v + f).
+# 'line' is the outer edge of the hedges, traced on the photo from the east fence's south end, west along the hedge by
+# the neighbour's garage, round the curve and north along the street hedge. Same line as the one drawn by hand on a
+# Google aerial. The east fence itself stays where the tape put it (bike shelter + 1 m stones).
+AERIAL = dict(m=((10.0049, -6.5092, 270.0315), (6.8946, 8.4932, 191.9668)),
+              line=[(464.7, 523), (378, 516), (290, 514), (212.4, 511.4), (188.4, 505.9), (155.7, 500.4), (133.8, 483),
+                    (116.4, 461), (98.9, 430.6), (101, 370), (109.2, 309.2), (115.7, 285.6), (128.5, 255.6),
+                    (154.3, 221.2), (184.3, 171.9)])
+
+
+def aerial(x, y):
+    (a, b, c), (d, e, f) = AERIAL['m']
+    det = a * e - b * d
+    return [round((e * (x - c) - b * (y - f)) / det, 2), round((-d * (x - c) + a * (y - f)) / det, 2)]
+
+
+def chaikin(pts, n=2):
+    """Round off a traced polyline, keeping its two ends."""
+    for _ in range(n):
+        out = [pts[0]]
+        for p, q in zip(pts, pts[1:]):
+            out += [[round(.75 * p[0] + .25 * q[0], 2), round(.75 * p[1] + .25 * q[1], 2)],
+                    [round(.25 * p[0] + .75 * q[0], 2), round(.25 * p[1] + .75 * q[1], 2)]]
+        pts = out[:1] + out[2:-1] + [pts[-1]]
+    return pts
+
+
 def sketch(x, y):
     sc, (ox, oy) = SKETCH['scale'], SKETCH['origin']
     return [round((x - ox) / sc, 2), round((y - oy) / sc, 2)]
@@ -459,29 +489,23 @@ def build():
     t0 = round(EXT + 11.93 + EXT, 3)                          # outer face of the living room's east wall
     terrace['polygon'] = [[t0, round(2 * EXT + D, 3)], [t0 + 2.0, round(2 * EXT + D, 3)],
                           [t0 + 2.0, round(2 * EXT + STUE_END, 3)], [t0, round(2 * EXT + STUE_END, 3)]]
-    # plot: cut to the hand-drawn lines; the driveway ends at the west line (the street)
-    k = SKETCH
-    plot = [sketch(k['west_x'], k['north_y']), sketch(k['east_x'], k['north_y'])]
-    plot += [sketch(x, y) for x, y in k['east'] + k['south']]
-    # The sketch was drawn round the HA plan's garage, which was 4.25 m too long, with the east line just past the
-    # bike shelter. The shelter is 2.60 m from the office wall to the outside of its posts (taped), and the fence
-    # stands 1 m further on: a 1 m strip of stones runs inside the fence all the way down to the shrub border.
-    # The south line bends in gradually: fully at the east end, not at all at the line of the house's east wall.
+    # plot: traced on the aerial photo (AERIAL above) on the south and west, the tape on the east, the driveway
+    # hedge on the north. The east fence runs straight from the north line down to the south hedge: the bike shelter
+    # is 2.60 m from the office wall to the outside of its posts (taped), the fence 1 m further on, a 1 m strip of
+    # stones inside it all the way down. The street line runs on along the street hedge to the driveway hedge, so
+    # the driveway reaches the street about 2.5 m further west than the old hand sketch had it.
     SHELTER = 2.60
-    e_old = plot[1][0]
     e_new = round(shift(1833) + 0.125 + SHELTER + 1.0, 3)
-    f = lambda u: max(0.0, min(1.0, (u - east) / (e_old - east)))
-    plot = [plot[0]] + [[round(u + (e_new - e_old) * f(u), 2), v] for u, v in plot[1:]]
-    # The west side and the south-west corner follow the street's curve (aerial photo, 2026-12-20): the corner is a
-    # wide round curve, not square, and the west side bows a little out towards the street. Same extremes as the
-    # sketch (west line at the driveway's mouth, south line); radius and bow estimated from the aerial.
-    w_u, s_v, R, bow = plot[0][0], plot[-1][1], 4.8, 0.4
-    cu, cv = w_u + R, s_v - R
-    plot = [q for q in plot if not (q[0] < cu and q[1] > cv)]          # drop the square corner
-    plot += [[round(cu + R * math.cos(math.radians(a)), 2), round(cv + R * math.sin(math.radians(a)), 2)]
-             for a in range(90, 181, 10)]
-    plot += [[round(w_u - bow * math.sin(math.pi * v / cv), 2), round(v, 2)] for v in [cv * (1 - k / 6) for k in range(1, 7)]]
-    site['plot'] = {'polygon': plot, 'source': 'sketch'}
+    north_v = sketch(0, SKETCH['north_y'])[1]
+    line = [aerial(x, y) for x, y in AERIAL['line']]
+    (u1, v1), (u2, v2) = line[1], line[0]                    # the south hedge's east end, carried on to the fence
+    se = [e_new, round(v2 + (v2 - v1) / (u2 - u1) * (e_new - u2), 2)]
+    (u1, v1), (u2, v2) = line[-2], line[-1]                  # the street hedge's north end, carried on to the north line
+    nw = [round(u2 + (u2 - u1) / (v2 - v1) * (north_v - v2), 2), north_v]
+    w0 = [round(u2 + (u2 - u1) / (v2 - v1) * (0 - v2), 2), 0.0]   # where the shrub border meets the driveway
+    plot = [nw, [e_new, north_v], se] + chaikin([se] + line[1:])[1:] + [w0]
+    k = {'east': [se]}                                       # plot[1:2 + len(k['east'])] is the fence
+    site['plot'] = {'polygon': plot, 'source': 'aerial'}
     west = plot[0][0]
     for a in site['areas']:
         if a['id'] == 'driveway':
