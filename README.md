@@ -50,6 +50,8 @@ importer will be written around the first file that arrives.
 data/home.json      the model: rooms, walls, openings, furniture, site, roof (metres), appearance
 tools/build_home.py builds home.json: the house from the sale plan, the rest from HA
 tools/import_ha.py  reads the Home Assistant dashboard plans (garage, site, furniture hints)
+tools/draw_isometric.py  isometric illustration from home.json (--view garden|west|street|east|all)
+illustration/       the drawn SVGs, one per corner
 reference/          the sale plan (salgsplan.png) and the old plot sketch (the plot now comes from an aerial)
 viewer/index.html   2D + 3D viewer, reads data/home.json
 icons/              app icon (icon.svg, 180/192/512 PNG) and manifest.webmanifest at the root
