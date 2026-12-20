@@ -228,6 +228,14 @@ AERIAL = dict(m=((10.0049, -6.5092, 270.0315), (6.8946, 8.4932, 191.9668)),
                     (154.3, 221.2), (184.3, 171.9)])
 
 
+# The south hedge, as the user traced it by hand on paper held over the 2D plan (2026-12-20). Converted to metres on
+# the house walls in the photo of the tracing (16.5-16.8 px/m). From the east fence's south end round the south-west
+# curve to about level with the house; north of that the aerial line above agrees with it within half a metre.
+# The hedge sits 1-3 m further north than the aerial trace there, which ran along the outer edge of overhanging trees.
+HAND_SOUTH = [(30.28, 14.23), (26.88, 15.67), (23.64, 17.92), (20.1, 19.88), (17.74, 20.78), (14.5, 22.59), (11.26, 25.44),
+              (8.6, 26.5), (5.65, 27.4), (3.29, 27.64), (0.64, 26.65), (-2.01, 24.39), (-4.08, 21.08), (-5.55, 18.08),
+              (-6.14, 14.77), (-6.44, 10.25)]
+
 def aerial(x, y):
     (a, b, c), (d, e, f) = AERIAL['m']
     det = a * e - b * d
@@ -503,9 +511,12 @@ def build():
     (u1, v1), (u2, v2) = line[-2], line[-1]                  # the street hedge's north end, carried on to the north line
     nw = [round(u2 + (u2 - u1) / (v2 - v1) * (north_v - v2), 2), north_v]
     w0 = [round(u2 + (u2 - u1) / (v2 - v1) * (0 - v2), 2), 0.0]   # where the shrub border meets the driveway
-    plot = [nw, [e_new, north_v], se] + chaikin([se] + line[1:])[1:] + [w0]
+    hand = [list(q) for q in HAND_SOUTH]
+    se = [e_new, hand[0][1]]                                 # the fence's south end, where the user's line meets it
+    north = [q for q in line if q[1] < hand[-1][1] - 0.5]   # the aerial street line, north of the hand-drawn part
+    plot = [nw, [e_new, north_v], se] + chaikin([se] + hand[1:] + north[:1])[1:] + north[1:] + [w0]
     k = {'east': [se]}                                       # plot[1:2 + len(k['east'])] is the fence
-    site['plot'] = {'polygon': plot, 'source': 'aerial'}
+    site['plot'] = {'polygon': plot, 'source': 'sketch'}   # hand tracing on the south, aerial on the street side
     west = plot[0][0]
     for a in site['areas']:
         if a['id'] == 'driveway':
