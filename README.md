@@ -75,7 +75,9 @@ traced from the same drawing; its door positions agree with these to a few cm.
 1. **2D from the sale plan** (done): rooms, walls, doors with swings, windows,
    built-in cupboards and fixtures from the drawing; garage, driveway and yard
    from Home Assistant; plot boundary from a hand sketch (`reference/plot-sketch.png`);
-   roof, chimney, patio, shrubs, bike shelter, fence and hedge from photos.
+   roof, chimney, patio, shrubs, bike shelter, fence and hedge from photos;
+   the terrace ceiling, the arched garden gate (the only way into the garden:
+   hedges, fence and garage close the plot all round) and the driveway hedge.
 2. **Measure**: ground‑truth tape measurements and per‑room LiDAR scans replace
    the estimates (see [CAPTURE.md](CAPTURE.md)).
 3. **Furniture**: real pieces with real sizes, from scans, photos and product names.

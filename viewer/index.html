@@ -468,6 +468,23 @@ async function build3d() {
   const walls = new THREE.Group(); scene.add(walls);
   const wallMat = mat(0xf7f4ef), extMat = mat(0xece6dc), glass = new THREE.MeshStandardMaterial({ color: 0x9ec3dd, transparent: true, opacity: 0.35, roughness: 0.1 });
   const ceiling = H.meta.ceilingHeight || 2.5;
+  // a round-arched opening: brick in the two corners under the head, and a wrought-iron gate in it
+  const ironMat = mat(0x26282b);
+  const archIn = (w, ux, uy, mid, r, o, t, m) => {
+    const spring = o.head - r, place = (geo, mm, z = 0) => { const x = new THREE.Mesh(geo, mm);
+      x.position.set(w.a[0] + ux * mid, 0, w.a[1] + uy * mid); x.rotation.y = -Math.atan2(uy, ux);
+      geo.translate(0, 0, z); x.castShadow = x.receiveShadow = true; walls.add(x); };
+    const s = new THREE.Shape(); s.moveTo(-r, spring); s.lineTo(-r, o.head + 0.05); s.lineTo(r, o.head + 0.05); s.lineTo(r, spring);
+    s.absarc(0, spring, r, 0, Math.PI, false);
+    place(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false }), m, -t / 2);
+    if (!o.gate) return;
+    const bar = (x0, x1, z0, z1, d = 0.025) => { const g = new THREE.BoxGeometry(Math.max(x1 - x0, 0.02), z1 - z0, d);
+      g.translate((x0 + x1) / 2, (z0 + z1) / 2, 0); place(g, ironMat); };
+    const rr = r - 0.03;
+    for (let x = -rr; x <= rr + 1e-6; x += rr / 4) bar(x - 0.01, x + 0.01, 0.03, spring + Math.sqrt(Math.max(rr * rr - x * x, 0)));
+    for (const z of [0.05, 0.95, spring]) bar(-rr, rr, z - 0.015, z + 0.015);
+    const ring = new THREE.TorusGeometry(rr, 0.015, 6, 32, Math.PI); ring.translate(0, spring, 0); place(ring, ironMat);
+  };
   for (const w of H.walls) {
     const L = dist(w.a, w.b); if (L < 0.01) continue;
     const ux = (w.b[0] - w.a[0]) / L, uy = (w.b[1] - w.a[1]) / L, Ht = w.height || ceiling, t = w.thickness;
@@ -486,6 +503,7 @@ async function build3d() {
       if (o.sill > 0) piece(t0, t1, 0, o.sill);
       if (o.head < Ht) piece(t0, t1, o.head, Ht);
       if (o.kind === 'window' || o.glazed) piece(t0, t1, o.sill, o.head, glass);
+      if (o.arch) archIn(w, ux, uy, (t0 + t1) / 2, (t1 - t0) / 2, o, t, w.kind === 'exterior' ? extMat : wallMat);
       pos = t1;
     }
     piece(pos, L, 0, Ht);
@@ -529,6 +547,7 @@ async function build3d() {
     const tan = Math.tan(R.pitch * Math.PI / 180), o = R.overhang, edge = R.eave - o * tan;
     const roofMat = new THREE.MeshStandardMaterial({ color: 0x3d4044, roughness: 0.95, side: THREE.DoubleSide });
     const cladMat = new THREE.MeshStandardMaterial({ color: 0xeae7e1, roughness: 0.9, side: THREE.DoubleSide });
+    const soffitMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ee, roughness: 0.8, side: THREE.DoubleSide });
     const mesh = (tris, m) => { const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(tris.flat(), 3)); g.computeVertexNormals();
       const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; roof.add(x); };
@@ -551,7 +570,17 @@ async function build3d() {
         const um = (u0 + u1) / 2, run = um - u0, top = edge + run * tan;
         mesh([...quad([u0, edge, v0], [u0, edge, v1], [um, top, v1], [um, top, v0]),
               ...quad([u1, edge, v0], [u1, edge, v1], [um, top, v1], [um, top, v0])], roofMat);
-        if (ends.south === 'gable') mesh([[u0 + o, R.eave, v1 - o], [u1 - o, R.eave, v1 - o], [um, top, v1 - o]], cladMat);
+        // the gable is clad over the walls only; where it stands over an open terrace (openFrom) it is left open
+        const ga = u0 + o, gb = Math.min(u1 - o, part.openFrom ?? Infinity), g = (u) => R.eave + (top - R.eave) * (1 - Math.abs(u - um) / (um - ga));
+        if (ends.south === 'gable') mesh(gb >= um ? [[ga, R.eave, v1 - o], [um, R.eave, v1 - o], [um, top, v1 - o],
+                                                     ...quad([um, R.eave, v1 - o], [gb, R.eave, v1 - o], [gb, g(gb), v1 - o], [um, top, v1 - o])]
+                                                  : [[ga, R.eave, v1 - o], [gb, R.eave, v1 - o], [gb, g(gb), v1 - o], [ga, R.eave, v1 - o], [gb, g(gb), v1 - o], [ga, R.eave, v1 - o]], cladMat);
+        // a lined ceiling under the east slope (over the covered terrace), just under the roof and following it
+        if (part.soffit) { const [su, sv] = part.soffit.from, d = 0.12, z = u => edge + (u1 - u) * tan - d;
+          mesh(quad([su, z(su), sv], [u1, z(u1), sv], [u1, z(u1), v1], [su, z(su), v1]), soffitMat);
+          mesh([[su, R.eave, v1 - o], [su, z(su), v1 - o], [su, z(su), sv], [su, R.eave, v1 - o], [su, z(su), sv], [su, R.eave, sv],
+                // and closed at the back, above the main wing's garden wall, so its roof doesn't show through
+                [su, R.eave, sv], [su, z(su), sv], [u1 - (R.eave + d - edge) / tan, R.eave, sv]], cladMat); }
       }
     }
     for (const c of R.chimneys || []) { const m = new THREE.Mesh(new THREE.BoxGeometry(c.w, c.top - 1.2, c.d), mat(0xe4e0d8));

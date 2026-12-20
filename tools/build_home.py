@@ -270,7 +270,8 @@ def build():
         wall(g[k], g[(k + 1) % 4], 'garage', 0.25, 2.6, 'ha')
     wall([shift(1605), gy(-428)], [shift(1605), gy(-212)], 'interior', INT, 2.6, 'ha')
     wall([shift(1605), gy(-157)], [shift(1605), gy(-120)], 'interior', INT, 2.6, 'ha')
-    wall([shift(985), gy(-120)], [shift(985), 0], 'garden', 0.25, 1.9, 'ha')
+    # up to the eaves, with a coping under the roof edges of the garage and the house (photo)
+    wall([shift(985), gy(-120)], [shift(985), 0], 'garden', 0.25, EAVE, 'photo')
     for a, b in INNER_LATE:
         wall(P(*a), P(*b), 'interior', INT)
 
@@ -283,11 +284,15 @@ def build():
                          **extra, 'source': extra.get('source', 'drawing')})
     for n, (kind, (x0, y0, x1, y1), head, note) in enumerate([
             ('garage-door', (985, -350, 985, -200), 2.2, 'garage door, faces the driveway'),
-            ('door', (985, -88, 985, -32), 1.9, 'metal gate in the arched garden wall'),
+            ('door', (985, -106.1, 985, -51.9), 2.1, 'metal gate in the arched garden wall, the only way into the garden'),
             ('door', (1692, -120, 1746, -120), 2.05, 'office door from the yard'),
             ('door', (1605, -212, 1605, -157), 2.0, 'garage to office')], len(OPENINGS) + 1):
         openings.append({'id': f'o{n}', 'kind': kind, 'a': [shift(x0), gy(y0)], 'b': [shift(x1), gy(y1)],
                          'sill': 0, 'head': head, 'note': note, 'source': 'ha'})
+    # The brick wall between the house and the garage has a round-arched opening with a wrought-iron gate
+    # (photos/exterior/garden-gate.webp): about 0.9 m wide, 0.86 m of wall on the house side, crown about 2.1 m
+    gate = next(o for o in openings if o.get('note', '').startswith('metal gate'))
+    gate.update(arch=True, gate='wrought iron', source='photo')
     # Garage and office windows, placed and sized from photos (the wall lengths are still the HA estimate):
     # two on the wall facing the yard, one on the office's east end wall under the bike shelter
     for kind, (x0, y0, x1, y1), sill, head, room, note in [
@@ -371,6 +376,10 @@ def build():
          'points': [plot[1]] + [sketch(x, y) for x, y in k['east']]},
         {'id': 'hedge-north', 'name': 'Hedge', 'kind': 'hedge', 'h': 2.0, 'source': 'photo',
          'points': [[office_end, plot[0][1]], [plot[1][0], plot[0][1]]]},   # on the boundary
+        # the same hedge runs along the north side of the driveway, from the street to the garage
+        # (photos/exterior/front-driveway.webp, garage-door.webp); with it the plot is closed all round
+        {'id': 'hedge-driveway', 'name': 'Hedge', 'kind': 'hedge', 'h': 2.0, 'source': 'photo',
+         'points': [[west, plot[0][1]], [round(shift(985) - 0.125, 3), plot[0][1]]]},
     ]
     # the two round box shrubs either side of the glass front, and the summer dining table
     sy = round(2 * EXT + STUE_END + 0.8, 2)                 # just clear of the glass front
@@ -426,7 +435,10 @@ def build():
          'ends': {'west': 'gable', 'east': 'gable'}},
         {'id': 'living', 'ridge': 'v', 'box': [round(6.64 - o, 3), round((2 * EXT + D) / 2, 3),
                                              round(t0 + 2.0 + 0.15 + o, 3), round(2 * EXT + STUE_END + o, 3)],
-         'ends': {'south': 'gable'}},
+         'ends': {'south': 'gable'},
+         # over the covered terrace the gable is open, and the underside of the roof is lined with white
+         # panels that follow the slope, with a ceiling light (photos/exterior/covered-terrace.webp)
+         'openFrom': t0, 'soffit': {'from': [t0, back], 'material': 'white painted panels'}},
         {'id': 'garage', 'flat': True, 'box': [shift(985) - 0.2, gy(-428) - 0.2, shift(1833) + 0.2, gy(-120) + 0.2],
          'height': 2.6},
     ], 'posts': [[round(t0 + 2.0, 3), round(2 * EXT + STUE_END, 3)]] +
