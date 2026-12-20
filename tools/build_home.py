@@ -472,6 +472,15 @@ def build():
     e_new = round(shift(1833) + 0.125 + SHELTER + 1.0, 3)
     f = lambda u: max(0.0, min(1.0, (u - east) / (e_old - east)))
     plot = [plot[0]] + [[round(u + (e_new - e_old) * f(u), 2), v] for u, v in plot[1:]]
+    # The west side and the south-west corner follow the street's curve (aerial photo, 2026-12-20): the corner is a
+    # wide round curve, not square, and the west side bows a little out towards the street. Same extremes as the
+    # sketch (west line at the driveway's mouth, south line); radius and bow estimated from the aerial.
+    w_u, s_v, R, bow = plot[0][0], plot[-1][1], 4.8, 0.4
+    cu, cv = w_u + R, s_v - R
+    plot = [q for q in plot if not (q[0] < cu and q[1] > cv)]          # drop the square corner
+    plot += [[round(cu + R * math.cos(math.radians(a)), 2), round(cv + R * math.sin(math.radians(a)), 2)]
+             for a in range(90, 181, 10)]
+    plot += [[round(w_u - bow * math.sin(math.pi * v / cv), 2), round(v, 2)] for v in [cv * (1 - k / 6) for k in range(1, 7)]]
     site['plot'] = {'polygon': plot, 'source': 'sketch'}
     west = plot[0][0]
     for a in site['areas']:
@@ -509,7 +518,7 @@ def build():
         # thinner border of mixed shrubs (laurel, box, some bare deciduous ones) on a bark-mulch bed (photos/exterior/
         # garden-*.webp). Not clipped like the driveway hedge; with the fence and the garage it closes the garden all round.
         {'id': 'hedge-garden', 'name': 'Shrub border', 'kind': 'hedge', 'style': 'informal', 'h': 1.8, 'width': 0.9,
-         'source': 'photo', 'points': [plot[1 + len(k['east'])]] + plot[2 + len(k['east']):] + [[plot[-1][0], 0]]},
+         'source': 'photo', 'points': [plot[1 + len(k['east'])]] + plot[2 + len(k['east']):]},
     ]
     # 1 m strip of stones inside the east fence, from the garage's north line down to where the shrub border starts
     # (the shrubs fill that gap from there on); photos/exterior/yard-east.webp, garden-beds.webp
@@ -541,7 +550,7 @@ def build():
     # stone-strip-*.webp). On the lawn: an old apple tree near the fence, south of the beds, and a twisted weeping
     # tree in a mulch ring in front of the garage (garden-north.webp). Positions from photos.
     fv = lambda v: next(u for u, vv in reversed(plot[1:2 + len(k['east'])]) if vv <= v)   # fence u at about v
-    strip_plants = [{'id': f'box-strip-{n}', 'name': 'Box shrub', 'x': round(fv(v) - 0.5, 2), 'y': v, 'd': d, 'h': h,
+    strip_plants = [{'id': f'box-strip-{n}', 'name': 'Box shrub', 'x': round(fv(v) - max(0.5, d / 2 + 0.1), 2), 'y': v, 'd': d, 'h': h,
                      'source': 'photo'} for n, (v, d, h) in enumerate([(3.2, 1.1, 1.2), (5.9, 1.0, 1.1), (8.9, 1.5, 1.4)], 1)]
     lawn_trees = [{'id': 'tree-apple', 'name': 'Apple tree', 'kind': 'tree', 'x': round(fv(10.6) - 2.2, 2), 'y': 10.6,
                    'd': 4.0, 'h': 4.5, 'trunk': 0.3, 'source': 'photo'},
