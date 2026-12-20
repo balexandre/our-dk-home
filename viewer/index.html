@@ -501,6 +501,15 @@ async function build3d() {
       for (const sgn of [-1, 1]) { const g = new THREE.BoxGeometry(0.016, 0.31, d); g.rotateZ(-sgn * 0.39).translate(cx + sgn * 0.06, 0.475, 0); place(g, ironMat); }
     }
   };
+  // a closed sectional garage door: white, a groove every 0.36 m or so, set a little back in the wall
+  const ribTex = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = '#eceef0'; g.fillRect(0, 0, 8, 256); g.fillStyle = '#b9bdc2'; g.fillRect(0, 0, 8, 6); g.fillStyle = '#ffffff'; g.fillRect(0, 6, 8, 4);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const sectional = (w, ux, uy, t0, t1, head, t) => {
+    const tex = ribTex.clone(); tex.needsUpdate = true; tex.repeat.set(1, Math.round(head / 0.36));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(t1 - t0, head, 0.04), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.6 }));
+    const mid = (t0 + t1) / 2; m.position.set(w.a[0] + ux * mid, head / 2, w.a[1] + uy * mid); m.rotation.y = -Math.atan2(uy, ux);
+    m.castShadow = m.receiveShadow = true; walls.add(m); };
   // metal coping on top of a garden wall
   const copeMat = mat(0xc9ccd0);
   for (const w of H.walls) {
@@ -521,6 +530,7 @@ async function build3d() {
       if (o.sill > 0) piece(t0, t1, 0, o.sill);
       if (o.head < Ht) piece(t0, t1, o.head, Ht);
       if (o.kind === 'window' || o.glazed) piece(t0, t1, o.sill, o.head, glass);
+      if (o.kind === 'garage-door') sectional(w, ux, uy, t0, t1, o.head, t);
       if (o.arch) archIn(w, ux, uy, (t0 + t1) / 2, (t1 - t0) / 2, o, t, w.kind === 'exterior' ? extMat : wallMat);
       pos = t1;
     }

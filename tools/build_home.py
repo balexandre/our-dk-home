@@ -315,7 +315,11 @@ def build():
     # the yard there is about 0.27 m of wall between the gate and the garage (photos/exterior/garden-gate*.webp).
     GATE_V = (-0.24 - 1.01, -0.24)                 # gate jambs, taped
     GS = round(GATE_V[0] - 0.27, 3)                # garage south face (photo)
-    gy = lambda y: GS if y == -120 else round(y / S, 3)   # HA y -120 is the garage's south line
+    # Garage door (taped): 4.95 m wide, 2.15 m high, its south edge 0.47 m from the gate (1.72 m from the house wall);
+    # 0.30 m of wall north of it.
+    GD = (round(GATE_V[0] - 0.47 - 4.95, 3), round(GATE_V[0] - 0.47, 3))
+    GN = round(GD[0] - 0.30, 3)                    # garage north face
+    gy = lambda y: GS if y == -120 else GN if y == -428 else round(y / S, 3)   # HA -120 / -428: garage south / north
 
     rooms = [{'id': i, 'name': n, 'type': t, 'floor': f, 'polygon': p, 'source': 'plan'}
              for i, n, en, t, f, p in ROOMS]
@@ -366,10 +370,9 @@ def build():
     gate = next(o for o in openings if o.get('note', '').startswith('metal gate'))
     gate.update(a=[shift(985), GATE_V[0]], b=[shift(985), GATE_V[1]], head=round(2.15 - 0.24, 2), arch=True,
                 gate='wrought iron, scrolls and hearts', source='tape')
-    # the garage door's south edge is 0.47 m from the gate (taped); its width is still the HA plan's 2.49 m
     gd = next(o for o in openings if o['kind'] == 'garage-door')
-    gd.update(a=[shift(985), round(GATE_V[0] - 0.47 - 2.487, 3)], b=[shift(985), round(GATE_V[0] - 0.47, 3)],
-              note='garage door, faces the driveway; south edge taped from the gate, width from the HA plan')
+    gd.update(a=[shift(985), GD[0]], b=[shift(985), GD[1]], head=2.15, source='tape',
+              note='garage door, white sectional, faces the driveway')
     # Garage and office windows, placed and sized from photos (the wall lengths are still the HA estimate):
     # two on the wall facing the yard, one on the office's east end wall under the bike shelter
     for kind, (x0, y0, x1, y1), sill, head, room, note in [
@@ -431,7 +434,9 @@ def build():
     west = plot[0][0]
     for a in site['areas']:
         if a['id'] == 'driveway':
-            a['polygon'] = [[west, gy(-428)], [16.2, gy(-428)], [16.2, 0], [west, 0]]
+            # the paving starts at the garage door's north edge; north of that a kerbed strip and the hedge (photo)
+            a['polygon'] = [[west, GD[0]], [16.2, GD[0]], [16.2, 0], [west, 0]]
+            a['source'] = 'tape'
     office_end = shift(1833) + 0.125
     site['areas'] += [
         {'id': 'bike-shelter', 'name': 'Bike shelter', 'kind': 'paving', 'source': 'photo',
