@@ -303,8 +303,10 @@ APPEARANCE = {
                       'posts are pale pressure-treated pine', 'color': '#7a6a58', 'bikeShelter': '#c9b58a',
               'photos': ['covered-terrace.webp', 'bike-shelter.webp']},
     'windows': {'applies': "openings of kind 'window' and glazed doors",
-                'look': 'dark grey frames on the entrance side; the double glass door to the covered terrace has white '
-                        'frames', 'frame': '#3b4048', 'terraceDoorFrame': '#e9e9e6', 'glass': '#10151c'},
+                'look': 'dark grey-green (anthracite) frames on every window and door of the house, all round, the '
+                        'double glass door to the covered terrace included (photo of the terrace door, not in the repo); '
+                        "the office's yard door is the one white frame, round frosted glass",
+                'frame': '#323c3a', 'officeDoorFrame': '#e9e9e6', 'glass': '#10151c'},
     'garageDoor': {'applies': "openings of kind 'garage-door'",
                    'look': 'white sectional door with horizontal ribs, some green weathering at the bottom',
                    'color': '#e6e8ea', 'photos': ['garage-door.webp']},
