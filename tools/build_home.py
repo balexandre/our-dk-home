@@ -363,7 +363,10 @@ def build():
     # Garage + office along the yard (taped 2026-12-20), from the arch wall's yard face eastwards on the outside:
     # 1.55 wall, 1.20 window, 1.80 wall, 1.20 window, 1.80 wall, 0.96 office door, 1.30 wall = 9.81 m (the HA plan
     # had about 14.1 m). The office is 3.00 m wide inside. Wall lines are centre lines, walls 0.25 m (garage) / INT.
-    A0 = round(east + 0.125, 3)                                # yard face of the arch wall, start of the tape
+    # The arch wall carries the house's east wall on past its corner, flush with it (photos/exterior/east-gable.webp):
+    # its yard face is the house's east face, so it stands 0.125 m inside that line, not centred on it.
+    GW = round(east - 0.125, 3)                                # centre line of the arch wall
+    A0 = east                                                  # yard face of the arch wall, start of the tape
     UE = round(A0 + 9.81 - 0.125, 3)                           # centre of the office's east end wall
     UI = round(UE - 0.125 - 3.00 - INT / 2, 3)                 # centre of the garage | office wall
     shift = lambda x: UE if x == 1833 else UI if x == 1605 else round(east + (x - 985) / S, 3)   # HA garage x -> u
@@ -406,7 +409,7 @@ def build():
     wall([shift(1605), gy(-428)], [shift(1605), ODOOR[1]], 'interior', INT, 2.6, 'tape')
     wall([shift(1605), ODOOR[1]], [shift(1605), gy(-120)], 'interior', INT, 2.6, 'tape')
     # 2.15 m to the top of its metal coping (taped), a little below the garage's roof edge
-    wall([shift(985), gy(-120)], [shift(985), 0], 'garden', 0.25, 2.15, 'tape')
+    wall([GW, gy(-120)], [GW, 0], 'garden', 0.25, 2.15, 'tape')
     for a, b in INNER_LATE:
         wall(P(*a), P(*b), 'interior', INT)
 
@@ -428,7 +431,7 @@ def build():
     # (photos/exterior/garden-gate*.webp), taped: 1.01 m wide, 0.24 m from the house wall, 0.47 m from the garage
     # door, crown 0.24 m under the 2.15 m wall top. The arch is a half circle over the full width.
     gate = next(o for o in openings if o.get('note', '').startswith('metal gate'))
-    gate.update(a=[shift(985), GATE_V[0]], b=[shift(985), GATE_V[1]], head=round(2.15 - 0.24, 2), arch=True,
+    gate.update(a=[GW, GATE_V[0]], b=[GW, GATE_V[1]], head=round(2.15 - 0.24, 2), arch=True,
                 gate='wrought iron, scrolls and hearts', source='tape')
     gd = next(o for o in openings if o['kind'] == 'garage-door')
     gd.update(a=[shift(985), GD[0]], b=[shift(985), GD[1]], head=2.15, source='tape',
