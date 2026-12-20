@@ -13,7 +13,7 @@
     --paper: #f5f1ea; --panel: #fbf9f5; --ink: #2a2723; --ink-2: #6b645b; --line: #ddd5c9;
     --accent: #b4532a; --est: #d08a1e; --glass: #5b8db8; --door: #b4532a;
     --wood: #e8dcc7; --tiles: #dfe3e4; --stone: #e7e2da; --concrete: #dcd9d4;
-    --lawn: #dfe8d5; --paving: #e3dfd8; --deck: #e6d6bd; --gravel: #cdc9c0;
+    --lawn: #dfe8d5; --paving: #e3dfd8; --deck: #e6d6bd; --gravel: #9d9a94;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink);
@@ -469,11 +469,12 @@ async function build3d() {
   for (const pl of H.site?.plants || []) {
     if (pl.ring) { const r = new THREE.Mesh(new THREE.CylinderGeometry(pl.ring / 2, pl.ring / 2, 0.04, 24), mat(0x6b4f3a));
       r.position.set(pl.x, 0.02, pl.y); r.receiveShadow = true; site.add(r); }
-    if (pl.kind === 'tree') {   // a thin trunk with a small crown on top
-      const t = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, pl.h - pl.d / 2, 8), mat(0x6f5a45));
-      t.position.set(pl.x, (pl.h - pl.d / 2) / 2, pl.y); t.castShadow = true; site.add(t);
+    if (pl.kind === 'tree') {   // a trunk with the crown on top: no taller than 60 % of the tree, no rounder than a ball
+      const ch = Math.min(pl.d * 1.2, pl.h * 0.6), tk = (pl.trunk || 0.08) / 2;
+      const t = new THREE.Mesh(new THREE.CylinderGeometry(tk * 0.6, tk, pl.h - ch / 2, 8), mat(0x6f5a45));
+      t.position.set(pl.x, (pl.h - ch / 2) / 2, pl.y); t.castShadow = true; site.add(t);
       const c = new THREE.Mesh(new THREE.SphereGeometry(pl.d / 2, 16, 12), mat(0x6f8a4f));
-      c.scale.y = 1.2; c.position.set(pl.x, pl.h - pl.d * 0.6, pl.y); c.castShadow = true; site.add(c); continue; }
+      c.scale.y = ch / pl.d; c.position.set(pl.x, pl.h - ch / 2, pl.y); c.castShadow = true; site.add(c); continue; }
     const m = new THREE.Mesh(new THREE.SphereGeometry(pl.d / 2, 24, 16), mat(0x4f6b3a));
     m.scale.y = pl.h / pl.d; m.position.set(pl.x, pl.h / 2, pl.y); m.castShadow = true; site.add(m);
   }

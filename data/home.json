@@ -2489,12 +2489,12 @@
    },
    {
     "id": "box-black",
-    "name": "Plant box",
+    "name": "Pallet-collar bed",
     "material": "black plastic",
-    "x": 27.78,
-    "y": 6.8,
-    "w": 0.5,
-    "d": 1.0,
+    "x": 27.58,
+    "y": 7.3,
+    "w": 1.2,
+    "d": 0.8,
     "h": 0.4,
     "source": "photo"
    },
@@ -2502,15 +2502,65 @@
     "id": "planter-yard",
     "name": "Stone planter",
     "material": "stone",
-    "x": 20.8,
+    "x": 22.9,
     "y": -1.09,
-    "w": 1.6,
+    "w": 1.8,
     "d": 0.6,
     "h": 0.45,
     "source": "photo"
    }
   ],
   "plants": [
+   {
+    "id": "box-strip-1",
+    "name": "Box shrub",
+    "x": 29.68,
+    "y": 3.2,
+    "d": 1.1,
+    "h": 1.2,
+    "source": "photo"
+   },
+   {
+    "id": "box-strip-2",
+    "name": "Box shrub",
+    "x": 29.68,
+    "y": 5.9,
+    "d": 1.0,
+    "h": 1.1,
+    "source": "photo"
+   },
+   {
+    "id": "box-strip-3",
+    "name": "Box shrub",
+    "x": 29.32,
+    "y": 8.9,
+    "d": 1.5,
+    "h": 1.4,
+    "source": "photo"
+   },
+   {
+    "id": "tree-apple",
+    "name": "Apple tree",
+    "kind": "tree",
+    "x": 27.41,
+    "y": 10.6,
+    "d": 4.0,
+    "h": 4.5,
+    "trunk": 0.3,
+    "source": "photo"
+   },
+   {
+    "id": "tree-twisted",
+    "name": "Twisted weeping tree",
+    "kind": "tree",
+    "x": 21.6,
+    "y": 2.7,
+    "d": 3.0,
+    "h": 3.0,
+    "ring": 1.6,
+    "trunk": 0.15,
+    "source": "photo"
+   },
    {
     "id": "shrub-w",
     "name": "Box shrub",
@@ -2839,15 +2889,19 @@
   },
   "gravel": {
    "applies": "site.areas of kind 'gravel' (the 1 m strip inside the east fence)",
-   "look": "grey stones / gravel, a few weeds",
-   "color": "#a9a59c",
+   "look": "dark grey slate chips with fallen leaves, edged towards the lawn by a row of grey kerb blocks; round box shrubs and a few pots on stands in it",
+   "color": "#4a4b4e",
+   "kerb": "#a9a69f",
    "photos": [
-    "yard-east.webp"
+    "yard-east.webp",
+    "stone-strip-north.webp",
+    "stone-strip-south.webp",
+    "stone-strip-corner.webp"
    ]
   },
   "planters": {
    "applies": "site.planters",
-   "look": "raised beds of pressure-treated pine boards (material 'wood'); 'cloche' covers are white fleece over low hoops; 'hoops' are tall white PVC arches; one black plastic box; a low planter of split-face concrete blocks against the garage",
+   "look": "raised beds of pressure-treated pine boards (material 'wood'); 'cloche' covers are white fleece over low hoops; 'hoops' are tall white PVC arches; a black plastic pallet-collar bed; a low planter of split-face concrete blocks against the garage",
    "wood": "#a5774a",
    "stone": "#d6d2c8",
    "cover": "#e9ecef",

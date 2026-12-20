@@ -292,10 +292,12 @@ APPEARANCE = {
     'paving': {'applies': "site.areas of kind 'paving' and 'deck' (the covered terrace is paved too, one step up)",
                'look': 'grey concrete pavers, some moss in the joints', 'color': '#8d8b86'},
     'gravel': {'applies': "site.areas of kind 'gravel' (the 1 m strip inside the east fence)",
-               'look': 'grey stones / gravel, a few weeds', 'color': '#a9a59c', 'photos': ['yard-east.webp']},
+               'look': 'dark grey slate chips with fallen leaves, edged towards the lawn by a row of grey kerb blocks; '
+                       'round box shrubs and a few pots on stands in it', 'color': '#4a4b4e', 'kerb': '#a9a69f',
+               'photos': ['yard-east.webp', 'stone-strip-north.webp', 'stone-strip-south.webp', 'stone-strip-corner.webp']},
     'planters': {'applies': 'site.planters',
                  'look': "raised beds of pressure-treated pine boards (material 'wood'); 'cloche' covers are white fleece "
-                         "over low hoops; 'hoops' are tall white PVC arches; one black plastic box; a low planter of "
+                         "over low hoops; 'hoops' are tall white PVC arches; a black plastic pallet-collar bed; a low planter of "
                          "split-face concrete blocks against the garage", 'wood': '#a5774a', 'stone': '#d6d2c8',
                  'cover': '#e9ecef', 'photos': ['garden-beds.webp', 'yard-east.webp']},
     'lawn': {'applies': 'the rest of the plot', 'color': '#5f7a45'},
@@ -528,16 +530,26 @@ def build():
           for n in (1, 2, 3)],
         {'id': 'bed-long', 'name': 'Raised bed with hoops', 'material': 'wood', 'cover': 'hoops',
          'x': round(fe - 1.7, 2), 'y': 4.3, 'w': 1.0, 'd': 3.8, 'h': 0.35, 'coverH': 1.5},
-        {'id': 'box-black', 'name': 'Plant box', 'material': 'black plastic', 'x': round(fe - 1.4, 2), 'y': 6.8,
-         'w': 0.5, 'd': 1.0, 'h': 0.4},
-        {'id': 'planter-yard', 'name': 'Stone planter', 'material': 'stone', 'x': 20.8, 'y': round(gy(-120) + 0.125 + 0.3, 2),
-         'w': 1.6, 'd': 0.6, 'h': 0.45},
+        {'id': 'box-black', 'name': 'Pallet-collar bed', 'material': 'black plastic', 'x': round(fe - 1.6, 2), 'y': 7.3,
+         'w': 1.2, 'd': 0.8, 'h': 0.4},
+        {'id': 'planter-yard', 'name': 'Stone planter', 'material': 'stone', 'x': 22.9, 'y': round(gy(-120) + 0.125 + 0.3, 2),
+         'w': 1.8, 'd': 0.6, 'h': 0.45},
     ]
     for pl in site['planters']:
         pl['source'] = 'photo'
+    # In the stone strip: big round box shrubs by the beds and further down, pots on stands (photos/exterior/
+    # stone-strip-*.webp). On the lawn: an old apple tree near the fence, south of the beds, and a twisted weeping
+    # tree in a mulch ring in front of the garage (garden-north.webp). Positions from photos.
+    fv = lambda v: next(u for u, vv in reversed(plot[1:2 + len(k['east'])]) if vv <= v)   # fence u at about v
+    strip_plants = [{'id': f'box-strip-{n}', 'name': 'Box shrub', 'x': round(fv(v) - 0.5, 2), 'y': v, 'd': d, 'h': h,
+                     'source': 'photo'} for n, (v, d, h) in enumerate([(3.2, 1.1, 1.2), (5.9, 1.0, 1.1), (8.9, 1.5, 1.4)], 1)]
+    lawn_trees = [{'id': 'tree-apple', 'name': 'Apple tree', 'kind': 'tree', 'x': round(fv(10.6) - 2.2, 2), 'y': 10.6,
+                   'd': 4.0, 'h': 4.5, 'trunk': 0.3, 'source': 'photo'},
+                  {'id': 'tree-twisted', 'name': 'Twisted weeping tree', 'kind': 'tree', 'x': 21.6, 'y': 2.7, 'd': 3.0, 'h': 3.0,
+                   'ring': 1.6, 'trunk': 0.15, 'source': 'photo'}]
     # the two round box shrubs either side of the glass front, and the summer dining table
     sy = round(2 * EXT + STUE_END + 0.8, 2)                 # just clear of the glass front
-    site['plants'] = [{'id': 'shrub-w', 'name': 'Box shrub', 'x': 7.2, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'},
+    site['plants'] = strip_plants + lawn_trees + [{'id': 'shrub-w', 'name': 'Box shrub', 'x': 7.2, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'},
                       {'id': 'shrub-e', 'name': 'Box shrub', 'x': 12.1, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'}]
     # Five young trees in the south-west corner of the lawn, each in a ring of bark mulch. Positions marked
     # by hand on a screenshot of the plan; heights and rings from a photo. d is the crown.
