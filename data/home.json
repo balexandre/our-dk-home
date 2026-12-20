@@ -1349,9 +1349,10 @@
     -1.52
    ],
    "sill": 0,
-   "head": 2.05,
+   "head": 2.1,
    "note": "office door from the yard",
-   "source": "tape"
+   "source": "tape",
+   "glazed": true
   },
   {
    "id": "o29",
@@ -1365,7 +1366,7 @@
     -2.145
    ],
    "sill": 0,
-   "head": 2.0,
+   "head": 2.1,
    "note": "garage to office",
    "source": "tape"
   },

@@ -433,9 +433,12 @@ def build():
               note='garage door, white sectional, faces the driveway')
     for o in openings:
         if o.get('note') == 'office door from the yard':
-            o.update(a=[round(A0 + 7.55, 3), gy(-120)], b=[round(A0 + 8.51, 3), gy(-120)], source='tape')
+            # both office doors run up to just under the 2.15 m ceiling (photo from inside the office, not in the repo);
+            # the yard door is a white frame round one tall pane of frosted glass
+            o.update(a=[round(A0 + 7.55, 3), gy(-120)], b=[round(A0 + 8.51, 3), gy(-120)], source='tape',
+                     head=2.10, glazed=True, note='office door from the yard')
         elif o.get('note') == 'garage to office':
-            o.update(a=[shift(1605), ODOOR[0]], b=[shift(1605), ODOOR[1]], source='tape')
+            o.update(a=[shift(1605), ODOOR[0]], b=[shift(1605), ODOOR[1]], source='tape', head=2.10)
     # Garage and office windows, placed and sized from photos (the wall lengths are still the HA estimate):
     # two on the wall facing the yard, one on the office's east end wall under the bike shelter
     for kind, (x0, y0, x1, y1), sill, head, room, note in [
