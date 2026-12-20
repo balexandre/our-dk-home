@@ -291,6 +291,13 @@ APPEARANCE = {
                         'color': '#8fb6dd', 'opacity': 0.45, 'photos': ['bike-shelter.webp']},
     'paving': {'applies': "site.areas of kind 'paving' and 'deck' (the covered terrace is paved too, one step up)",
                'look': 'grey concrete pavers, some moss in the joints', 'color': '#8d8b86'},
+    'gravel': {'applies': "site.areas of kind 'gravel' (the 1 m strip inside the east fence)",
+               'look': 'grey stones / gravel, a few weeds', 'color': '#a9a59c', 'photos': ['yard-east.webp']},
+    'planters': {'applies': 'site.planters',
+                 'look': "raised beds of pressure-treated pine boards (material 'wood'); 'cloche' covers are white fleece "
+                         "over low hoops; 'hoops' are tall white PVC arches; one black plastic box; a low planter of "
+                         "split-face concrete blocks against the garage", 'wood': '#a5774a', 'stone': '#d6d2c8',
+                 'cover': '#e9ecef', 'photos': ['garden-beds.webp', 'yard-east.webp']},
     'lawn': {'applies': 'the rest of the plot', 'color': '#5f7a45'},
     'interior': {'applies': "walls of kind 'interior' and the inside faces", 'look': 'white painted plaster',
                  'color': '#f1eee8', 'floors': {'wood': '#b48d62', 'tiles': '#c9cdcb', 'stone': '#a39f97',
@@ -456,11 +463,11 @@ def build():
     plot += [sketch(x, y) for x, y in k['east'] + k['south']]
     # The sketch was drawn round the HA plan's garage, which was 4.25 m too long, with the east line just past the
     # bike shelter. The shelter is 2.60 m from the office wall to the outside of its posts (taped), and the fence
-    # stands about 0.9 m further on, behind a water tank on a pallet (photos/exterior/bike-shelter-tape.webp).
+    # stands 1 m further on: a 1 m strip of stones runs inside the fence all the way down to the shrub border.
     # The south line bends in gradually: fully at the east end, not at all at the line of the house's east wall.
     SHELTER = 2.60
     e_old = plot[1][0]
-    e_new = round(shift(1833) + 0.125 + SHELTER + 0.9, 3)
+    e_new = round(shift(1833) + 0.125 + SHELTER + 1.0, 3)
     f = lambda u: max(0.0, min(1.0, (u - east) / (e_old - east)))
     plot = [plot[0]] + [[round(u + (e_new - e_old) * f(u), 2), v] for u, v in plot[1:]]
     site['plot'] = {'polygon': plot, 'source': 'sketch'}
@@ -471,7 +478,7 @@ def build():
             a['polygon'] = [[west, GD[0]], [16.2, GD[0]], [16.2, 0], [west, 0]]
             a['source'] = 'tape'
     office_end = shift(1833) + 0.125
-    yard_e = round(plot[1][0] - 0.88, 2)    # paving's east edge, just short of the fence (drawn by hand on the plan)
+    yard_e = round(plot[1][0] - 1.0, 2)     # paving's east edge: the 1 m stone strip runs between it and the fence
     site['areas'] += [
         {'id': 'bike-shelter', 'name': 'Bike shelter', 'kind': 'paving', 'source': 'photo',
          'polygon': [[office_end, gy(-428)], [yard_e, gy(-428)], [yard_e, gy(-120)], [office_end, gy(-120)]]},   # paving stops short of the fence
@@ -502,6 +509,32 @@ def build():
         {'id': 'hedge-garden', 'name': 'Shrub border', 'kind': 'hedge', 'style': 'informal', 'h': 1.8, 'width': 0.9,
          'source': 'photo', 'points': [plot[1 + len(k['east'])]] + plot[2 + len(k['east']):] + [[plot[-1][0], 0]]},
     ]
+    # 1 m strip of stones inside the east fence, from the garage's north line down to where the shrub border starts
+    # (the shrubs fill that gap from there on); photos/exterior/yard-east.webp, garden-beds.webp
+    fpts = [[plot[1][0], gy(-428)]] + plot[2:2 + len(k['east'])]
+    def inward(i):
+        a, b = fpts[max(i - 1, 0)], fpts[min(i + 1, len(fpts) - 1)]
+        dx, dy = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dy)
+        return [round(fpts[i][0] - dy / L * 1.0, 2), round(fpts[i][1] + dx / L * 1.0, 2)]   # left of the direction = inside
+    site['areas'].append({'id': 'stone-strip', 'name': 'Stones', 'kind': 'gravel', 'source': 'photo',
+                          'polygon': fpts + [inward(i) for i in reversed(range(len(fpts)))]})
+    # Raised plant boxes on the lawn east of the office, running along the fence (photos/exterior/garden-beds.webp,
+    # yard-east.webp), and a low stone planter against the garage's yard wall. Positions and sizes from photos.
+    fe = plot[1][0] - 1.0                                   # inner edge of the stone strip
+    site['planters'] = [
+        {'id': 'bed-low', 'name': 'Raised bed', 'material': 'wood', 'x': round(fe - 0.5, 2), 'y': 2.2, 'w': 0.8, 'd': 1.2, 'h': 0.3},
+        *[{'id': f'bed-cloche-{n}', 'name': 'Raised bed with cloche', 'material': 'wood', 'cover': 'cloche',
+           'x': round(fe - 0.5, 2), 'y': round(3.6 + 1.25 * (n - 1), 2), 'w': 0.8, 'd': 1.2, 'h': 0.3, 'coverH': 0.6}
+          for n in (1, 2, 3)],
+        {'id': 'bed-long', 'name': 'Raised bed with hoops', 'material': 'wood', 'cover': 'hoops',
+         'x': round(fe - 1.7, 2), 'y': 4.3, 'w': 1.0, 'd': 3.8, 'h': 0.35, 'coverH': 1.5},
+        {'id': 'box-black', 'name': 'Plant box', 'material': 'black plastic', 'x': round(fe - 1.4, 2), 'y': 6.8,
+         'w': 0.5, 'd': 1.0, 'h': 0.4},
+        {'id': 'planter-yard', 'name': 'Stone planter', 'material': 'stone', 'x': 20.8, 'y': round(gy(-120) + 0.125 + 0.3, 2),
+         'w': 1.6, 'd': 0.6, 'h': 0.45},
+    ]
+    for pl in site['planters']:
+        pl['source'] = 'photo'
     # the two round box shrubs either side of the glass front, and the summer dining table
     sy = round(2 * EXT + STUE_END + 0.8, 2)                 # just clear of the glass front
     site['plants'] = [{'id': 'shrub-w', 'name': 'Box shrub', 'x': 7.2, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'},
