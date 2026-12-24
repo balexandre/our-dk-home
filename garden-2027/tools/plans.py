@@ -129,7 +129,8 @@ for k in 'abc':
 _swap={'• Deck with a light pergola over half of it':['• Gravel lounge with a built-in L-shaped bench, as in C','• Light pergola over the bench corner and the table']}
 D['b-plus']=dict(D['b'],t='B+  Garden rooms, gravel lounge',sub='Plan B, with the bench lounge from C under the pergola',style='b',furn='bench',
   text=[u for t in D['b']['text'] for u in _swap.get(t,[t])],
-  soft=[l for l in D['b']['soft'] if not(isinstance(l,Poly) and l.p[0]==(10.6,20.2))]+[rect('planting',10.6,20.4,15.0,21.2)],
+  # the two tall borders reach the paths here: B leaves 20 cm of lawn between them, too narrow to mow
+  soft=[l for l in D['b']['soft'] if not(isinstance(l,Poly) and l.p[0] in((10.6,20.2),(7.0,15.9),(7.0,20.3)))]+[rect('planting',7.0,15.9,9.4,18.9),rect('planting',7.0,20.1,9.2,23.6),rect('planting',10.6,20.4,15.0,21.2)],
   hard=[h for h in D['b']['hard'] if h.k!='deck']+[rect('gravel',10.6,16.8,15.0,20.4,name='Lounge + pergola',size='4.4 x 3.6 m')],
   bench=(10.7,17.9,14.4,20.3),pergola=(10.75,16.95,13.35,20.25))
 D['c']['bench']=(11.5,17.4,15.2,20.5)      # outer corners of the L: west side and south side, .5 deep

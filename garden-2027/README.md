@@ -66,8 +66,14 @@ go.
 
 The favourite so far. Plan B, with the timber deck replaced by a lounge as in plan C: 4.4 x 3.6 m
 of gravel with a built-in L-shaped bench, under B's pergola of 2.6 x 3.3 m. The pergola stands
-3.4 m from the boundary. Mown lawn 272 m², new gravel 66 m², no deck; the other areas, and the
-sun times, are as in B.
+3.4 m from the boundary. The two tall borders reach the paths, where B leaves 20 cm of lawn.
+Mown lawn 270 m², flower planting 30 m², new gravel 66 m², no deck; the other areas, and the sun
+times, are as in B.
+
+**[Build plan and shopping list](https://balexandre.github.io/our-dk-home/garden-2027/build.html)**
+(`build.html`, also as [PDF](plans/build-plan-b-plus.pdf)): materials, amounts and order of work,
+without prices. The amounts come from `tools/amounts.py` and the lounge drawing from
+`tools/lounge.py`; the page itself is typed by hand.
 
 ![Plan B+](plans/plan-b-plus.png)
 
@@ -144,6 +150,8 @@ lawn by the fruit trees.
 Not checked yet:
 
 - garden fires: what is allowed, and the distances to buildings, trees and hedges
+- how far the fire must be: the usual advice is 10 m from buildings and 15 m from conifers, less
+  from buildings for a fire bowl under 80 cm; in B and B+ it is 8.2 m and 8.0 m
 - a deck more than 30 cm high must be 2.5 m from the boundary (the decks in A and C's
   gravel lounge are closer, so A's deck has to stay low)
 - the pergola: whether it counts as a building, and its distance to the boundary (3.4 m
