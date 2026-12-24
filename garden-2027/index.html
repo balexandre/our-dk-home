@@ -70,7 +70,7 @@
   .under a { margin-left: auto; }
 
   .scroll { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; min-width: 560px; font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   table { table-layout: fixed; }
   thead td { width: 34%; }
@@ -99,7 +99,7 @@
 </head>
 <body>
 <nav aria-label="Pages"><div class="wrap">
-  <a href="#a">Plan A</a><a href="#b">Plan B</a><a href="#c">Plan C</a><a href="#c-plus">Plan C+</a><a href="#compare">Compare</a><a href="#today">Today</a>
+  <a href="#b-plus">Plan B+</a><a href="#a">Plan A</a><a href="#b">Plan B</a><a href="#c">Plan C</a><a href="#compare">Compare</a><a href="#today">Today</a>
   <span class="out"><a href="../viewer/">2D plan and 3D</a><a href="../illustration/">Illustration</a></span>
 </div></nav>
 
@@ -122,23 +122,23 @@
   </div>
   <div class="key"><span class="sw" style="--c:var(--lawn)">Mown lawn</span><span class="sw" style="--c:var(--meadow)">Long grass and meadow</span><span class="sw" style="--c:var(--flower)">Flowers</span><span class="sw" style="--c:var(--shade)">Shade planting</span><span class="sw" style="--c:var(--gravel)">New gravel</span><span class="sw" style="--c:var(--deck)">Timber deck</span></div>
 
-  <section id="c-plus">
-    <h2>C+: Garden walk with a pergola</h2>
-    <p class="lead">Plan C with one thing from plan B: a light, open pergola over the corner of the lounge bench. The paths, flowers, fire circle and kitchen garden stay as in C.</p>
+  <section id="b-plus">
+    <h2>B+: Garden rooms with a gravel lounge</h2>
+    <p class="lead">Plan B, with one part of plan C: the timber deck becomes a gravel lounge with a built-in bench, under an open pergola. It keeps B’s fire circle, borders and open lawn.</p>
     <div class="picker" role="group" aria-label="View">
-      <button type="button" aria-pressed="true" data-src="illustrations/c-pergola-west.svg" data-note="Seen from the west lawn.">West lawn</button>
-      <button type="button" aria-pressed="false" data-src="illustrations/c-pergola-garden.svg" data-note="Seen from the garden. The conifers and shrubs in front of the lounge are drawn see-through.">Garden</button>
-      <button type="button" aria-pressed="false" data-src="illustrations/c-pergola-west.svg#svgView(viewBox(1000,650,780,511))" data-note="Close to the lounge and the fire circle, from the west lawn.">Lounge</button>
+      <button type="button" aria-pressed="true" data-src="illustrations/b-plus-west.svg" data-note="Seen from the west lawn.">West lawn</button>
+      <button type="button" aria-pressed="false" data-src="illustrations/b-plus-garden.svg" data-note="Seen from the garden. The conifers and shrubs in front of the lounge are drawn see-through.">Garden</button>
+      <button type="button" aria-pressed="false" data-src="illustrations/b-plus-west.svg#svgView(viewBox(1000,620,780,511))" data-note="Close to the lounge and the fire circle, from the west lawn.">Lounge</button>
     </div>
-    <a class="ill" href="illustrations/c-pergola-west.svg"><img src="illustrations/c-pergola-west.svg" alt="Illustration of plan C with a pergola over the lounge, gravel paths, flower borders and a fire circle"></a>
+    <a class="ill" href="illustrations/b-plus-west.svg"><img src="illustrations/b-plus-west.svg" alt="Illustration of plan B with a gravel lounge under a pergola, a fire circle, flower borders and an open lawn"></a>
     <p class="note" aria-live="polite">Seen from the west lawn.</p>
     <div class="detail" style="margin-top:32px">
-      <div data-plan="c-pergola" data-alt="Plan C with a pergola over the lounge bench"></div>
+      <div data-plan="b-plus" data-alt="Plan B with a gravel lounge and bench under a pergola"></div>
       <div>
-        <h3 style="margin-top:0">What is added to C</h3>
-        <ul><li>Pergola, 2.6 x 3.3 m, open slats on four posts</li><li>It covers the bench corner and the table; the rest of the lounge stays open to the sky</li><li>It stands 2.8 m from the boundary</li></ul>
-        <h3>What stays the same</h3>
-        <ul><li>All areas, paths and planting, as in the table below</li><li>The sun times of C; the pergola adds some shade at midday</li></ul>
+        <h3 style="margin-top:0">What changes from B</h3>
+        <ul><li>Gravel lounge, 4.4 x 3.6 m, instead of the timber deck</li><li>Built-in L-shaped bench instead of loose sofas</li><li>The pergola, 2.6 x 3.3 m, covers the bench corner and the table</li><li>The pergola stands 3.4 m from the boundary</li></ul>
+        <h3>What stays as in B</h3>
+        <ul><li>Fire circle with two curved benches, 4.4 m across</li><li>Tall border between the lounge and the fire</li><li>Long grass with bulbs round the fruit trees</li><li>Vegetable beds and compost bin, in line on gravel</li></ul>
         <h3>About the illustration</h3>
         <p>Positions and sizes come from the plan. Plant heights, flower colours and furniture are only an idea, because the plant list is not made yet.</p>
       </div>
@@ -187,21 +187,21 @@
 
   <section id="compare">
     <h2>Side by side</h2>
-    <p>All three turn the dark strip beside the west gable into a shade garden with stepping stones, and keep the same growing space for vegetables: 7.6 m².</p>
+    <p>All plans turn the dark strip beside the west gable into a shade garden with stepping stones, and keep the same growing space for vegetables: 7.6 m².</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table>
-      <thead><tr><td></td><th scope="col">Today</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+      <thead><tr><td></td><th scope="col">Today</th><th scope="col">A</th><th scope="col">B</th><th scope="col">B+</th><th scope="col">C</th></tr></thead>
       <tbody>
-      <tr><th scope="row"><span class="sw" style="--c:var(--lawn)">Mown lawn</span></th><td>471 m²</td><td>405 m²</td><td>273 m²</td><td>121 m²</td></tr>
-      <tr><th scope="row"><span class="sw" style="--c:var(--meadow)">Long grass and meadow</span></th><td>none</td><td>none</td><td>80 m²</td><td>133 m²</td></tr>
-      <tr><th scope="row"><span class="sw" style="--c:var(--flower)">New flower planting</span></th><td></td><td>20 m²</td><td>28 m²</td><td>101 m²</td></tr>
-      <tr><th scope="row"><span class="sw" style="--c:var(--shade)">New shade planting</span></th><td></td><td>34 m²</td><td>34 m²</td><td>34 m²</td></tr>
-      <tr><th scope="row"><span class="sw" style="--c:var(--gravel)">New gravel</span></th><td></td><td>7 m²</td><td>50 m²</td><td>95 m²</td></tr>
-      <tr><th scope="row"><span class="sw" style="--c:var(--deck)">Timber deck</span></th><td></td><td>13 m²</td><td>15 m²</td><td>none</td></tr>
-      <tr><th scope="row">Share of 12:00 to 15:00 with shade in the lounge</th><td></td><td>about 85%</td><td>about 65%</td><td>about 85%</td></tr>
-      <tr><th scope="row">Evening sun in the lounge</th><td></td><td>16:00 to 21:30</td><td>15:30 to 21:15</td><td>16:00 to 21:30</td></tr>
-      <tr><th scope="row">Box shrubs removed</th><td></td><td>none</td><td>1</td><td>3</td></tr>
+      <tr><th scope="row"><span class="sw" style="--c:var(--lawn)">Mown lawn</span></th><td>471 m²</td><td>405 m²</td><td>273 m²</td><td>272 m²</td><td>121 m²</td></tr>
+      <tr><th scope="row"><span class="sw" style="--c:var(--meadow)">Long grass and meadow</span></th><td>none</td><td>none</td><td>80 m²</td><td>80 m²</td><td>133 m²</td></tr>
+      <tr><th scope="row"><span class="sw" style="--c:var(--flower)">New flower planting</span></th><td></td><td>20 m²</td><td>28 m²</td><td>28 m²</td><td>101 m²</td></tr>
+      <tr><th scope="row"><span class="sw" style="--c:var(--shade)">New shade planting</span></th><td></td><td>34 m²</td><td>34 m²</td><td>34 m²</td><td>34 m²</td></tr>
+      <tr><th scope="row"><span class="sw" style="--c:var(--gravel)">New gravel</span></th><td></td><td>7 m²</td><td>50 m²</td><td>66 m²</td><td>95 m²</td></tr>
+      <tr><th scope="row"><span class="sw" style="--c:var(--deck)">Timber deck</span></th><td></td><td>13 m²</td><td>15 m²</td><td>none</td><td>none</td></tr>
+      <tr><th scope="row">Share of 12:00 to 15:00 with shade in the lounge</th><td></td><td>about 85%</td><td>about 65%</td><td>about 65%</td><td>about 85%</td></tr>
+      <tr><th scope="row">Evening sun in the lounge</th><td></td><td>16:00 to 21:30</td><td>15:30 to 21:15</td><td>15:30 to 21:15</td><td>16:00 to 21:30</td></tr>
+      <tr><th scope="row">Box shrubs removed</th><td></td><td>none</td><td>1</td><td>1</td><td>3</td></tr>
       </tbody></table></div>
-    <p>The sun times are calculated for a clear 21 June. Treat them as a guide: the height of the conifers is a guess and the neighbours' houses are left out. The pergola in plan B is not counted, so its lounge will be shadier than this.</p>
+    <p>The sun times are calculated for a clear 21 June. Treat them as a guide: the height of the conifers is a guess and the neighbours' houses are left out. The pergola in B and B+ is not counted, so those lounges will be shadier than this.</p>
   </section>
 
   <section id="today">
@@ -229,7 +229,7 @@
   <section class="notes">
     <div><h2>Bees and birds</h2><p>In every plan:</p><ul><li>Bee hotel on a post, facing south</li><li>1 m² of bare sand for bees that nest in the ground</li><li>Bird bath in the open, seen from the house</li><li>Two nest boxes</li><li>The feeder stays in the old apple tree</li></ul></div>
     <div><h2>Check first</h2><p>To ask the municipality:</p><ul><li>What is allowed for garden fires, and how far from buildings, trees and hedges</li><li>How high a deck may be this close to the boundary</li><li>Whether the pergola counts as a building</li></ul></div>
-    <div><h2>Still to do</h2><ul><li>Measure the long bed, the conifers and the bark bed</li><li>Plant lists</li><li>Prices</li><li>Illustration of plan A</li></ul></div>
+    <div><h2>Still to do</h2><ul><li>Measure the long bed, the conifers and the bark bed</li><li>Plant lists</li><li>Prices</li><li>Illustrations of plans A and C</li></ul></div>
   </section>
 </main>
 

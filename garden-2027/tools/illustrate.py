@@ -2,7 +2,7 @@
 """Isometric illustrations of a plan, in the style of illustration/: the house and today's garden come from
 tools/draw_isometric.py, the design (beds, paths, sizes) from plans.py.
 
-  python3 garden-2027/tools/illustrate.py                       # plan C with the pergola, garden and west lawn
+  python3 garden-2027/tools/illustrate.py                       # plan B+, garden and west lawn
   python3 garden-2027/tools/illustrate.py --plan b --view west
 
 Heights, colours of flowers and furniture are the illustration's own. In the view from the garden the conifers and
@@ -14,7 +14,7 @@ sys.path[:0] = [str(HERE), str(ROOT / 'tools')]
 import plans as P
 import draw_isometric as I
 
-NAMES = {'b': 'Plan B: two garden rooms', 'c': 'Plan C: garden walk', 'c-pergola': 'Plan C+: garden walk with a pergola'}
+NAMES = {'b': 'Plan B: two garden rooms', 'c': 'Plan C: garden walk', 'b-plus': 'Plan B+: garden rooms with a gravel lounge'}
 PERGOLA = {'b': (10.65, 16.85, 13.25, 20.15)}
 WOOD, DARKWOOD, CUSHION = '#b98d5e', '#5a4636', '#e9e4d8'
 FLOWERS = ['#9a7fc4', '#c9628a', '#e6b93f', '#f4f1ea', '#b04f78', '#8a78c8']
@@ -166,13 +166,13 @@ class Plan:
             B('seat', 11.0, 19.1, 13.6, 19.9, z, z + .4, CUSHION); B('back', 11.0, 19.9, 13.6, 20.05, z, z + .75, DARKWOOD)
             B('seat', 11.0, 17.3, 11.8, 19.05, z, z + .4, CUSHION); B('back', 10.85, 17.3, 11.0, 19.9, z, z + .75, DARKWOOD)
             B('table', 12.2, 17.8, 13.3, 18.5, z, z + .35, WOOD)
-        else:                                               # plan C: built-in L-shaped bench on gravel
-            for u0, v0, u1, v1 in ((11.5, 17.4, 12.0, 20.0), (11.5, 20.0, 15.2, 20.5)):
-                B('bench', u0, v0, u1, v1, 0, .4, WOOD)
-            B('cushion', 11.55, 17.5, 11.97, 19.95, .4, .5, CUSHION); B('cushion', 12.05, 20.03, 15.1, 20.42, .4, .5, CUSHION)
-            for u in (12.2, 13.1):
-                B('pillow', u, 20.26, u + .42, 20.42, .5, .84, '#8a78c8' if u < 13 else '#d8a03f')
-            B('table', 12.7, 18.4, 13.9, 19.2, 0, .4, WOOD)
+        else:                                               # built-in L-shaped bench on gravel
+            u0, v0, u1, v1 = d['bench']
+            B('bench', u0, v0, u0 + .5, v1 - .5, 0, .4, WOOD); B('bench', u0, v1 - .5, u1, v1, 0, .4, WOOD)
+            B('cushion', u0 + .05, v0 + .1, u0 + .47, v1 - .55, .4, .5, CUSHION); B('cushion', u0 + .55, v1 - .47, u1 - .1, v1 - .08, .4, .5, CUSHION)
+            for k, c in enumerate(('#8a78c8', '#d8a03f')):
+                B('pillow', u0 + .7 + .9 * k, v1 - .24, u0 + 1.12 + .9 * k, v1 - .08, .5, .84, c)
+            B('table', u0 + 1.2, v1 - 2.1, u0 + 2.4, v1 - 1.3, 0, .4, WOOD)
         if self.pergola:
             u0, v0, u1, v1 = self.pergola
             for u in (u0 + .06, u1 - .06):
@@ -240,7 +240,7 @@ def draw(job):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
-    ap.add_argument('--plan', nargs='+', default=['c-pergola'], choices=list(NAMES))
+    ap.add_argument('--plan', nargs='+', default=['b-plus'], choices=list(NAMES))
     ap.add_argument('--view', nargs='+', default=['garden', 'west'], choices=list(I.VIEWS))
     ap.add_argument('--out', default=str(HERE.parent / 'illustrations'))
     a = ap.parse_args()

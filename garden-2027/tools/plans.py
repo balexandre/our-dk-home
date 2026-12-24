@@ -125,9 +125,14 @@ EXTRA={'a':['• Clover and self-heal in the lawn by the fruit trees'],'b':[],'c
 for k in 'abc':
     t=D[k]['text']; i=t.index('Moves')
     t[i:i]=['Bees and birds','• Bee hotel on a post, facing south, and 1 m² of bare','  sand, both by the fruit trees']+EXTRA[k]+['• Bird bath in the open, seen from the house','• Two nest boxes; the feeder stays in the apple tree','']
-# plan C with plan B's pergola over the bench corner of its lounge
-_t=list(D['c']['text']); _t[1:1]=['• Light pergola over the bench corner, as in plan B']
-D['c-pergola']=dict(D['c'],t='C+  Garden walk with pergola',sub='Plan C, with the pergola from plan B over the bench',text=_t,style='c',pergola=(11.55,17.15,14.15,20.45))
+# plan B with a gravel lounge and built-in bench as in plan C, under the pergola, instead of the timber deck
+_swap={'• Deck with a light pergola over half of it':['• Gravel lounge with a built-in L-shaped bench, as in C','• Light pergola over the bench corner and the table']}
+D['b-plus']=dict(D['b'],t='B+  Garden rooms, gravel lounge',sub='Plan B, with the bench lounge from C under the pergola',style='b',furn='bench',
+  text=[u for t in D['b']['text'] for u in _swap.get(t,[t])],
+  soft=[l for l in D['b']['soft'] if not(isinstance(l,Poly) and l.p[0]==(10.6,20.2))]+[rect('planting',10.6,20.4,15.0,21.2)],
+  hard=[h for h in D['b']['hard'] if h.k!='deck']+[rect('gravel',10.6,16.8,15.0,20.4,name='Lounge + pergola',size='4.4 x 3.6 m')],
+  bench=(10.7,17.9,14.4,20.3),pergola=(10.75,16.95,13.35,20.25))
+D['c']['bench']=(11.5,17.4,15.2,20.5)      # outer corners of the L: west side and south side, .5 deep
 def classify(d,step=.1):
     layers=[l for l in d['soft'] if l.k=='meadow']+[BED]+[l for l in d['soft'] if l.k!='meadow']+[BED_WALL if d is D['today'] or d is D['a'] else Poly('x',[(0,0)]*3),STONE,SLATE_NW]+d['hard']+PAV+[Poly('house',HOUSE)]
     A={};G={}; n=0
@@ -207,7 +212,9 @@ def draw(key):
         bx(11.0,19.1,2.6,.8);bx(11.0,17.3,.8,1.75);bx(12.2,17.8,1.1,.7,'#c8a57a')
         for i in range(8): W(f'<line x1="{10.7+i*.36:.2f}" y1="16.8" x2="{10.7+i*.36:.2f}" y2="20.2" stroke="#5a4a38" stroke-width=".07" stroke-opacity=".75"/>')
         W('<rect x="10.65" y="16.85" width="2.6" height="3.3" fill="none" stroke="#5a4a38" stroke-width=".12"/>')
-    if d.get('furn')=='bench': W('<path d="M11.75 17.4V20.25H15.2" fill="none" stroke="#6b5136" stroke-width=".56"/><path d="M11.75 17.4V20.25H15.2" fill="none" stroke="#d2a878" stroke-width=".5"/>');bx(12.7,18.4,1.2,.8,'#c8a57a')
+    if d.get('furn')=='bench':
+        x0,y0,x1,y1=d['bench']; q=f'M{x0+.25:.2f} {y0}V{y1-.25:.2f}H{x1}'
+        W(f'<path d="{q}" fill="none" stroke="#6b5136" stroke-width=".56"/><path d="{q}" fill="none" stroke="#d2a878" stroke-width=".5"/>');bx(round(x0+1.2,2),round(y1-2.1,2),1.2,.8,'#c8a57a')
     if d.get('pergola'):
         x0,y0,x1,y1=d['pergola']
         for i in range(8): W(f'<line x1="{x0+.05+i*(x1-x0-.1)/7:.2f}" y1="{y0}" x2="{x0+.05+i*(x1-x0-.1)/7:.2f}" y2="{y1}" stroke="#5a4a38" stroke-width=".07" stroke-opacity=".75"/>')

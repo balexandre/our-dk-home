@@ -62,18 +62,20 @@ go.
 
 ![Plan C](plans/plan-c.png)
 
-### C+: Garden walk with a pergola
+### B+: Garden rooms with a gravel lounge
 
-Plan C with a light, open pergola of 2.6 x 3.3 m over the corner of the lounge bench, taken
-from plan B. It stands 2.8 m from the boundary. Everything else, and every area, is as in C.
+The favourite so far. Plan B, with the timber deck replaced by a lounge as in plan C: 4.4 x 3.6 m
+of gravel with a built-in L-shaped bench, under B's pergola of 2.6 x 3.3 m. The pergola stands
+3.4 m from the boundary. Mown lawn 272 m², new gravel 66 m², no deck; the other areas, and the
+sun times, are as in B.
 
-![Plan C+](plans/plan-c-pergola.png)
+![Plan B+](plans/plan-b-plus.png)
 
 From the west lawn, and from the garden with the trees in front of the lounge see-through:
 
-![Plan C+ from the west lawn](illustrations/c-pergola-west.svg)
+![Plan B+ from the west lawn](illustrations/b-plus-west.svg)
 
-![Plan C+ from the garden](illustrations/c-pergola-garden.svg)
+![Plan B+ from the garden](illustrations/b-plus-garden.svg)
 
 Plan B is illustrated too: [west lawn](illustrations/b-west.svg), [garden](illustrations/b-garden.svg).
 Positions and sizes come from the plans; plant heights, flower colours and furniture are only an idea.
@@ -144,8 +146,8 @@ Not checked yet:
 - garden fires: what is allowed, and the distances to buildings, trees and hedges
 - a deck more than 30 cm high must be 2.5 m from the boundary (the decks in A and C's
   gravel lounge are closer, so A's deck has to stay low)
-- the pergola: whether it counts as a building, and its distance to the boundary (2.58 m
-  in plan B, 2.8 m in C+)
+- the pergola: whether it counts as a building, and its distance to the boundary (3.4 m
+  in plan B+; the deck in B is 2.58 m away)
 
 ## Open points
 
@@ -155,7 +157,7 @@ Not checked yet:
 - [ ] Rootstock of the cherries (decides how big they get)
 - [ ] Plant lists
 - [ ] Prices
-- [ ] Illustration of plan A
+- [ ] Illustrations of plans A and C
 - [ ] A booklet that puts it all together
 
 ## Drawing them again
@@ -164,13 +166,13 @@ Not checked yet:
 python3 tools/build_home.py --force     # only if the garden data changed
 python3 garden-2027/tools/plans.py      # the five SVGs, with areas and checks
 node garden-2027/tools/shot.js          # PNGs and the A3 PDF
-python3 garden-2027/tools/illustrate.py --plan c-pergola b   # isometric, garden and west lawn
+python3 garden-2027/tools/illustrate.py --plan b-plus b   # isometric, garden and west lawn
 ```
 
 - `plans.py` reads what stands in the garden today from `data/home.json`. The designs
   themselves are in the script (`D`). It prints the areas and must end each plan with
   `PROBLEMS: none`: it checks the distances from the fire and the deck, trees in the way and
-  beds that overlap. Add a name (`today`, `a`, `b`, `c`, `c-pergola`) to draw one.
+  beds that overlap. Add a name (`today`, `a`, `b`, `b-plus`, `c`) to draw one.
 - `sun.py` and `west.py` print the hours of sun. `GARDEN_LAT` and `GARDEN_LON` set an
   exact place; the default is only the region.
 - `shot.js` runs from WSL and drives headless Microsoft Edge on Windows. It needs
