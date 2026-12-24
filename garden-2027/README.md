@@ -62,6 +62,22 @@ go.
 
 ![Plan C](plans/plan-c.png)
 
+### C+: Garden walk with a pergola
+
+Plan C with a light, open pergola of 2.6 x 3.3 m over the corner of the lounge bench, taken
+from plan B. It stands 2.8 m from the boundary. Everything else, and every area, is as in C.
+
+![Plan C+](plans/plan-c-pergola.png)
+
+From the west lawn, and from the garden with the trees in front of the lounge see-through:
+
+![Plan C+ from the west lawn](illustrations/c-pergola-west.svg)
+
+![Plan C+ from the garden](illustrations/c-pergola-garden.svg)
+
+Plan B is illustrated too: [west lawn](illustrations/b-west.svg), [garden](illustrations/b-garden.svg).
+Positions and sizes come from the plans; plant heights, flower colours and furniture are only an idea.
+
 ## What is there today
 
 | Plant | Where | Id in `home.json` |
@@ -129,7 +145,7 @@ Not checked yet:
 - a deck more than 30 cm high must be 2.5 m from the boundary (the decks in A and C's
   gravel lounge are closer, so A's deck has to stay low)
 - the pergola: whether it counts as a building, and its distance to the boundary (2.58 m
-  in plan B)
+  in plan B, 2.8 m in C+)
 
 ## Open points
 
@@ -139,21 +155,22 @@ Not checked yet:
 - [ ] Rootstock of the cherries (decides how big they get)
 - [ ] Plant lists
 - [ ] Prices
-- [ ] Illustrations of the three plans
+- [ ] Illustration of plan A
 - [ ] A booklet that puts it all together
 
 ## Drawing them again
 
 ```bash
 python3 tools/build_home.py --force     # only if the garden data changed
-python3 garden-2027/tools/plans.py      # the four SVGs, with areas and checks
+python3 garden-2027/tools/plans.py      # the five SVGs, with areas and checks
 node garden-2027/tools/shot.js          # PNGs and the A3 PDF
+python3 garden-2027/tools/illustrate.py --plan c-pergola b   # isometric, garden and west lawn
 ```
 
 - `plans.py` reads what stands in the garden today from `data/home.json`. The designs
   themselves are in the script (`D`). It prints the areas and must end each plan with
   `PROBLEMS: none`: it checks the distances from the fire and the deck, trees in the way and
-  beds that overlap. Add a name (`today`, `a`, `b`, `c`) to draw one.
+  beds that overlap. Add a name (`today`, `a`, `b`, `c`, `c-pergola`) to draw one.
 - `sun.py` and `west.py` print the hours of sun. `GARDEN_LAT` and `GARDEN_LON` set an
   exact place; the default is only the region.
 - `shot.js` runs from WSL and drives headless Microsoft Edge on Windows. It needs

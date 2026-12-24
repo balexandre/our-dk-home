@@ -7,7 +7,7 @@ const e=spawn('/mnt/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
 let b;for(let i=0;i<40&&!b;i++){await new Promise(r=>setTimeout(r,500));b=await chromium.connectOverCDP('http://127.0.0.1:9341').catch(()=>null)}
 if(!b)throw 'no edge';
 const pg=await b.contexts()[0].newPage();await pg.setViewportSize({width:1700,height:4600});
-const ks=['today','a','b','c'],sv=ks.map(k=>fs.readFileSync(`${P}/plan-${k}.svg`,'utf8').replace(/id="(pv|dk|gv|sl|pl)"/g,`id="${k}$1"`).replace(/url\(#(pv|dk|gv|sl|pl)\)/g,`url(#${k}$1)`));
+const ks=['today','a','b','c','c-pergola'],sv=ks.map(k=>fs.readFileSync(`${P}/plan-${k}.svg`,'utf8').replace(/id="(pv|dk|gv|sl|pl)"/g,`id="${k}$1"`).replace(/url\(#(pv|dk|gv|sl|pl)\)/g,`url(#${k}$1)`));
 await pg.setContent('<title>Garden plans 2027</title><style>@page{size:420mm 297mm;margin:0}body{margin:0}svg{display:block;break-after:page}svg:last-child{break-after:auto}</style>'+sv.join(''));
 const cdp=await pg.context().newCDPSession(pg);
 const r=await cdp.send('Page.printToPDF',{preferCSSPageSize:true,printBackground:true});fs.writeFileSync(P+'/garden-plans-A3.pdf',Buffer.from(r.data,'base64'));

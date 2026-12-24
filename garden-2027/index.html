@@ -59,8 +59,14 @@
   .under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
   .scale { width: 12.987%; min-width: 34px; border-bottom: 3px solid var(--ink); text-align: center; line-height: 1.5; }
   .north svg { height: 24px; vertical-align: middle; }
-  .under button { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid #b9ae9f; border-radius: 18px; padding: 7px 15px; cursor: pointer; }
-  .under button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
+  .ill { display: block; }
+  .ill img { display: block; width: 100%; aspect-ratio: 1910 / 1251; object-fit: contain; background: #eff5f8; border-radius: 6px; }
+  .note { font-size: 14px; color: var(--ink-2); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 32px; }
+  .pair figure img { aspect-ratio: 1910 / 1251; object-fit: contain; background: #eff5f8; }
+  .under button, .picker button { font: inherit; color: var(--ink); background: var(--sheet); border: 1px solid #b9ae9f; border-radius: 18px; padding: 7px 15px; cursor: pointer; }
+  .picker button[aria-pressed="true"], .under button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .under a { margin-left: auto; }
 
   .scroll { overflow-x: auto; }
@@ -85,7 +91,7 @@
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
-    .cards { grid-template-columns: 1fr; }
+    .cards, .pair { grid-template-columns: 1fr; }
     nav .out { margin-left: 0; }
     section { padding: 36px 0; scroll-margin-top: 80px; }
   }
@@ -93,7 +99,7 @@
 </head>
 <body>
 <nav aria-label="Pages"><div class="wrap">
-  <a href="#a">Plan A</a><a href="#b">Plan B</a><a href="#c">Plan C</a><a href="#compare">Compare</a><a href="#today">Today</a>
+  <a href="#a">Plan A</a><a href="#b">Plan B</a><a href="#c">Plan C</a><a href="#c-plus">Plan C+</a><a href="#compare">Compare</a><a href="#today">Today</a>
   <span class="out"><a href="../viewer/">2D plan and 3D</a><a href="../illustration/">Illustration</a></span>
 </div></nav>
 
@@ -115,6 +121,29 @@
       <span class="mix" aria-hidden="true"><i style="--n:121;--c:var(--lawn)"></i><i style="--n:133;--c:var(--meadow)"></i><i style="--n:101;--c:var(--flower)"></i><i style="--n:34;--c:var(--shade)"></i><i style="--n:95;--c:var(--gravel)"></i></span></a>
   </div>
   <div class="key"><span class="sw" style="--c:var(--lawn)">Mown lawn</span><span class="sw" style="--c:var(--meadow)">Long grass and meadow</span><span class="sw" style="--c:var(--flower)">Flowers</span><span class="sw" style="--c:var(--shade)">Shade planting</span><span class="sw" style="--c:var(--gravel)">New gravel</span><span class="sw" style="--c:var(--deck)">Timber deck</span></div>
+
+  <section id="c-plus">
+    <h2>C+: Garden walk with a pergola</h2>
+    <p class="lead">Plan C with one thing from plan B: a light, open pergola over the corner of the lounge bench. The paths, flowers, fire circle and kitchen garden stay as in C.</p>
+    <div class="picker" role="group" aria-label="View">
+      <button type="button" aria-pressed="true" data-src="illustrations/c-pergola-west.svg" data-note="Seen from the west lawn.">West lawn</button>
+      <button type="button" aria-pressed="false" data-src="illustrations/c-pergola-garden.svg" data-note="Seen from the garden. The conifers and shrubs in front of the lounge are drawn see-through.">Garden</button>
+      <button type="button" aria-pressed="false" data-src="illustrations/c-pergola-west.svg#svgView(viewBox(1000,650,780,511))" data-note="Close to the lounge and the fire circle, from the west lawn.">Lounge</button>
+    </div>
+    <a class="ill" href="illustrations/c-pergola-west.svg"><img src="illustrations/c-pergola-west.svg" alt="Illustration of plan C with a pergola over the lounge, gravel paths, flower borders and a fire circle"></a>
+    <p class="note" aria-live="polite">Seen from the west lawn.</p>
+    <div class="detail" style="margin-top:32px">
+      <div data-plan="c-pergola" data-alt="Plan C with a pergola over the lounge bench"></div>
+      <div>
+        <h3 style="margin-top:0">What is added to C</h3>
+        <ul><li>Pergola, 2.6 x 3.3 m, open slats on four posts</li><li>It covers the bench corner and the table; the rest of the lounge stays open to the sky</li><li>It stands 2.8 m from the boundary</li></ul>
+        <h3>What stays the same</h3>
+        <ul><li>All areas, paths and planting, as in the table below</li><li>The sun times of C; the pergola adds some shade at midday</li></ul>
+        <h3>About the illustration</h3>
+        <p>Positions and sizes come from the plan. Plant heights, flower colours and furniture are only an idea, because the plant list is not made yet.</p>
+      </div>
+    </div>
+  </section>
 
   <section id="a"><div class="detail">
     <div data-plan="a" data-alt="Plan A: a deck by the conifers and a small fire circle on the open lawn"></div>
@@ -138,6 +167,10 @@
       <h3>Moves</h3><ul><li>Vegetable beds and compost bin, in line on gravel</li></ul>
       <h3>Removed</h3><ul><li>One box shrub, by the old apple tree</li></ul>
     </div>
+  </div>
+  <div class="pair">
+    <figure><a href="illustrations/b-west.svg"><img loading="lazy" src="illustrations/b-west.svg" alt="Illustration of plan B from the west lawn"></a><figcaption>Plan B from the west lawn</figcaption></figure>
+    <figure><a href="illustrations/b-garden.svg"><img loading="lazy" src="illustrations/b-garden.svg" alt="Illustration of plan B from the garden"></a><figcaption>Plan B from the garden, with the conifers see-through</figcaption></figure>
   </div></section>
 
   <section id="c"><div class="detail">
@@ -196,11 +229,11 @@
   <section class="notes">
     <div><h2>Bees and birds</h2><p>In every plan:</p><ul><li>Bee hotel on a post, facing south</li><li>1 m² of bare sand for bees that nest in the ground</li><li>Bird bath in the open, seen from the house</li><li>Two nest boxes</li><li>The feeder stays in the old apple tree</li></ul></div>
     <div><h2>Check first</h2><p>To ask the municipality:</p><ul><li>What is allowed for garden fires, and how far from buildings, trees and hedges</li><li>How high a deck may be this close to the boundary</li><li>Whether the pergola counts as a building</li></ul></div>
-    <div><h2>Still to do</h2><ul><li>Measure the long bed, the conifers and the bark bed</li><li>Plant lists</li><li>Prices</li><li>Illustrations of the three plans</li></ul></div>
+    <div><h2>Still to do</h2><ul><li>Measure the long bed, the conifers and the bark bed</li><li>Plant lists</li><li>Prices</li><li>Illustration of plan A</li></ul></div>
   </section>
 </main>
 
-<footer><div class="wrap">Drawn 24 December 2026. <a href="plans/garden-plans-A3.pdf">Print all four sheets (A3 PDF, 11 MB)</a>, 1:125 at 100%. <a href="https://github.com/balexandre/our-dk-home/tree/master/garden-2027">More details, all photos and the scripts</a>.</div></footer>
+<footer><div class="wrap">Drawn 24 December 2026. <a href="plans/garden-plans-A3.pdf">Print all five sheets (A3 PDF, 14 MB)</a>, 1:125 at 100%. <a href="https://github.com/balexandre/our-dk-home/tree/master/garden-2027">More details, all photos and the scripts</a>.</div></footer>
 
 <script>
   // Each plan is cropped to its drawing, so the scale bar and north arrow of the sheet are drawn again below it.
@@ -219,6 +252,13 @@
       img.alt = on ? 'The garden today, for comparison' : box.dataset.alt;
     };
   }
+  const views = document.querySelectorAll('.picker button'), ill = document.querySelector('.ill');
+  for (const b of views) b.onclick = () => {
+    for (const o of views) o.setAttribute('aria-pressed', o === b);
+    ill.firstChild.src = b.dataset.src;
+    ill.href = b.dataset.src.split('#')[0];
+    document.querySelector('.note').textContent = b.dataset.note;
+  };
 </script>
 </body>
 </html>

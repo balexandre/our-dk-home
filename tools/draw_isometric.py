@@ -959,10 +959,14 @@ def shadow_of(it, cam):
     return hull(pts)
 
 
-def render(view, rng_seed=7, labels=False):
+def render(view, rng_seed=7, labels=False, ground=None, change=None):
+    """`ground(cv, cam, stage)` paints extra ground: 'under' right on the lawn, 'over' on top of the beds but
+    below the paving. `change(items, cam)` returns the standing items to draw. garden-2027 uses both."""
     cam = Cam(*VIEWS[view])
     rng = random.Random(rng_seed)
     items, ground_extra = build(rng)
+    if change:
+        items = change(items, cam)
     cv = Canvas()
 
     # the whole plot sits on the paper like a model: a soft shadow under it
@@ -1004,10 +1008,16 @@ def render(view, rng_seed=7, labels=False):
                 if band:
                     cv.poly([cam.p((u, v, 0)) for u, v in band], mix(C['lawn'], '#ffffff', 0.06), 1)
             s += w; k += 1
+    if ground:
+        ground(cv, cam, 'under')
     for poly, col in ground_extra:
         cv.poly([cam.p((u, v, 0)) for u, v in poly], col, 1)
     kinds = {'bark': 0, 'gravel': 0, 'paving': 1, 'deck': 2}
+    over = ground
     for a in sorted(SITE['areas'], key=lambda a: kinds.get(a['kind'], 1)):
+        if over and kinds.get(a['kind'], 1) > 0:
+            over(cv, cam, 'over')
+            over = None
         poly = [tuple(p) for p in a['polygon']]
         col = {'gravel': C['gravel'], 'bark': C['bark']}.get(a['kind'], C['paving'])
         if a['kind'] == 'deck':     # one step up
@@ -1068,7 +1078,7 @@ def bounds(cv):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def to_svg(cv, cam, north, view):
+def to_svg(cv, cam, north, view, name='Our home', note='isometric, drawn from data/home.json'):
     x0, y0, x1, y1 = bounds(cv)
     m, top = 70, 110
     W, Hh = x1 - x0 + 2 * m, y1 - y0 + m + top
@@ -1121,8 +1131,8 @@ def to_svg(cv, cam, north, view):
     out += body
     # title and compass
     title = TITLES[view]
-    out.append(f'<text x="{m}" y="58" font-size="34" fill="#2b2d31">Our home</text>')
-    out.append(f'<text x="{m}" y="86" font-size="17" fill="#6b6e72" font-style="italic">{title} · isometric, drawn from data/home.json</text>')
+    out.append(f'<text x="{m}" y="58" font-size="34" fill="#2b2d31">{name}</text>')
+    out.append(f'<text x="{m}" y="86" font-size="17" fill="#6b6e72" font-style="italic">{title} · {note}</text>')
     nu, nv = north
     a = cam.p((nu, nv, 0)); o = cam.p((0, 0, 0))
     dx, dy = a[0] - o[0], a[1] - o[1]

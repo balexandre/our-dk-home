@@ -125,6 +125,9 @@ EXTRA={'a':['• Clover and self-heal in the lawn by the fruit trees'],'b':[],'c
 for k in 'abc':
     t=D[k]['text']; i=t.index('Moves')
     t[i:i]=['Bees and birds','• Bee hotel on a post, facing south, and 1 m² of bare','  sand, both by the fruit trees']+EXTRA[k]+['• Bird bath in the open, seen from the house','• Two nest boxes; the feeder stays in the apple tree','']
+# plan C with plan B's pergola over the bench corner of its lounge
+_t=list(D['c']['text']); _t[1:1]=['• Light pergola over the bench corner, as in plan B']
+D['c-pergola']=dict(D['c'],t='C+  Garden walk with pergola',sub='Plan C, with the pergola from plan B over the bench',text=_t,style='c',pergola=(11.55,17.15,14.15,20.45))
 def classify(d,step=.1):
     layers=[l for l in d['soft'] if l.k=='meadow']+[BED]+[l for l in d['soft'] if l.k!='meadow']+[BED_WALL if d is D['today'] or d is D['a'] else Poly('x',[(0,0)]*3),STONE,SLATE_NW]+d['hard']+PAV+[Poly('house',HOUSE)]
     A={};G={}; n=0
@@ -150,7 +153,7 @@ def sunline(p):
     while r.get(b-.25): b-=.25
     return ['12:00 to 15:00: shade %d%% of the time'%(5*round(100*m.count(False)/len(m)/5)),f'Evening: sun from {t(b)} to {t(e)}']
 def draw(key):
-    d=D[key]; A,G=classify(d); rnd=random.Random(7); o=[]; W=o.append; new=key!='today'
+    d=D[key]; name=key; A,G=classify(d); rnd=random.Random(7); o=[]; W=o.append; new=key!='today'; key=d.get('style',key)
     W(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="{C["ink"]}">{HATCH}<rect width="420" height="297" fill="#fffefb"/>')
     W(f'<g transform="translate({MX-U0*K},{MY-V0*K}) scale({K})">')
     W(Poly('',PLOT).svg(fill=C['lawn']))
@@ -205,6 +208,10 @@ def draw(key):
         for i in range(8): W(f'<line x1="{10.7+i*.36:.2f}" y1="16.8" x2="{10.7+i*.36:.2f}" y2="20.2" stroke="#5a4a38" stroke-width=".07" stroke-opacity=".75"/>')
         W('<rect x="10.65" y="16.85" width="2.6" height="3.3" fill="none" stroke="#5a4a38" stroke-width=".12"/>')
     if d.get('furn')=='bench': W('<path d="M11.75 17.4V20.25H15.2" fill="none" stroke="#6b5136" stroke-width=".56"/><path d="M11.75 17.4V20.25H15.2" fill="none" stroke="#d2a878" stroke-width=".5"/>');bx(12.7,18.4,1.2,.8,'#c8a57a')
+    if d.get('pergola'):
+        x0,y0,x1,y1=d['pergola']
+        for i in range(8): W(f'<line x1="{x0+.05+i*(x1-x0-.1)/7:.2f}" y1="{y0}" x2="{x0+.05+i*(x1-x0-.1)/7:.2f}" y2="{y1}" stroke="#5a4a38" stroke-width=".07" stroke-opacity=".75"/>')
+        W(f'<rect x="{x0}" y="{y0}" width="{x1-x0:.2f}" height="{y1-y0:.2f}" fill="none" stroke="#5a4a38" stroke-width=".12"/>')
     if d.get('fire'):
         x,y=d['fire']; r={'a':1.05,'b':1.6,'c':1.5}[key]
         if key!='a':
@@ -271,7 +278,7 @@ def draw(key):
     for i in range(5): W(f'<rect x="{X+i*8}" y="{y}" width="8" height="1.6" fill="{"#26312b" if i%2==0 else "#fffefb"}" stroke="#26312b" stroke-width=".2"/>')
     T(X,y+5,'0',2.6,halo=False);T(X+40,y+5,'5 m',2.6,halo=False);T(X,y+10.5,'1:125 when printed on A3 at 100%',2.6,'start',halo=False);T(X,y+14.5,'24 December 2026. Sizes in metres; see "Today" for',2.6,'start',halo=False);T(X,y+18.3,'which positions are estimates.',2.6,'start',halo=False)
     W(f'<g transform="translate(400,{y-2}) rotate({math.degrees(math.atan2(-.539,.842)):.1f})"><path d="M0 -9L3 4L0 1.6L-3 4Z" fill="#26312b"/><text y="-10.5" font-size="3.4" text-anchor="middle" font-weight="700">N</text></g>')
-    W('</svg>'); open(f'{OUT}/plan-{key}.svg','w').write('\n'.join(o)); return A,G
+    W('</svg>'); open(f'{OUT}/plan-{name}.svg','w').write('\n'.join(o)); return A,G
 def checks(key,G):
     d=D[key]; bad=[]
     at_=lambda x,y:G.get((int((x-U0)/.1),int(y/.1)))
@@ -284,6 +291,9 @@ def checks(key,G):
             if key=='b' and b<2.5: bad.append('pergola <2.5')
         for x,y,r in YOUNG+[HAZEL[:2]+(.3,),OLD[:2]+(.3,)]+[c[:2]+(.3,) for c in CONIF]:
             if any(h.has(x+r*math.cos(t),y+r*math.sin(t)) for t in(0,1,2,3,4,5,6)): bad.append(f'{h.k} hits tree {x,y}')
+    if d.get('pergola'):
+        x0,y0,x1,y1=d['pergola']; b=min(SUN.seg(p,a,c) for p in((x0,y0),(x1,y0),(x1,y1),(x0,y1)) for a,c in zip(HEDGE,HEDGE[1:]))
+        print(f'  pergola {x1-x0:.1f} x {y1-y0:.1f}: {b:.2f} m to boundary'); bad+=['pergola <2.5'] if b<2.5 else []
     R=[(n,x-w/2,y-h/2,x+w/2,y+h/2) for n,x,y,w,h in d['beds']]+[('compost',d['compost'][0]-.4,d['compost'][1]-.4,d['compost'][0]+.4,d['compost'][1]+.4)]
     for i,a in enumerate(R):
         for b in R[i+1:]:
