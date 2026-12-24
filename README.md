@@ -57,6 +57,7 @@ viewer/index.html   2D + 3D viewer, reads data/home.json
 icons/              app icon (icon.svg, 180/192/512 PNG) and manifest.webmanifest at the root
 scans/              LiDAR room scans (USDZ), one per room
 photos/<room>/      reference photos
+garden-2027/        three plans for a new garden (index.html shows them), the scripts that draw them, and garden photos
 CAPTURE.md          what to measure, scan and photograph, and in what order
 ```
 
@@ -64,7 +65,7 @@ Coordinates: `u` runs along the house from the west corner of the entrance wall
 towards the south‑east, `v` from the entrance wall towards the garden, `z` up.
 All in metres. Every item has a `source`: `scan`, `tape` and `product` are measured;
 `plan` (a size written on the sale plan) and `drawing` (scaled off it) come from
-the sale plan; `ha`, `aerial`, `photo` and `sketch` are estimates.
+the sale plan; `ha`, `aerial`, `photo` and `sketch` are estimates; `observed` is seen on site.
 
 Names are in English. Reading the sale plan: Entré = entrance, Gang = hallway,
 Køkken = kitchen, Stue = living room, Bryggers = utility room, Bad = bathroom,
@@ -89,9 +90,20 @@ before drawing; don't guess materials. The main points:
   It is the only way into the garden: hedges, the fence and the garage close the
   plot all round.
 - **Hedges**: on the north side (driveway, bike shelter) dense and clipped flat,
-  about 2 m; round the garden a looser, thinner border of mixed shrubs on a
-  bark-mulch bed (`style: "informal"`, `width`). The east **fence** is
-  green-grey stained wood with a lattice top.
+  about 2 m; round the garden a looser, thinner border of mixed shrubs
+  (`style: "informal"`, `width`) on one continuous **bark bed** (area `bark-bed`,
+  rusty steel edge; `lawnEdge` is the hand-drawn line). The east **fence** is
+  green-grey stained wood with a lattice top. From its south end the boundary is
+  the neighbour's brown **shed wall** (fence kind `wall`) for about 8 m, with a
+  slate bed in front; the shrubs start after it.
+- **Trees** carry a `species`: two cherries, two apples and a nectarine, all
+  planted in summer 2026, an old apple tree with the bird feeder, a corkscrew
+  hazel, two weeping trees by the west gable and three tall conifers.
+- **Beds** (`site.planters`, x and y are the centre): herbs, two strawberry beds
+  with covers, one long vegetable bed, a black berry box, and the compost bin.
+  The sizes taped on 2026-12-24 are in [garden-2027/](garden-2027/).
+- `site.sun` holds what is seen on site: the strip beside the west gable gets at
+  most about 1 h of sun a day in summer.
 - `appearance.notModelled` lists what is really there but not in the model
   (street conifers, kerb walls, the low dog fence).
 
@@ -111,7 +123,8 @@ Colours there are picked from photos. Change them in `tools/build_home.py`
    the estimates (see [CAPTURE.md](CAPTURE.md)).
 3. **Furniture**: real pieces with real sizes, from scans, photos and product names.
 4. **3D look**: materials and colours from photos, lighting, a walk‑through camera.
-5. **Redesign**: move and swap furniture, try layouts per room, export back.
+5. **Garden 2027**: three plans to choose from, see [garden-2027/](garden-2027/).
+6. **Redesign**: move and swap furniture, try layouts per room, export back.
 
 Kept out of git (`.gitignore`): `photos/exterior/garden-summer.webp`, which shows
 family members, and `reference/aerial-google.webp`, which shows the street name.
