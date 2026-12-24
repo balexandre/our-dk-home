@@ -323,9 +323,17 @@ APPEARANCE = {
               'photos': ['front-driveway.webp', 'garage-door.webp', 'bike-shelter.webp']},
     'gardenHedge': {'applies': "site.fences of kind 'hedge' with style 'informal' (round the garden)",
                     'look': 'loose border of mixed shrubs, 1.5 to 2.5 m, uneven top, gaps, on a dark bark-mulch bed; '
-                            'thinner than the clipped driveway hedge; tall dark conifers in the south-east corner',
+                            'thinner than the clipped driveway hedge',
                     'color': '#3d5a2e', 'mulch': '#4a3426',
                     'photos': ['garden-border-south.webp', 'garden-border-west.webp', 'garden-border-east.webp']},
+    'barkBed': {'applies': "site.areas of kind 'bark' (one continuous bed along the garden boundary)",
+                'look': 'dark brown bark chips and leaves, a thin edge of rusty steel towards the lawn', 'color': '#4a3426',
+                'edging': '#7a4630', 'photos': ['../../garden-2027/photos/bark-bed-steel-edging.webp']},
+    'shedWall': {'applies': "site.fences of kind 'wall' (the neighbour's shed on the south-east boundary)",
+                 'look': 'vertical dark red-brown boards under a flat roof edge', 'color': '#4b2f2a',
+                 'photos': ['../../garden-2027/photos/conifers-and-shed-wall.webp']},
+    'conifers': {'applies': "site.plants with species 'conifer'", 'look': 'three tall dense evergreens, 8 to 10 m, dark green',
+                 'color': '#2f4a30', 'photos': ['../../garden-2027/photos/conifers-and-shed-wall.webp']},
     'fence': {'applies': "site.fences of kind 'fence'",
               'look': 'wooden panel fence, horizontal boards with a diagonal lattice on top, green-grey stain',
               'color': '#6f7356', 'photos': ['bike-shelter.webp']},
@@ -333,13 +341,15 @@ APPEARANCE = {
                         'color': '#8fb6dd', 'opacity': 0.45, 'photos': ['bike-shelter.webp']},
     'paving': {'applies': "site.areas of kind 'paving' and 'deck' (the covered terrace is paved too, one step up)",
                'look': 'grey concrete pavers, some moss in the joints', 'color': '#8d8b86'},
-    'gravel': {'applies': "site.areas of kind 'gravel' (the 1 m strip inside the east fence)",
+    'gravel': {'applies': "site.areas of kind 'gravel' (the 1 m strip inside the east fence, the bed along the shed wall, the bed at the "
+                          "north end of the west strip)",
                'look': 'dark grey slate chips with fallen leaves, edged towards the lawn by a row of grey kerb blocks; '
                        'round box shrubs and a few pots on stands in it', 'color': '#4a4b4e', 'kerb': '#a9a69f',
                'photos': ['yard-east.webp', 'stone-strip-north.webp', 'stone-strip-south.webp', 'stone-strip-corner.webp']},
     'planters': {'applies': 'site.planters',
-                 'look': "raised beds of pressure-treated pine boards (material 'wood'); 'cloche' covers are white fleece "
-                         "over low hoops; 'hoops' are tall white PVC arches; a black plastic pallet-collar bed; a low planter of "
+                 'look': "raised beds of pressure-treated pine boards (material 'wood'); 'cloche' covers are clear "
+                         "plastic over low black hoops; 'hoops' are tall white PVC arches; a black pallet-collar berry box; a black plastic "
+                         "compost bin (kind 'compost'); a low planter of "
                          "split-face concrete blocks against the garage", 'wood': '#a5774a', 'stone': '#d6d2c8',
                  'cover': '#e9ecef', 'photos': ['garden-beds.webp', 'yard-east.webp']},
     'lawn': {'applies': 'the rest of the plot', 'color': '#5f7a45'},
@@ -354,6 +364,95 @@ APPEARANCE = {
 def bbox(pts):
     us, vs = [p[0] for p in pts], [p[1] for p in pts]
     return min(us), min(vs), max(us), max(vs)
+
+
+def boundary(line, s):
+    """Point at distance s along the garden boundary from the fence corner, and the direction in which beds are offset.
+
+    That direction is square to the boundary only where the boundary runs along u or v. Where it slants, as in the
+    south-east, a bed offset by w is shallower than w (about half). The garden-2027 plans were drawn and checked this
+    way, so it stays until those depths are taped. None past the end."""
+    for a, b in zip(line, line[1:]):
+        L = math.hypot(b[0] - a[0], b[1] - a[1])
+        if s <= L:
+            t, dx, dy = s / L, (b[0] - a[0]) / L, (b[1] - a[1]) / L
+            return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, dy, dx
+        s -= L
+
+
+def inside(poly, u, v):
+    hit = False
+    for (a, b), (c, d) in zip([poly[-1]] + poly, poly):
+        if (b > v) != (d > v) and u < (c - a) * (v - b) / (d - b) + a:
+            hit = not hit
+    return hit
+
+
+def smooth(pts, n):
+    """Catmull-Rom curve through pts, n steps between each two."""
+    q, out = [pts[0], *pts, pts[-1]], []
+    for i in range(1, len(q) - 2):
+        for t in (k / n for k in range(n)):
+            out.append([.5 * (2 * q[i][d] + (q[i + 1][d] - q[i - 1][d]) * t
+                              + (2 * q[i - 1][d] - 5 * q[i][d] + 4 * q[i + 1][d] - q[i + 2][d]) * t * t
+                              + (3 * q[i][d] - q[i - 1][d] - 3 * q[i + 1][d] + q[i + 2][d]) * t ** 3) for d in (0, 1)])
+    return out + [list(pts[-1])]
+
+
+SHED_WALL = (1.8, 9.7)      # the neighbour's brown shed wall: from, to, along the boundary from the fence corner (photos)
+# Lawn edge of the bark bed, traced from the line the user drew on a print of the plan (2026-12-24, 30.2 px per metre)
+BED_LINE = [(71, 62), (73, 150), (76, 230), (77, 290), (83, 350), (90, 400), (93, 450), (102, 500), (115, 550), (135, 600),
+            (158, 650), (185, 700), (215, 748), (250, 780), (290, 796), (340, 801), (390, 799), (430, 790), (478, 776)]
+
+
+def garden_edges(site, plot):
+    """What lies along the garden boundary: shed wall, slate beds, the bark bed, and the strip with almost no sun."""
+    line = plot[2:]                                         # fence corner -> south-west -> driveway
+    r2 = lambda pts: [[round(u, 2), round(v, 2)] for u, v in pts]
+    def at(s):
+        q = boundary(line, s)
+        if q is None or (q[1] < 1.5 and q[0] < -5):
+            return None
+        u, v, nu, nv = q
+        if not inside(plot, u + nu * .3, v + nv * .3):
+            nu, nv = -nu, -nv
+        return u, v, nu, nv
+    def width(u, s):                                        # of the bed where the user's line doesn't reach (south side)
+        return 1.45 + .45 * min(1, max(0, (u - 2) / 8)) - .8 * max(0, 1 - (s - SHED_WALL[1] - .2) / 1.5)
+    # the shrub border starts where the shed wall ends
+    hedge = next(f for f in site['fences'] if f['id'] == 'hedge-garden')
+    a, b = (list(boundary(line, s)[:2]) for s in SHED_WALL)
+    assert SHED_WALL[1] < math.dist(line[0], line[1])       # the wall stands on the straight piece
+    hedge['points'] = r2([b]) + hedge['points'][1:]
+    site['fences'].append({'id': 'shed-wall', 'name': "Neighbour's shed wall", 'kind': 'wall', 'h': 2.2, 'source': 'photo',
+                           'points': r2([a, b])})
+    s_end = SHED_WALL[1] + .2
+    # slate bed along the shed wall, 0.53 m deep: from the fence corner to just short of the wall's end
+    (cu, cv), (eu, ev), (iu, iv) = line[0], boundary(line, s_end - .3)[:2], at(s_end - .3)[2:]
+    du, dv = (eu - cu) / math.dist((cu, cv), (eu, ev)), (ev - cv) / math.dist((cu, cv), (eu, ev))
+    depth = 1.1 * (iu * dv - iv * du)
+    slate = [(cu, cv), (eu, ev), (eu + iu * 1.1, ev + iv * 1.1), (cu + dv * depth, cv - du * depth)]
+    outer, inner, s = [], [], s_end
+    edge = [[(x - 233) / 30.2, (y - 355) / 30.2 + 11.6] for x, y in BED_LINE]
+    while (q := at(s)):
+        u, v, nu, nv = q
+        outer.append((u, v))
+        if u > edge[-1][0] + .8:
+            w = width(u, s)
+            inner.append((u + nu * w, v + nv * w))
+        s += .4
+    site['areas'] += [
+        {'id': 'bark-bed', 'name': 'Bark bed', 'kind': 'bark', 'source': 'sketch', 'edging': 'rusty steel',
+         'lawnEdge': [[round(u, 3), round(v, 3)] for u, v in edge], 'polygon': r2(outer + smooth(edge, 4) + inner[::-1]),
+         'note': 'lawnEdge is the hand-drawn line on the west and south-west; east of it the depth is read from photos'},
+        {'id': 'slate-shed', 'name': 'Slate', 'kind': 'gravel', 'source': 'photo',
+         'polygon': r2(slate)},
+        {'id': 'slate-north-west', 'name': 'Slate', 'kind': 'gravel', 'source': 'photo',
+         'polygon': [[-6.3, 0.1], [-1.25, 0.1], [-1.25, 1.45], [-6.3, 1.45]]},
+    ]
+    site['sun'] = [{'id': 'west-gable-strip', 'name': 'Strip beside the west gable', 'maxSunHours': 1, 'season': 'summer',
+                    'polygon': [[-6.0, 0.0], [-1.2, 0.0], [-1.2, 9.2], [-6.0, 9.2]], 'source': 'observed',
+                    'note': 'hedge to path; at most about 1 h of direct sun a day, damp in winter'}]
 
 
 def build():
@@ -570,7 +669,8 @@ def build():
         {'id': 'hedge-driveway', 'name': 'Hedge', 'kind': 'hedge', 'h': 2.0, 'source': 'photo',
          'points': [[west, plot[0][1]], [round(shift(985) - 0.125, 3), plot[0][1]]]},
         # round the garden, from the end of the wooden fence along the south and west lines to the driveway: a looser,
-        # thinner border of mixed shrubs (laurel, box, some bare deciduous ones) on a bark-mulch bed (photos/exterior/
+        # thinner border of mixed shrubs (laurel, box, some bare deciduous ones) on a bark-mulch bed (garden_edges() cuts
+        # it back to where the neighbour's shed wall ends) (photos/exterior/
         # garden-*.webp). Not clipped like the driveway hedge; with the fence and the garage it closes the garden all round.
         {'id': 'hedge-garden', 'name': 'Shrub border', 'kind': 'hedge', 'style': 'informal', 'h': 1.8, 'width': 0.9,
          'source': 'photo', 'points': [plot[1 + len(k['east'])]] + plot[2 + len(k['east']):]},
@@ -585,43 +685,63 @@ def build():
     site['areas'].append({'id': 'stone-strip', 'name': 'Stones', 'kind': 'gravel', 'source': 'photo',
                           'polygon': fpts + [inward(i) for i in reversed(range(len(fpts)))]})
     # Raised plant boxes on the lawn east of the office, running along the fence (photos/exterior/garden-beds.webp,
-    # yard-east.webp), and a low stone planter against the garage's yard wall. Positions and sizes from photos.
+    # yard-east.webp), and a low stone planter against the garage's yard wall. x and y are the centre.
+    # Taped 2026-12-24: the group (long bed, herbs, two strawberry beds) is 2.70 m from the long bed's outer edge to the
+    # stone strip and 4.80 m from the yard paving's edge to the end of the beds; the small beds and the black berry box
+    # are 1.20 x 0.80 m. Still estimates: the long bed's own size and where the berry box stands.
     fe = plot[1][0] - 1.0                                   # inner edge of the stone strip
+    beds_n = 1.3                                            # garden edge of the yard paving (yard_s below)
+    beds_s = beds_n + 4.80
+    small = {'material': 'wood', 'x': round(fe - 0.4, 2), 'w': 0.8, 'd': 1.2, 'h': 0.3, 'source': 'tape'}
     site['planters'] = [
-        {'id': 'bed-low', 'name': 'Raised bed', 'material': 'wood', 'x': round(fe - 0.5, 2), 'y': 2.2, 'w': 0.8, 'd': 1.2, 'h': 0.3},
-        *[{'id': f'bed-cloche-{n}', 'name': 'Raised bed with cloche', 'material': 'wood', 'cover': 'cloche',
-           'x': round(fe - 0.5, 2), 'y': round(3.6 + 1.25 * (n - 1), 2), 'w': 0.8, 'd': 1.2, 'h': 0.3, 'coverH': 0.6}
-          for n in (1, 2, 3)],
-        {'id': 'bed-long', 'name': 'Raised bed with hoops', 'material': 'wood', 'cover': 'hoops',
-         'x': round(fe - 1.7, 2), 'y': 4.3, 'w': 1.0, 'd': 3.8, 'h': 0.35, 'coverH': 1.5},
-        {'id': 'box-black', 'name': 'Pallet-collar bed', 'material': 'black plastic', 'x': round(fe - 1.6, 2), 'y': 7.3,
-         'w': 1.2, 'd': 0.8, 'h': 0.4},
+        {'id': 'bed-low', 'name': 'Herb bed', **small, 'y': round(beds_n + 0.7, 2), 'grows': 'herbs'},
+        *[{'id': f'bed-cloche-{n}', 'name': 'Strawberry bed with cover', **small, 'cover': 'cloche',
+           'y': round(beds_s - 0.6 - 1.75 * (2 - n), 2), 'coverH': 0.6, 'grows': 'strawberries'} for n in (1, 2)],
+        # there is no third covered bed; the compost bin takes its place in the list, so the ones after it keep theirs
+        {'id': 'compost-bin', 'name': 'Compost bin', 'kind': 'compost', 'material': 'black plastic', 'x': 16.3, 'y': 21.0,
+         'w': 0.8, 'd': 0.8, 'h': 0.9, 'source': 'photo'},
+        {'id': 'bed-long', 'name': 'Vegetable bed with hoops', 'material': 'wood', 'cover': 'hoops',
+         'x': round(fe - 2.70 + 0.5, 2), 'y': round(beds_s - 1.9, 2), 'w': 1.0, 'd': 3.8, 'h': 0.35, 'coverH': 1.5,
+         'grows': 'tomatoes, carrots and lettuce', 'source': 'photo',
+         'note': 'outer edge and garden end taped; its own width and length are estimates'},
+        {'id': 'box-black', 'name': 'Berry box (pallet collar)', 'material': 'black plastic', 'x': round(fe - 1.95, 2), 'y': 7.3,
+         'w': 1.2, 'd': 0.8, 'h': 0.4, 'grows': 'berries', 'source': 'photo', 'note': 'size taped, position estimated'},
         {'id': 'planter-yard', 'name': 'Stone planter', 'material': 'stone', 'x': 22.9, 'y': round(gy(-120) + 0.125 + 0.3, 2),
-         'w': 1.8, 'd': 0.6, 'h': 0.45},
+         'w': 1.8, 'd': 0.6, 'h': 0.45, 'source': 'photo'},
     ]
-    for pl in site['planters']:
-        pl['source'] = 'photo'
     # In the stone strip: big round box shrubs by the beds and further down, pots on stands (photos/exterior/
-    # stone-strip-*.webp). On the lawn: an old apple tree near the fence, south of the beds, and a twisted weeping
-    # tree in a mulch ring in front of the garage (garden-north.webp). Positions from photos.
+    # stone-strip-*.webp). On the lawn: an old apple tree near the fence, south of the beds, and a corkscrew
+    # hazel (known by its catkins and twisted twigs) in a mulch ring in front of the garage (garden-north.webp).
+    # Positions from photos.
     fv = lambda v: next(u for u, vv in reversed(plot[1:2 + len(k['east'])]) if vv <= v)   # fence u at about v
     strip_plants = [{'id': f'box-strip-{n}', 'name': 'Box shrub', 'x': round(fv(v) - max(0.5, d / 2 + 0.1), 2), 'y': v, 'd': d, 'h': h,
                      'source': 'photo'} for n, (v, d, h) in enumerate([(3.2, 1.1, 1.2), (5.9, 1.0, 1.1), (8.9, 1.5, 1.4)], 1)]
     lawn_trees = [{'id': 'tree-apple', 'name': 'Apple tree', 'kind': 'tree', 'x': round(fv(10.6) - 2.2, 2), 'y': 10.6,
-                   'd': 4.0, 'h': 4.5, 'trunk': 0.3, 'source': 'photo'},
-                  {'id': 'tree-twisted', 'name': 'Twisted weeping tree', 'kind': 'tree', 'x': 21.6, 'y': 2.7, 'd': 3.0, 'h': 3.0,
-                   'ring': 1.6, 'trunk': 0.15, 'source': 'photo'}]
+                   'd': 4.0, 'h': 4.5, 'trunk': 0.3, 'species': 'apple', 'feeder': [27.6, 9.7], 'source': 'photo',
+                   'note': 'old tree; the bird feeder hangs in it'},
+                  {'id': 'tree-twisted', 'name': 'Corkscrew hazel', 'kind': 'tree', 'x': 21.6, 'y': 2.7, 'd': 3.6, 'h': 3.2,
+                   'ring': 1.6, 'trunk': 0.15, 'species': 'hazel', 'source': 'photo'}]
     # the two round box shrubs either side of the glass front, and the summer dining table
     sy = round(2 * EXT + STUE_END + 0.8, 2)                 # just clear of the glass front
     site['plants'] = strip_plants + lawn_trees + [{'id': 'shrub-w', 'name': 'Box shrub', 'x': 7.2, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'},
                       {'id': 'shrub-e', 'name': 'Box shrub', 'x': 12.1, 'y': sy, 'd': 1.5, 'h': 1.5, 'source': 'photo'}]
-    # Five young trees in the south-west corner of the lawn, each in a ring of bark mulch. Positions marked
-    # by hand on a screenshot of the plan; heights and rings from a photo. d is the crown.
-    site['plants'] += [{'id': f'tree-{n}', 'name': 'Young tree', 'kind': 'tree', 'x': u, 'y': v, 'd': 0.9, 'h': h,
-                        'ring': ring, 'source': 'sketch'}
-                       for n, (u, v, h, ring) in enumerate([(0.3, 11.6, 2.2, 0.8), (-3.8, 12.75, 2.0, 0.7),
-                                                            (-0.6, 14.7, 2.8, 1.3), (-3.55, 16.7, 2.0, 0.6),
-                                                            (-0.05, 18.35, 2.0, 0.7)], 1)]
+    # Five young fruit trees in the south-west corner of the lawn, planted in summer 2026, in sun all day, each in a ring
+    # of bark mulch. Positions marked by hand on a screenshot of the plan, kinds from the user; heights and rings from a
+    # photo. d is the crown.
+    site['plants'] += [{'id': f'tree-{n}', 'name': f'{kind.capitalize()} tree', 'kind': 'tree', 'x': u, 'y': v, 'd': 0.9, 'h': h,
+                        'ring': ring, 'species': kind, 'planted': 'summer 2026', 'source': 'sketch'}
+                       for n, (u, v, h, ring, kind) in enumerate([
+                           (0.3, 11.6, 2.2, 0.8, 'cherry'), (-3.8, 12.75, 2.0, 0.7, 'apple'), (-0.6, 14.7, 2.8, 1.3, 'cherry'),
+                           (-3.55, 16.7, 2.0, 0.6, 'apple'), (-0.05, 18.35, 2.0, 0.7, 'nectarine')], 1)]
+    # Three big conifers inside the south-east boundary and two small weeping trees near the west gable
+    # (garden-2027/photos/conifers-and-shed-wall.webp, west-strip-towards-driveway.webp). Positions, crowns and heights
+    # are read from photos.
+    site['plants'] += [{'id': f'conifer-{n}', 'name': 'Conifer', 'kind': 'tree', 'x': u, 'y': v, 'd': d, 'h': h, 'trunk': 0.32,
+                        'species': 'conifer', 'source': 'photo'}
+                       for n, (u, v, d, h) in enumerate([(20.5, 20.2, 3.8, 9.0), (17.2, 22.2, 2.8, 8.0), (13.5, 24.2, 4.8, 10.0)], 1)]
+    site['plants'] += [{'id': f'tree-weeping-{n}', 'name': 'Weeping tree', 'kind': 'tree', 'x': u, 'y': v, 'd': d, 'h': 2.4,
+                        'trunk': 0.15, 'species': 'weeping', 'source': 'photo'}
+                       for n, (u, v, d) in enumerate([(-4.4, 0.8, 2.4), (-4.9, 4.4, 2.2)], 1)]
     # Paving around the house, from photos taken on the path (widths and curves estimated, nothing taped yet):
     #   yard       in front of the garage, about 3 m deep, then lawn, with a straight edge
     #   east path  along the east gable, on past the corner and round to the patio, in front of the terrace
@@ -652,6 +772,7 @@ def build():
          'polygon': [[0, 0], [-pw, 0]] + arc(-pw + 0.6, back + pw - 0.6, 0.6, 180, 90)
                     + [[ext_w - pw, back + pw], [ext_w - pw, ext_s], [ext_w, ext_s], [ext_w, back], [0, back]]},
     ]
+    garden_edges(site, plot)
     for a in site['areas']:
         if a['id'] in ('yard', 'path-east', 'path-west'):
             a['polygon'] = [[round(u, 2), round(v, 2)] for u, v in a['polygon']]
@@ -708,6 +829,7 @@ def build():
                 'sketch': 'drawn by hand on a screenshot of the plan',
                 'scan': 'iPad LiDAR room scan (RoomPlan)',
                 'tape': 'measured by hand (tape or laser)',
+                'observed': 'seen on site by the people who live here',
                 'product': 'manufacturer dimensions',
             },
         },

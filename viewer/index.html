@@ -13,7 +13,7 @@
     --paper: #f5f1ea; --panel: #fbf9f5; --ink: #2a2723; --ink-2: #6b645b; --line: #ddd5c9;
     --accent: #b4532a; --est: #d08a1e; --glass: #5b8db8; --door: #b4532a;
     --wood: #e8dcc7; --tiles: #dfe3e4; --stone: #e7e2da; --concrete: #dcd9d4;
-    --lawn: #dfe8d5; --paving: #e3dfd8; --deck: #e6d6bd; --gravel: #9d9a94;
+    --lawn: #dfe8d5; --paving: #e3dfd8; --deck: #e6d6bd; --gravel: #9d9a94; --bark: #b39a82;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink);
@@ -170,7 +170,7 @@ const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS,
   for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
 const P = pts => pts.map(p => p.join(',')).join(' ');
 const FLOOR = { wood: '--wood', tiles: '--tiles', stone: '--stone', concrete: '--concrete' };
-const AREA = { paving: '--paving', deck: '--deck', lawn: '--lawn', gravel: '--gravel' };
+const AREA = { paving: '--paving', deck: '--deck', lawn: '--lawn', gravel: '--gravel', bark: '--bark' };
 
 function drawPlan() {
   const svg = $('plan'); svg.innerHTML = '';
@@ -194,11 +194,13 @@ function drawPlan() {
   for (const b of H.site?.planters || []) el('rect', { x: b.x - b.w / 2, y: b.y - b.d / 2, width: b.w, height: b.d,
     fill: PLANTER[b.material] || '#c9a27a', stroke: '#8a6d4f', 'stroke-width': 0.03 }, gSite);
   for (const f of H.site?.fences || []) el('polyline', { points: P(f.points), fill: 'none', 'stroke-linejoin': 'round',
-    stroke: f.kind === 'hedge' ? '#8fa87a' : '#9a7b5c', 'stroke-width': f.kind === 'hedge' ? f.width ?? 0.6 : 0.08 }, gSite);
+    stroke: f.kind === 'hedge' ? '#8fa87a' : f.kind === 'wall' ? '#5b3a2e' : '#9a7b5c',
+    'stroke-width': f.kind === 'hedge' ? f.width ?? 0.6 : f.kind === 'wall' ? 0.2 : 0.08 }, gSite);
   for (const l of H.site?.roof?.leanTos || []) { const [u0, v0, u1, v1] = l.box;
     el('rect', { x: u0, y: v0, width: u1 - u0, height: v1 - v0, fill: '#5b8db8', 'fill-opacity': 0.12, stroke: '#5b8db8',
       'stroke-width': 0.04, 'stroke-dasharray': '0.25 0.12' }, gSite); }
   for (const a of H.site?.areas || []) {
+    if (a.kind === 'bark' || a.id?.startsWith('slate-')) continue;   // under the hedge and trees: a label would only clutter
     // in a long strip every point on the centre line is as far from the edges as the next: use the middle
     let [[cx, cy], far] = labelPoint(a.polygon); const mid = centroid(a.polygon);
     if (inPoly(mid, a.polygon) && Math.min(...a.polygon.map((q, k) => segDist(mid, q, a.polygon[(k + 1) % a.polygon.length]))) > far - 0.1) [cx, cy] = mid;
@@ -452,7 +454,7 @@ async function build3d() {
   for (const ar of H.site?.areas || []) site.add(flat(ar.polygon, -0.015, css(AREA[ar.kind] || '--paving')));
   for (const f of H.site?.fences || []) for (let k = 0; k + 1 < f.points.length; k++) {
     const [a, b] = [f.points[k], f.points[k + 1]], L = dist(a, b), t = f.kind === 'hedge' ? f.width ?? 0.6 : 0.05;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(L + (f.kind === 'hedge' ? 0.3 : 0), f.h, t), mat(f.kind === 'hedge' ? (f.style === 'informal' ? 0x5d7a45 : 0x4f6b3a) : 0x8a6d4f));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(L + (f.kind === 'hedge' ? 0.3 : 0), f.h, t), mat(f.kind === 'hedge' ? (f.style === 'informal' ? 0x5d7a45 : 0x4f6b3a) : f.kind === 'wall' ? 0x4b2f2a : 0x8a6d4f));
     m.position.set((a[0] + b[0]) / 2, f.h / 2, (a[1] + b[1]) / 2); m.rotation.y = -Math.atan2(b[1] - a[1], b[0] - a[0]);
     m.castShadow = m.receiveShadow = true; site.add(m);
   }
@@ -471,6 +473,11 @@ async function build3d() {
   for (const pl of H.site?.plants || []) {
     if (pl.ring) { const r = new THREE.Mesh(new THREE.CylinderGeometry(pl.ring / 2, pl.ring / 2, 0.04, 24), mat(0x6b4f3a));
       r.position.set(pl.x, 0.02, pl.y); r.receiveShadow = true; site.add(r); }
+    if (pl.species === 'conifer') {   // a dark cone on a short trunk
+      const t = new THREE.Mesh(new THREE.CylinderGeometry(pl.trunk / 2, pl.trunk / 2, pl.h * 0.12, 8), mat(0x6f5a45));
+      t.position.set(pl.x, pl.h * 0.06, pl.y); site.add(t);
+      const c = new THREE.Mesh(new THREE.ConeGeometry(pl.d / 2, pl.h * 0.94, 20), mat(0x2f4a30));
+      c.position.set(pl.x, pl.h * 0.53, pl.y); c.castShadow = true; site.add(c); continue; }
     if (pl.kind === 'tree') {   // a trunk with the crown on top: no taller than 60 % of the tree, no rounder than a ball
       const ch = Math.min(pl.d * 1.2, pl.h * 0.6), tk = (pl.trunk || 0.08) / 2;
       const t = new THREE.Mesh(new THREE.CylinderGeometry(tk * 0.6, tk, pl.h - ch / 2, 8), mat(0x6f5a45));

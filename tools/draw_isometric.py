@@ -320,6 +320,7 @@ C = {
     'gdoor': AP['garageDoor']['color'], 'gate': AP['gardenGate']['color'], 'coping': AP['gardenGate']['coping'],
     'hedge': AP['hedge']['color'], 'ghedge': AP['gardenHedge']['color'], 'mulch': AP['gardenHedge']['mulch'],
     'fence': AP['fence']['color'], 'poly': AP['bikeShelterRoof']['color'], 'paving': AP['paving']['color'],
+    'bark': AP['barkBed']['color'], 'shed': AP['shedWall']['color'],
     'gravel': AP['gravel']['color'], 'kerb': AP['gravel']['kerb'], 'wood': AP['planters']['wood'],
     'stone': AP['planters']['stone'], 'cover': AP['planters']['cover'], 'lawn': AP['lawn']['color'],
     'soil': '#6e5a45', 'trunk': '#6b5543', 'conifer': '#263d24', 'apple': '#b8352b', 'black': '#2a2b2d',
@@ -657,7 +658,7 @@ def build(rng):
                 deco=[('lines', slices(pl, (0, 1, 0), 0.16, offset=bv0), mix(C['poly'], '#ffffff', 0.5), 0.6, 0.8)])
         items.append(it.finish())
 
-    # --- hedges, fence
+    # --- hedges, fence, the neighbour's shed wall
     plot = [tuple(p) for p in SITE['plot']['polygon']]
     pc = (sum(p[0] for p in plot) / len(plot), sum(p[1] for p in plot) / len(plot))
     ground_extra = []
@@ -685,6 +686,20 @@ def build(rng):
             it.face(fb['top'], mul(C['fence'], 0.8))
             it.face(fb['n'], C['fence']); it.face(fb['s'], C['fence'])
             items.append(it.finish())
+        elif fnc['kind'] == 'wall':     # vertical boards; in short pieces, so each sorts well against what stands by it
+            (u0, v0), (u1, v1) = pts[0], pts[-1]
+            L = math.hypot(u1 - u0, v1 - v0)
+            du, dv = (u1 - u0) / L, (v1 - v0) / L
+            n = max(1, round(L))
+            for k in range(n):
+                it = Item('shed-wall')
+                for side, q in box_faces(L * k / n, -0.06, L * (k + 1) / n, 0.06, 0, fnc['h']).items():
+                    if side == 'bottom' or (side == 'w' and k) or (side == 'e' and k < n - 1):
+                        continue
+                    pp = [(u0 + s * du - t * dv, v0 + s * dv + t * du, z) for s, t, z in q]
+                    boards = [('lines', slices(pp, (du, dv, 0), 0.14, offset=0.0), mul(C['shed'], 0.72), 0.5, 0.9)]
+                    it.face(pp, mul(C['shed'], 0.7) if side == 'top' else C['shed'], deco=boards if side in 'ns' else [])
+                items.append(it.finish())
         elif fnc.get('style') == 'informal':
             wdt = fnc.get('width', 0.9)
             # plant it inside the plot: move the line in by half the width
@@ -694,17 +709,8 @@ def build(rng):
             # mulch bed
             ground_extra.append((offset_polyline(inner, wdt * 0.75) + list(reversed(offset_polyline(inner, -wdt * 0.75))), C['mulch']))
             samples = resample(inner, 0.72)
-            for i, (u, v) in enumerate(samples):
+            for u, v in samples:
                 if rng.random() < 0.07:
-                    continue
-                d0 = math.hypot(u - pts[0][0], v - pts[0][1])
-                if d0 < 4.5 and i % 2 == 0:      # tall dark conifers in the south-east corner
-                    it = Item('conifer')
-                    hh = rng.uniform(3.4, 4.6); r = rng.uniform(0.55, 0.75)
-                    ring = [(u + r * math.cos(a), v + r * math.sin(a), 0.3) for a in [k * math.pi / 8 for k in range(16)]]
-                    it.blob(ring + [(u, v, hh)], C['conifer'])
-                    it.blob([(u - r * 0.6, v + r * 0.2, 0.5), (u - r * 0.1, v + r * 0.6, 0.4), (u, v, hh)], mul(C['conifer'], 1.3), rank=0.1, stroke=False, flat=True)
-                    items.append(it.finish())
                     continue
                 hh = rng.uniform(1.5, 2.5) * fnc['h'] / 1.8
                 rx = wdt / 2 * rng.uniform(0.95, 1.45)
@@ -735,7 +741,7 @@ def build(rng):
         mat = p.get('material', 'wood')
         col = C['wood'] if mat == 'wood' else C['stone'] if mat == 'stone' else C['black']
         it = Item('planter')
-        add_box(it, u0_, v0_, u1_, v1_, 0, p['h'], col, top='#5a4330')
+        add_box(it, u0_, v0_, u1_, v1_, 0, p['h'], col, top=mul(col, 1.3) if p.get('kind') == 'compost' else '#5a4330')
         cover = p.get('cover')
         if cover == 'cloche':
             prof = [(p['x'] + p['w'] / 2 * 0.95 * math.cos(a), p['h'] + p['coverH'] * 0.6 * math.sin(a)) for a in [k * math.pi / 10 for k in range(11)]]
@@ -755,7 +761,7 @@ def build(rng):
             segs.append(top)
             it.lines(segs, '#f4f5f6', 1.3, rank=1)
             # a few greens in the bed
-        if mat != 'black plastic' and mat != 'stone' or mat == 'stone':
+        if mat != 'black plastic':
             for k in range(3 if cover != 'cloche' else 0):
                 cu = p['x'] + rng.uniform(-p['w'] / 4, p['w'] / 4); cv = p['y'] + rng.uniform(-p['d'] / 3, p['d'] / 3)
                 bush(it, (cu, cv, p['h'] + 0.12), 0.16, 0.12, '#5d8a3a', rank=0.5)
@@ -768,7 +774,16 @@ def build(rng):
             it = Item(pl['id'])
             d, h = pl['d'], pl['h']
             trunk = pl.get('trunk', 0.08)
-            if pl['id'] == 'tree-twisted':
+            if pl.get('species') == 'conifer':
+                # stacked cones, dark green, the lit side a little lighter
+                r = d / 2
+                add_box(it, u - trunk / 2, v - trunk / 2, u + trunk / 2, v + trunk / 2, 0, h * 0.12, C['trunk'])
+                for k, (z0, z1, f) in enumerate([(0.06, 0.55, 1.0), (0.30, 0.78, 0.76), (0.54, 1.0, 0.5)]):
+                    ring = [(u + r * f * math.cos(a), v + r * f * math.sin(a), h * z0) for a in [j * math.pi / 8 for j in range(16)]]
+                    it.blob(ring + [(u, v, h * z1)], C['conifer'], rank=1 + k)
+                    it.blob([(u - r * f * 0.7, v + r * f * 0.2, h * (z0 + 0.03)), (u - r * f * 0.1, v + r * f * 0.7, h * (z0 + 0.03)),
+                             (u, v, h * z1)], mul(C['conifer'], 1.12), rank=1.1 + k, stroke=False, flat=True)
+            elif pl.get('species') in ('hazel', 'weeping'):
                 # a weeping crown: a dome with curtains hanging down to the lawn
                 r = d / 2
                 add_box(it, u - trunk / 2, v - trunk / 2, u + trunk / 2, v + trunk / 2, 0, h * 0.85, C['trunk'])
@@ -802,7 +817,7 @@ def build(rng):
 
     # kerb blocks between the slate strip and the lawn
     for a in SITE['areas']:
-        if a['kind'] == 'gravel':
+        if a['id'] == 'stone-strip':
             ku = min(p[0] for p in a['polygon'])
             kv0, kv1 = min(p[1] for p in a['polygon']), max(p[1] for p in a['polygon'])
             items.append(box('kerb', ku - 0.1, max(kv0, gv1 + 0.05) if False else kv0, ku, kv1, 0, 0.1, C['kerb'], cast=False))
@@ -991,10 +1006,10 @@ def render(view, rng_seed=7, labels=False):
             s += w; k += 1
     for poly, col in ground_extra:
         cv.poly([cam.p((u, v, 0)) for u, v in poly], col, 1)
-    kinds = {'gravel': 0, 'paving': 1, 'deck': 2}
+    kinds = {'bark': 0, 'gravel': 0, 'paving': 1, 'deck': 2}
     for a in sorted(SITE['areas'], key=lambda a: kinds.get(a['kind'], 1)):
         poly = [tuple(p) for p in a['polygon']]
-        col = C['gravel'] if a['kind'] == 'gravel' else C['paving']
+        col = {'gravel': C['gravel'], 'bark': C['bark']}.get(a['kind'], C['paving'])
         if a['kind'] == 'deck':     # one step up
             hgt = 0.15
             ccwa = area2(poly) > 0
@@ -1020,14 +1035,17 @@ def render(view, rng_seed=7, labels=False):
             if is_convex(poly):
                 for s in slices(gp, (1, 0, 0), 0.4) + slices(gp, (0, 1, 0), 0.4):
                     cv.line([cam.p(p) for p in s], mul(col, 0.88), 0.45, 0.8)
-        else:   # slate chips
+        else:   # slate or bark chips
+            chips = ['#6b4c39', '#3a281d', '#7a5a44'] if a['kind'] == 'bark' else ['#5b5c60', '#3d3e41', '#7a6a4a']
             r2 = random.Random(3)
             u0, u1 = min(p[0] for p in poly), max(p[0] for p in poly)
             v0, v1 = min(p[1] for p in poly), max(p[1] for p in poly)
             for _ in range(int((u1 - u0) * (v1 - v0) * 5)):
                 q = (r2.uniform(u0, u1), r2.uniform(v0, v1), 0)
+                if not point_in(poly, q[:2]):
+                    continue
                 x, y = cam.p(q)
-                cv.poly([(x - 1.3, y), (x, y - 0.7), (x + 1.3, y), (x, y + 0.7)], r2.choice(['#5b5c60', '#3d3e41', '#7a6a4a']), 0.9)
+                cv.poly([(x - 1.3, y), (x, y - 0.7), (x + 1.3, y), (x, y + 0.7)], r2.choice(chips), 0.9)
 
     # shadows of everything standing, as one translucent layer
     shadows = [shadow_of(it, cam) for it in items if it.cast]

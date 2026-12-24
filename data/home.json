@@ -27,6 +27,7 @@
    "sketch": "drawn by hand on a screenshot of the plan",
    "scan": "iPad LiDAR room scan (RoomPlan)",
    "tape": "measured by hand (tape or laser)",
+   "observed": "seen on site by the people who live here",
    "product": "manufacturer dimensions"
   }
  },
@@ -2268,6 +2269,1094 @@
       8.31
      ]
     ]
+   },
+   {
+    "id": "bark-bed",
+    "name": "Bark bed",
+    "kind": "bark",
+    "source": "sketch",
+    "edging": "rusty steel",
+    "lawnEdge": [
+     [
+      -5.364,
+      1.898
+     ],
+     [
+      -5.298,
+      4.812
+     ],
+     [
+      -5.199,
+      7.461
+     ],
+     [
+      -5.166,
+      9.448
+     ],
+     [
+      -4.967,
+      11.434
+     ],
+     [
+      -4.735,
+      13.09
+     ],
+     [
+      -4.636,
+      14.746
+     ],
+     [
+      -4.338,
+      16.401
+     ],
+     [
+      -3.907,
+      18.057
+     ],
+     [
+      -3.245,
+      19.713
+     ],
+     [
+      -2.483,
+      21.368
+     ],
+     [
+      -1.589,
+      23.024
+     ],
+     [
+      -0.596,
+      24.613
+     ],
+     [
+      0.563,
+      25.673
+     ],
+     [
+      1.887,
+      26.203
+     ],
+     [
+      3.543,
+      26.368
+     ],
+     [
+      5.199,
+      26.302
+     ],
+     [
+      6.523,
+      26.004
+     ],
+     [
+      8.113,
+      25.54
+     ]
+    ],
+    "polygon": [
+     [
+      21.55,
+      19.3
+     ],
+     [
+      21.2,
+      19.51
+     ],
+     [
+      20.86,
+      19.71
+     ],
+     [
+      20.52,
+      19.92
+     ],
+     [
+      20.17,
+      20.12
+     ],
+     [
+      19.83,
+      20.33
+     ],
+     [
+      19.49,
+      20.53
+     ],
+     [
+      19.14,
+      20.74
+     ],
+     [
+      18.8,
+      20.94
+     ],
+     [
+      18.46,
+      21.15
+     ],
+     [
+      18.11,
+      21.35
+     ],
+     [
+      17.77,
+      21.56
+     ],
+     [
+      17.43,
+      21.76
+     ],
+     [
+      17.08,
+      21.97
+     ],
+     [
+      16.74,
+      22.17
+     ],
+     [
+      16.4,
+      22.38
+     ],
+     [
+      16.05,
+      22.58
+     ],
+     [
+      15.71,
+      22.79
+     ],
+     [
+      15.36,
+      22.99
+     ],
+     [
+      15.02,
+      23.2
+     ],
+     [
+      14.68,
+      23.4
+     ],
+     [
+      14.33,
+      23.61
+     ],
+     [
+      13.99,
+      23.81
+     ],
+     [
+      13.65,
+      24.02
+     ],
+     [
+      13.3,
+      24.22
+     ],
+     [
+      12.96,
+      24.43
+     ],
+     [
+      12.62,
+      24.63
+     ],
+     [
+      12.27,
+      24.84
+     ],
+     [
+      11.93,
+      25.04
+     ],
+     [
+      11.59,
+      25.25
+     ],
+     [
+      11.24,
+      25.45
+     ],
+     [
+      10.89,
+      25.64
+     ],
+     [
+      10.54,
+      25.83
+     ],
+     [
+      10.19,
+      26.03
+     ],
+     [
+      9.84,
+      26.22
+     ],
+     [
+      9.48,
+      26.4
+     ],
+     [
+      9.12,
+      26.56
+     ],
+     [
+      8.75,
+      26.73
+     ],
+     [
+      8.39,
+      26.9
+     ],
+     [
+      8.02,
+      27.04
+     ],
+     [
+      7.64,
+      27.17
+     ],
+     [
+      7.26,
+      27.31
+     ],
+     [
+      6.88,
+      27.43
+     ],
+     [
+      6.5,
+      27.53
+     ],
+     [
+      6.11,
+      27.62
+     ],
+     [
+      5.72,
+      27.72
+     ],
+     [
+      5.32,
+      27.77
+     ],
+     [
+      4.93,
+      27.82
+     ],
+     [
+      4.53,
+      27.87
+     ],
+     [
+      4.13,
+      27.88
+     ],
+     [
+      3.73,
+      27.87
+     ],
+     [
+      3.33,
+      27.86
+     ],
+     [
+      2.93,
+      27.81
+     ],
+     [
+      2.54,
+      27.75
+     ],
+     [
+      2.15,
+      27.67
+     ],
+     [
+      1.76,
+      27.56
+     ],
+     [
+      1.38,
+      27.45
+     ],
+     [
+      1.02,
+      27.28
+     ],
+     [
+      0.65,
+      27.11
+     ],
+     [
+      0.3,
+      26.92
+     ],
+     [
+      -0.03,
+      26.7
+     ],
+     [
+      -0.37,
+      26.48
+     ],
+     [
+      -0.67,
+      26.22
+     ],
+     [
+      -0.98,
+      25.97
+     ],
+     [
+      -1.27,
+      25.69
+     ],
+     [
+      -1.54,
+      25.4
+     ],
+     [
+      -1.82,
+      25.11
+     ],
+     [
+      -2.06,
+      24.79
+     ],
+     [
+      -2.3,
+      24.47
+     ],
+     [
+      -2.54,
+      24.15
+     ],
+     [
+      -2.75,
+      23.81
+     ],
+     [
+      -2.96,
+      23.47
+     ],
+     [
+      -3.16,
+      23.12
+     ],
+     [
+      -3.34,
+      22.77
+     ],
+     [
+      -3.53,
+      22.41
+     ],
+     [
+      -3.7,
+      22.05
+     ],
+     [
+      -3.86,
+      21.68
+     ],
+     [
+      -4.02,
+      21.32
+     ],
+     [
+      -4.17,
+      20.95
+     ],
+     [
+      -4.31,
+      20.57
+     ],
+     [
+      -4.45,
+      20.2
+     ],
+     [
+      -4.58,
+      19.82
+     ],
+     [
+      -4.71,
+      19.44
+     ],
+     [
+      -4.83,
+      19.06
+     ],
+     [
+      -4.94,
+      18.68
+     ],
+     [
+      -5.05,
+      18.29
+     ],
+     [
+      -5.15,
+      17.9
+     ],
+     [
+      -5.25,
+      17.52
+     ],
+     [
+      -5.34,
+      17.13
+     ],
+     [
+      -5.43,
+      16.74
+     ],
+     [
+      -5.52,
+      16.35
+     ],
+     [
+      -5.6,
+      15.96
+     ],
+     [
+      -5.68,
+      15.56
+     ],
+     [
+      -5.76,
+      15.17
+     ],
+     [
+      -5.84,
+      14.78
+     ],
+     [
+      -5.9,
+      14.39
+     ],
+     [
+      -5.96,
+      13.99
+     ],
+     [
+      -6.03,
+      13.59
+     ],
+     [
+      -6.09,
+      13.2
+     ],
+     [
+      -6.14,
+      12.8
+     ],
+     [
+      -6.2,
+      12.41
+     ],
+     [
+      -6.26,
+      12.01
+     ],
+     [
+      -6.3,
+      11.61
+     ],
+     [
+      -6.35,
+      11.22
+     ],
+     [
+      -6.39,
+      10.82
+     ],
+     [
+      -6.43,
+      10.42
+     ],
+     [
+      -6.47,
+      10.02
+     ],
+     [
+      -6.51,
+      9.62
+     ],
+     [
+      -6.54,
+      9.23
+     ],
+     [
+      -6.57,
+      8.83
+     ],
+     [
+      -6.6,
+      8.43
+     ],
+     [
+      -6.64,
+      8.03
+     ],
+     [
+      -6.66,
+      7.63
+     ],
+     [
+      -6.69,
+      7.23
+     ],
+     [
+      -6.71,
+      6.83
+     ],
+     [
+      -6.73,
+      6.43
+     ],
+     [
+      -6.75,
+      6.03
+     ],
+     [
+      -6.77,
+      5.63
+     ],
+     [
+      -6.79,
+      5.23
+     ],
+     [
+      -6.81,
+      4.83
+     ],
+     [
+      -6.82,
+      4.43
+     ],
+     [
+      -6.83,
+      4.04
+     ],
+     [
+      -6.84,
+      3.64
+     ],
+     [
+      -6.85,
+      3.24
+     ],
+     [
+      -6.86,
+      2.84
+     ],
+     [
+      -6.87,
+      2.44
+     ],
+     [
+      -6.88,
+      2.04
+     ],
+     [
+      -6.88,
+      1.64
+     ],
+     [
+      -5.36,
+      1.9
+     ],
+     [
+      -5.35,
+      2.43
+     ],
+     [
+      -5.34,
+      3.19
+     ],
+     [
+      -5.32,
+      4.03
+     ],
+     [
+      -5.3,
+      4.81
+     ],
+     [
+      -5.27,
+      5.51
+     ],
+     [
+      -5.25,
+      6.19
+     ],
+     [
+      -5.22,
+      6.85
+     ],
+     [
+      -5.2,
+      7.46
+     ],
+     [
+      -5.19,
+      8.0
+     ],
+     [
+      -5.19,
+      8.5
+     ],
+     [
+      -5.18,
+      8.97
+     ],
+     [
+      -5.17,
+      9.45
+     ],
+     [
+      -5.13,
+      9.95
+     ],
+     [
+      -5.08,
+      10.46
+     ],
+     [
+      -5.02,
+      10.96
+     ],
+     [
+      -4.97,
+      11.43
+     ],
+     [
+      -4.91,
+      11.87
+     ],
+     [
+      -4.84,
+      12.28
+     ],
+     [
+      -4.78,
+      12.68
+     ],
+     [
+      -4.74,
+      13.09
+     ],
+     [
+      -4.71,
+      13.5
+     ],
+     [
+      -4.69,
+      13.92
+     ],
+     [
+      -4.67,
+      14.33
+     ],
+     [
+      -4.64,
+      14.75
+     ],
+     [
+      -4.58,
+      15.16
+     ],
+     [
+      -4.51,
+      15.57
+     ],
+     [
+      -4.43,
+      15.99
+     ],
+     [
+      -4.34,
+      16.4
+     ],
+     [
+      -4.24,
+      16.82
+     ],
+     [
+      -4.15,
+      17.23
+     ],
+     [
+      -4.03,
+      17.64
+     ],
+     [
+      -3.91,
+      18.06
+     ],
+     [
+      -3.76,
+      18.47
+     ],
+     [
+      -3.6,
+      18.88
+     ],
+     [
+      -3.42,
+      19.3
+     ],
+     [
+      -3.25,
+      19.71
+     ],
+     [
+      -3.06,
+      20.13
+     ],
+     [
+      -2.88,
+      20.54
+     ],
+     [
+      -2.69,
+      20.95
+     ],
+     [
+      -2.48,
+      21.37
+     ],
+     [
+      -2.27,
+      21.78
+     ],
+     [
+      -2.05,
+      22.2
+     ],
+     [
+      -1.82,
+      22.61
+     ],
+     [
+      -1.59,
+      23.02
+     ],
+     [
+      -1.35,
+      23.44
+     ],
+     [
+      -1.11,
+      23.86
+     ],
+     [
+      -0.86,
+      24.25
+     ],
+     [
+      -0.6,
+      24.61
+     ],
+     [
+      -0.32,
+      24.93
+     ],
+     [
+      -0.04,
+      25.21
+     ],
+     [
+      0.26,
+      25.46
+     ],
+     [
+      0.56,
+      25.67
+     ],
+     [
+      0.87,
+      25.85
+     ],
+     [
+      1.19,
+      25.99
+     ],
+     [
+      1.53,
+      26.11
+     ],
+     [
+      1.89,
+      26.2
+     ],
+     [
+      2.28,
+      26.28
+     ],
+     [
+      2.69,
+      26.32
+     ],
+     [
+      3.12,
+      26.35
+     ],
+     [
+      3.54,
+      26.37
+     ],
+     [
+      3.96,
+      26.37
+     ],
+     [
+      4.39,
+      26.36
+     ],
+     [
+      4.81,
+      26.34
+     ],
+     [
+      5.2,
+      26.3
+     ],
+     [
+      5.55,
+      26.25
+     ],
+     [
+      5.87,
+      26.18
+     ],
+     [
+      6.18,
+      26.1
+     ],
+     [
+      6.52,
+      26.0
+     ],
+     [
+      6.94,
+      25.89
+     ],
+     [
+      7.4,
+      25.75
+     ],
+     [
+      7.82,
+      25.63
+     ],
+     [
+      8.11,
+      25.54
+     ],
+     [
+      9.89,
+      24.88
+     ],
+     [
+      10.26,
+      24.7
+     ],
+     [
+      10.75,
+      24.56
+     ],
+     [
+      11.1,
+      24.36
+     ],
+     [
+      11.46,
+      24.17
+     ],
+     [
+      11.81,
+      23.98
+     ],
+     [
+      12.16,
+      23.78
+     ],
+     [
+      12.56,
+      23.61
+     ],
+     [
+      12.9,
+      23.41
+     ],
+     [
+      13.25,
+      23.2
+     ],
+     [
+      13.59,
+      23.0
+     ],
+     [
+      13.93,
+      22.79
+     ],
+     [
+      14.28,
+      22.59
+     ],
+     [
+      14.62,
+      22.38
+     ],
+     [
+      14.96,
+      22.18
+     ],
+     [
+      15.31,
+      21.97
+     ],
+     [
+      15.65,
+      21.77
+     ],
+     [
+      15.99,
+      21.56
+     ],
+     [
+      16.34,
+      21.36
+     ],
+     [
+      16.68,
+      21.15
+     ],
+     [
+      17.03,
+      20.95
+     ],
+     [
+      17.37,
+      20.74
+     ],
+     [
+      17.71,
+      20.54
+     ],
+     [
+      18.06,
+      20.33
+     ],
+     [
+      18.4,
+      20.13
+     ],
+     [
+      18.74,
+      19.92
+     ],
+     [
+      19.09,
+      19.72
+     ],
+     [
+      19.43,
+      19.51
+     ],
+     [
+      19.77,
+      19.31
+     ],
+     [
+      20.12,
+      19.11
+     ],
+     [
+      20.46,
+      18.9
+     ],
+     [
+      20.8,
+      18.7
+     ],
+     [
+      21.15,
+      18.49
+     ],
+     [
+      21.41,
+      18.42
+     ],
+     [
+      21.64,
+      18.4
+     ],
+     [
+      21.88,
+      18.38
+     ],
+     [
+      22.11,
+      18.36
+     ]
+    ],
+    "note": "lawnEdge is the hand-drawn line on the west and south-west; east of it the depth is read from photos"
+   },
+   {
+    "id": "slate-shed",
+    "name": "Slate",
+    "kind": "gravel",
+    "source": "photo",
+    "polygon": [
+     [
+      30.05,
+      14.23
+     ],
+     [
+      21.81,
+      19.15
+     ],
+     [
+      22.37,
+      18.2
+     ],
+     [
+      29.78,
+      13.78
+     ]
+    ]
+   },
+   {
+    "id": "slate-north-west",
+    "name": "Slate",
+    "kind": "gravel",
+    "source": "photo",
+    "polygon": [
+     [
+      -6.3,
+      0.1
+     ],
+     [
+      -1.25,
+      0.1
+     ],
+     [
+      -1.25,
+      1.45
+     ],
+     [
+      -6.3,
+      1.45
+     ]
+    ]
    }
   ],
   "fences": [
@@ -2332,8 +3421,8 @@
     "source": "photo",
     "points": [
      [
-      30.05,
-      14.23
+      21.72,
+      19.2
      ],
      [
       11.26,
@@ -2468,82 +3557,105 @@
       0.0
      ]
     ]
+   },
+   {
+    "id": "shed-wall",
+    "name": "Neighbour's shed wall",
+    "kind": "wall",
+    "h": 2.2,
+    "source": "photo",
+    "points": [
+     [
+      28.5,
+      15.15
+     ],
+     [
+      21.72,
+      19.2
+     ]
+    ]
    }
   ],
   "planters": [
    {
     "id": "bed-low",
-    "name": "Raised bed",
+    "name": "Herb bed",
     "material": "wood",
-    "x": 28.55,
-    "y": 2.2,
+    "x": 28.65,
     "w": 0.8,
     "d": 1.2,
     "h": 0.3,
-    "source": "photo"
+    "source": "tape",
+    "y": 2.0,
+    "grows": "herbs"
    },
    {
     "id": "bed-cloche-1",
-    "name": "Raised bed with cloche",
+    "name": "Strawberry bed with cover",
     "material": "wood",
-    "cover": "cloche",
-    "x": 28.55,
-    "y": 3.6,
+    "x": 28.65,
     "w": 0.8,
     "d": 1.2,
     "h": 0.3,
+    "source": "tape",
+    "cover": "cloche",
+    "y": 3.75,
     "coverH": 0.6,
-    "source": "photo"
+    "grows": "strawberries"
    },
    {
     "id": "bed-cloche-2",
-    "name": "Raised bed with cloche",
+    "name": "Strawberry bed with cover",
     "material": "wood",
-    "cover": "cloche",
-    "x": 28.55,
-    "y": 4.85,
+    "x": 28.65,
     "w": 0.8,
     "d": 1.2,
     "h": 0.3,
+    "source": "tape",
+    "cover": "cloche",
+    "y": 5.5,
     "coverH": 0.6,
-    "source": "photo"
+    "grows": "strawberries"
    },
    {
-    "id": "bed-cloche-3",
-    "name": "Raised bed with cloche",
-    "material": "wood",
-    "cover": "cloche",
-    "x": 28.55,
-    "y": 6.1,
+    "id": "compost-bin",
+    "name": "Compost bin",
+    "kind": "compost",
+    "material": "black plastic",
+    "x": 16.3,
+    "y": 21.0,
     "w": 0.8,
-    "d": 1.2,
-    "h": 0.3,
-    "coverH": 0.6,
+    "d": 0.8,
+    "h": 0.9,
     "source": "photo"
    },
    {
     "id": "bed-long",
-    "name": "Raised bed with hoops",
+    "name": "Vegetable bed with hoops",
     "material": "wood",
     "cover": "hoops",
-    "x": 27.35,
-    "y": 4.3,
+    "x": 26.85,
+    "y": 4.2,
     "w": 1.0,
     "d": 3.8,
     "h": 0.35,
     "coverH": 1.5,
-    "source": "photo"
+    "grows": "tomatoes, carrots and lettuce",
+    "source": "photo",
+    "note": "outer edge and garden end taped; its own width and length are estimates"
    },
    {
     "id": "box-black",
-    "name": "Pallet-collar bed",
+    "name": "Berry box (pallet collar)",
     "material": "black plastic",
-    "x": 27.45,
+    "x": 27.1,
     "y": 7.3,
     "w": 1.2,
     "d": 0.8,
     "h": 0.4,
-    "source": "photo"
+    "grows": "berries",
+    "source": "photo",
+    "note": "size taped, position estimated"
    },
    {
     "id": "planter-yard",
@@ -2594,18 +3706,25 @@
     "d": 4.0,
     "h": 4.5,
     "trunk": 0.3,
-    "source": "photo"
+    "species": "apple",
+    "feeder": [
+     27.6,
+     9.7
+    ],
+    "source": "photo",
+    "note": "old tree; the bird feeder hangs in it"
    },
    {
     "id": "tree-twisted",
-    "name": "Twisted weeping tree",
+    "name": "Corkscrew hazel",
     "kind": "tree",
     "x": 21.6,
     "y": 2.7,
-    "d": 3.0,
-    "h": 3.0,
+    "d": 3.6,
+    "h": 3.2,
     "ring": 1.6,
     "trunk": 0.15,
+    "species": "hazel",
     "source": "photo"
    },
    {
@@ -2628,58 +3747,156 @@
    },
    {
     "id": "tree-1",
-    "name": "Young tree",
+    "name": "Cherry tree",
     "kind": "tree",
     "x": 0.3,
     "y": 11.6,
     "d": 0.9,
     "h": 2.2,
     "ring": 0.8,
+    "species": "cherry",
+    "planted": "summer 2026",
     "source": "sketch"
    },
    {
     "id": "tree-2",
-    "name": "Young tree",
+    "name": "Apple tree",
     "kind": "tree",
     "x": -3.8,
     "y": 12.75,
     "d": 0.9,
     "h": 2.0,
     "ring": 0.7,
+    "species": "apple",
+    "planted": "summer 2026",
     "source": "sketch"
    },
    {
     "id": "tree-3",
-    "name": "Young tree",
+    "name": "Cherry tree",
     "kind": "tree",
     "x": -0.6,
     "y": 14.7,
     "d": 0.9,
     "h": 2.8,
     "ring": 1.3,
+    "species": "cherry",
+    "planted": "summer 2026",
     "source": "sketch"
    },
    {
     "id": "tree-4",
-    "name": "Young tree",
+    "name": "Apple tree",
     "kind": "tree",
     "x": -3.55,
     "y": 16.7,
     "d": 0.9,
     "h": 2.0,
     "ring": 0.6,
+    "species": "apple",
+    "planted": "summer 2026",
     "source": "sketch"
    },
    {
     "id": "tree-5",
-    "name": "Young tree",
+    "name": "Nectarine tree",
     "kind": "tree",
     "x": -0.05,
     "y": 18.35,
     "d": 0.9,
     "h": 2.0,
     "ring": 0.7,
+    "species": "nectarine",
+    "planted": "summer 2026",
     "source": "sketch"
+   },
+   {
+    "id": "conifer-1",
+    "name": "Conifer",
+    "kind": "tree",
+    "x": 20.5,
+    "y": 20.2,
+    "d": 3.8,
+    "h": 9.0,
+    "trunk": 0.32,
+    "species": "conifer",
+    "source": "photo"
+   },
+   {
+    "id": "conifer-2",
+    "name": "Conifer",
+    "kind": "tree",
+    "x": 17.2,
+    "y": 22.2,
+    "d": 2.8,
+    "h": 8.0,
+    "trunk": 0.32,
+    "species": "conifer",
+    "source": "photo"
+   },
+   {
+    "id": "conifer-3",
+    "name": "Conifer",
+    "kind": "tree",
+    "x": 13.5,
+    "y": 24.2,
+    "d": 4.8,
+    "h": 10.0,
+    "trunk": 0.32,
+    "species": "conifer",
+    "source": "photo"
+   },
+   {
+    "id": "tree-weeping-1",
+    "name": "Weeping tree",
+    "kind": "tree",
+    "x": -4.4,
+    "y": 0.8,
+    "d": 2.4,
+    "h": 2.4,
+    "trunk": 0.15,
+    "species": "weeping",
+    "source": "photo"
+   },
+   {
+    "id": "tree-weeping-2",
+    "name": "Weeping tree",
+    "kind": "tree",
+    "x": -4.9,
+    "y": 4.4,
+    "d": 2.2,
+    "h": 2.4,
+    "trunk": 0.15,
+    "species": "weeping",
+    "source": "photo"
+   }
+  ],
+  "sun": [
+   {
+    "id": "west-gable-strip",
+    "name": "Strip beside the west gable",
+    "maxSunHours": 1,
+    "season": "summer",
+    "polygon": [
+     [
+      -6.0,
+      0.0
+     ],
+     [
+      -1.2,
+      0.0
+     ],
+     [
+      -1.2,
+      9.2
+     ],
+     [
+      -6.0,
+      9.2
+     ]
+    ],
+    "source": "observed",
+    "note": "hedge to path; at most about 1 h of direct sun a day, damp in winter"
    }
   ],
   "roof": {
@@ -2903,13 +4120,38 @@
   },
   "gardenHedge": {
    "applies": "site.fences of kind 'hedge' with style 'informal' (round the garden)",
-   "look": "loose border of mixed shrubs, 1.5 to 2.5 m, uneven top, gaps, on a dark bark-mulch bed; thinner than the clipped driveway hedge; tall dark conifers in the south-east corner",
+   "look": "loose border of mixed shrubs, 1.5 to 2.5 m, uneven top, gaps, on a dark bark-mulch bed; thinner than the clipped driveway hedge",
    "color": "#3d5a2e",
    "mulch": "#4a3426",
    "photos": [
     "garden-border-south.webp",
     "garden-border-west.webp",
     "garden-border-east.webp"
+   ]
+  },
+  "barkBed": {
+   "applies": "site.areas of kind 'bark' (one continuous bed along the garden boundary)",
+   "look": "dark brown bark chips and leaves, a thin edge of rusty steel towards the lawn",
+   "color": "#4a3426",
+   "edging": "#7a4630",
+   "photos": [
+    "../../garden-2027/photos/bark-bed-steel-edging.webp"
+   ]
+  },
+  "shedWall": {
+   "applies": "site.fences of kind 'wall' (the neighbour's shed on the south-east boundary)",
+   "look": "vertical dark red-brown boards under a flat roof edge",
+   "color": "#4b2f2a",
+   "photos": [
+    "../../garden-2027/photos/conifers-and-shed-wall.webp"
+   ]
+  },
+  "conifers": {
+   "applies": "site.plants with species 'conifer'",
+   "look": "three tall dense evergreens, 8 to 10 m, dark green",
+   "color": "#2f4a30",
+   "photos": [
+    "../../garden-2027/photos/conifers-and-shed-wall.webp"
    ]
   },
   "fence": {
@@ -2935,7 +4177,7 @@
    "color": "#8d8b86"
   },
   "gravel": {
-   "applies": "site.areas of kind 'gravel' (the 1 m strip inside the east fence)",
+   "applies": "site.areas of kind 'gravel' (the 1 m strip inside the east fence, the bed along the shed wall, the bed at the north end of the west strip)",
    "look": "dark grey slate chips with fallen leaves, edged towards the lawn by a row of grey kerb blocks; round box shrubs and a few pots on stands in it",
    "color": "#4a4b4e",
    "kerb": "#a9a69f",
@@ -2948,7 +4190,7 @@
   },
   "planters": {
    "applies": "site.planters",
-   "look": "raised beds of pressure-treated pine boards (material 'wood'); 'cloche' covers are white fleece over low hoops; 'hoops' are tall white PVC arches; a black plastic pallet-collar bed; a low planter of split-face concrete blocks against the garage",
+   "look": "raised beds of pressure-treated pine boards (material 'wood'); 'cloche' covers are clear plastic over low black hoops; 'hoops' are tall white PVC arches; a black pallet-collar berry box; a black plastic compost bin (kind 'compost'); a low planter of split-face concrete blocks against the garage",
    "wood": "#a5774a",
    "stone": "#d6d2c8",
    "cover": "#e9ecef",
