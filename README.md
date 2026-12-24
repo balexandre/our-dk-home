@@ -57,7 +57,7 @@ viewer/index.html   2D + 3D viewer, reads data/home.json
 icons/              app icon (icon.svg, 180/192/512 PNG) and manifest.webmanifest at the root
 scans/              LiDAR room scans (USDZ), one per room
 photos/<room>/      reference photos
-garden-2027/        three plans for a new garden, the scripts that draw them, and garden photos
+garden-2027/        three plans for a new garden (index.html shows them), the scripts that draw them, and garden photos
 CAPTURE.md          what to measure, scan and photograph, and in what order
 ```
 

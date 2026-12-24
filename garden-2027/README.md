@@ -4,6 +4,9 @@ Three plans for the garden, drawn to scale on top of the measured model in
 [`data/home.json`](../data/home.json), plus a sheet of the garden as it is today.
 Drawn on 24 December 2026. Nothing is chosen yet and **nothing is priced yet**.
 
+[See them as a web page](https://balexandre.github.io/our-dk-home/garden-2027/) (`index.html`).
+Its areas, sizes and sun numbers are typed in by hand: update them when the plans change.
+
 Print [plans/garden-plans-A3.pdf](plans/garden-plans-A3.pdf) on A3 at 100% and it is 1:125.
 
 ## The brief
